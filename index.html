@@ -1,0 +1,3520 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CAPTOIT — Radar Prospection ITE & ITI</title>
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="CAPTOIT" />
+  <meta name="application-name" content="CAPTOIT" />
+  <meta name="theme-color" content="#0f172a" />
+  <link id="appleTouchIconLink" rel="apple-touch-icon" sizes="180x180" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%23020617'/%3E%3Ccircle cx='90' cy='90' r='70' fill='none' stroke='%23f59e0b' stroke-opacity='0.45' stroke-width='4' stroke-dasharray='10 10'/%3E%3Ccircle cx='90' cy='90' r='48' fill='none' stroke='%2338bdf8' stroke-opacity='0.55' stroke-width='3.5'/%3E%3Cpath d='M90 12V26M90 154V168M12 90H26M154 90H168' stroke='%23f59e0b' stroke-width='5' stroke-linecap='round'/%3E%3Cpolygon points='90,38 124,124 90,107 56,124' fill='%23f59e0b'/%3E%3C/svg%3E" />
+  <link id="faviconLink" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%23020617'/%3E%3Ccircle cx='90' cy='90' r='70' fill='none' stroke='%23f59e0b' stroke-opacity='0.45' stroke-width='4' stroke-dasharray='10 10'/%3E%3Ccircle cx='90' cy='90' r='48' fill='none' stroke='%2338bdf8' stroke-opacity='0.55' stroke-width='3.5'/%3E%3Cpath d='M90 12V26M90 154V168M12 90H26M154 90H168' stroke='%23f59e0b' stroke-width='5' stroke-linecap='round'/%3E%3Cpolygon points='90,38 124,124 90,107 56,124' fill='%23f59e0b'/%3E%3C/svg%3E" />
+  <script>
+    (function setupCaptoitAppIcons() {
+      try {
+        function renderCaptoitPng(size) {
+          const canvas = document.createElement('canvas');
+          canvas.width = size;
+          canvas.height = size;
+          const ctx = canvas.getContext('2d');
+          if (!ctx) return null;
+
+          // Solid dark slate background (iOS apple-touch-icon requires opaque background)
+          const bgGrad = ctx.createRadialGradient(size * 0.5, size * 0.35, size * 0.05, size * 0.5, size * 0.5, size * 0.72);
+          bgGrad.addColorStop(0, '#0f172a');
+          bgGrad.addColorStop(1, '#020617');
+          ctx.fillStyle = bgGrad;
+          ctx.fillRect(0, 0, size, size);
+
+          const cx = size / 2;
+          const cy = size / 2;
+          const scale = size / 180;
+
+          // Outer dashed amber radar ring
+          ctx.save();
+          ctx.beginPath();
+          ctx.arc(cx, cy, 68 * scale, 0, Math.PI * 2);
+          ctx.strokeStyle = 'rgba(245, 158, 11, 0.5)';
+          ctx.lineWidth = 4 * scale;
+          ctx.setLineDash([10 * scale, 9 * scale]);
+          ctx.stroke();
+          ctx.restore();
+
+          // Inner cyan radar ring
+          ctx.save();
+          ctx.beginPath();
+          ctx.arc(cx, cy, 46 * scale, 0, Math.PI * 2);
+          ctx.strokeStyle = 'rgba(56, 189, 248, 0.6)';
+          ctx.lineWidth = 3.2 * scale;
+          ctx.stroke();
+          ctx.restore();
+
+          // Crosshair ticks
+          ctx.save();
+          ctx.strokeStyle = 'rgba(245, 158, 11, 0.85)';
+          ctx.lineWidth = 4.5 * scale;
+          ctx.lineCap = 'round';
+          ctx.beginPath();
+          ctx.moveTo(cx, 12 * scale); ctx.lineTo(cx, 25 * scale);
+          ctx.moveTo(cx, 155 * scale); ctx.lineTo(cx, 168 * scale);
+          ctx.moveTo(12 * scale, cy); ctx.lineTo(25 * scale, cy);
+          ctx.moveTo(155 * scale, cy); ctx.lineTo(168 * scale, cy);
+          ctx.stroke();
+          ctx.restore();
+
+          // Golden compass / roof pointer
+          ctx.save();
+          const arrowGrad = ctx.createLinearGradient(cx, 38 * scale, cx, 126 * scale);
+          arrowGrad.addColorStop(0, '#fde68a');
+          arrowGrad.addColorStop(0.55, '#f59e0b');
+          arrowGrad.addColorStop(1, '#d97706');
+          ctx.fillStyle = arrowGrad;
+          ctx.shadowColor = 'rgba(245, 158, 11, 0.45)';
+          ctx.shadowBlur = 14 * scale;
+          ctx.beginPath();
+          ctx.moveTo(cx, 38 * scale);
+          ctx.lineTo(124 * scale, 125 * scale);
+          ctx.lineTo(cx, 108 * scale);
+          ctx.lineTo(56 * scale, 125 * scale);
+          ctx.closePath();
+          ctx.fill();
+          ctx.restore();
+
+          return canvas.toDataURL('image/png');
+        }
+
+        const png180 = renderCaptoitPng(180);
+        const png512 = renderCaptoitPng(512);
+        if (png180) {
+          const appleLink = document.getElementById('appleTouchIconLink');
+          if (appleLink) appleLink.href = png180;
+          const favLink = document.getElementById('faviconLink');
+          if (favLink) {
+            favLink.type = 'image/png';
+            favLink.href = png180;
+          }
+        }
+        if (png512 && window.Blob && window.URL) {
+          const manifest = {
+            name: 'CAPTOIT — Radar Prospection',
+            short_name: 'CAPTOIT',
+            start_url: '.',
+            display: 'standalone',
+            background_color: '#020617',
+            theme_color: '#0f172a',
+            icons: [
+              { src: png180 || png512, sizes: '180x180', type: 'image/png' },
+              { src: png512, sizes: '512x512', type: 'image/png' }
+            ]
+          };
+          const blob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
+          const manifestLink = document.createElement('link');
+          manifestLink.rel = 'manifest';
+          manifestLink.href = URL.createObjectURL(blob);
+          document.head.appendChild(manifestLink);
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background-color: #f8fafc; color: #0f172a; }
+    .leaflet-container { font-family: inherit; z-index: 10; }
+    .custom-marker { display: flex; align-items: center; justify-content: center; border-radius: 9999px; font-weight: 700; color: white; box-shadow: 0 2px 6px rgba(0,0,0,0.35); border: 2px solid white; transition: transform 0.15s ease; }
+    .custom-marker:hover { transform: scale(1.12); }
+    .new-company-marker { background-color: #06b6d4 !important; color: #083344 !important; border-color: #ecfeff !important; box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.45), 0 2px 8px rgba(8, 145, 178, 0.55); }
+    .new-company-ring { box-shadow: 0 0 0 3px #06b6d4, 0 2px 8px rgba(6, 182, 212, 0.65); }
+    .pulse-gps { width: 18px; height: 18px; background: #2563eb; border: 3px solid #fff; border-radius: 50%; box-shadow: 0 0 0 6px rgba(37,99,235,0.28); }
+    .scrollbar-thin::-webkit-scrollbar { width: 6px; height: 6px; }
+    .scrollbar-thin::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+    @keyframes fadeSlideIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    .card-enter { animation: fadeSlideIn 0.22s ease-out; }
+  </style>
+</head>
+<body class="min-h-screen pb-24">
+
+  <!-- WELCOME SELECTION GATEWAY (ITE vs ITI) -->
+  <div id="modeSelectionGate" class="fixed inset-0 z-50 bg-slate-950/95 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
+    <div class="max-w-3xl w-full bg-slate-900 border border-slate-700/80 rounded-2xl shadow-2xl p-6 sm:p-10 text-white space-y-7 my-auto">
+      <div class="text-center space-y-3">
+        <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-slate-950 border border-amber-400/50 shadow-lg mx-auto" style="box-shadow: 0 0 24px rgba(245, 158, 11, 0.28);">
+          <svg class="w-14 h-14" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <circle cx="24" cy="24" r="20" stroke="#f59e0b" stroke-opacity="0.35" stroke-width="1.2" stroke-dasharray="3 3"/>
+            <circle cx="24" cy="24" r="13.5" stroke="#38bdf8" stroke-opacity="0.45" stroke-width="1"/>
+            <path d="M24 3V7M24 41V45M3 24H7M41 24H45" stroke="#f59e0b" stroke-opacity="0.7" stroke-width="1.5" stroke-linecap="round"/>
+            <polygon points="24,11 33,33 24,28.5 15,33" fill="url(#captoitGateGrad)"/>
+            <defs>
+              <linearGradient id="captoitGateGrad" x1="24" y1="11" x2="24" y2="33" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#fde68a"/>
+                <stop offset="55%" stop-color="#f59e0b"/>
+                <stop offset="100%" stop-color="#d97706"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div class="flex items-center justify-center gap-2">
+          <h1 class="text-2xl sm:text-3xl font-black tracking-wide text-white">CAPTOIT</h1>
+          <span class="text-xs font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-400/40">
+            Radar Prospection
+          </span>
+        </div>
+        <p class="text-sm text-slate-300 max-w-xl mx-auto">
+          Choisissez votre univers de prospection pour cibler automatiquement les bons artisans sur votre itinéraire et autour de votre position.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
+        <!-- ITE CARD -->
+        <button type="button" onclick="selectProspectingMode('ITE')" class="group text-left bg-slate-800/80 hover:bg-slate-800 border-2 border-slate-700 hover:border-amber-400 rounded-2xl p-6 transition-all duration-200 shadow-lg hover:shadow-amber-500/10 flex flex-col justify-between space-y-4">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="px-3 py-1 rounded-lg bg-amber-500/20 text-amber-300 border border-amber-400/40 text-xs font-black tracking-wider uppercase">
+                Mode ITE
+              </span>
+              <span class="text-2xl">🏠</span>
+            </div>
+            <h2 class="text-xl font-extrabold text-white group-hover:text-amber-300 transition">
+              Isolation Thermique par l'Extérieur
+            </h2>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Ciblage des professionnels de l'enveloppe et de la toiture pour vos solutions d'isolation extérieure et sarking.
+            </p>
+          </div>
+          <div class="pt-3 border-t border-slate-700/80 space-y-2">
+            <div class="text-[11px] font-semibold text-slate-400 uppercase tracking-wide">Base artisans SIRENE :</div>
+            <div class="flex flex-wrap gap-1.5">
+              <span class="px-2.5 py-1 rounded-md bg-slate-900 text-amber-300 border border-slate-700 text-xs font-bold">Couvreurs (43.91B)</span>
+              <span class="px-2.5 py-1 rounded-md bg-slate-900 text-amber-300 border border-slate-700 text-xs font-bold">Charpentiers (43.91A)</span>
+            </div>
+            <div class="pt-2 flex items-center justify-between text-xs font-bold text-amber-400 group-hover:translate-x-1 transition-transform">
+              <span>Accéder au radar ITE</span>
+              <span>→</span>
+            </div>
+          </div>
+        </button>
+
+        <!-- ITI CARD -->
+        <button type="button" onclick="selectProspectingMode('ITI')" class="group text-left bg-slate-800/80 hover:bg-slate-800 border-2 border-slate-700 hover:border-cyan-400 rounded-2xl p-6 transition-all duration-200 shadow-lg hover:shadow-cyan-500/10 flex flex-col justify-between space-y-4">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="px-3 py-1 rounded-lg bg-cyan-500/20 text-cyan-300 border border-cyan-400/40 text-xs font-black tracking-wider uppercase">
+                Mode ITI
+              </span>
+              <span class="text-2xl">🧱</span>
+            </div>
+            <h2 class="text-xl font-extrabold text-white group-hover:text-cyan-300 transition">
+              Isolation Thermique par l'Intérieur
+            </h2>
+            <p class="text-xs text-slate-300 leading-relaxed">
+              Ciblage des spécialistes de l'aménagement intérieur, doublage et cloisons sèches pour vos gammes ITI.
+            </p>
+          </div>
+          <div class="pt-3 border-t border-slate-700/80 space-y-2">
+            <div class="text-[11px] font-semibold text-slate-400 uppercase tracking-wide">Base artisans SIRENE :</div>
+            <div class="flex flex-wrap gap-1.5">
+              <span class="px-2.5 py-1 rounded-md bg-slate-900 text-cyan-300 border border-slate-700 text-xs font-bold">Plaquistes (43.31Z)</span>
+            </div>
+            <div class="pt-2 flex items-center justify-between text-xs font-bold text-cyan-400 group-hover:translate-x-1 transition-transform">
+              <span>Accéder au radar ITI</span>
+              <span>→</span>
+            </div>
+          </div>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- HEADER -->
+  <header class="bg-slate-900 text-white sticky top-0 z-30 shadow-md">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3.5">
+        <!-- CAPTOIT RADAR LOGO -->
+        <div class="relative w-12 h-12 rounded-full bg-slate-950 border border-amber-400/50 flex items-center justify-center shadow-lg shrink-0" style="box-shadow: 0 0 18px rgba(245, 158, 11, 0.22);">
+          <svg class="w-11 h-11" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <circle cx="24" cy="24" r="20" stroke="#f59e0b" stroke-opacity="0.35" stroke-width="1.2" stroke-dasharray="3 3"/>
+            <circle cx="24" cy="24" r="13.5" stroke="#38bdf8" stroke-opacity="0.45" stroke-width="1"/>
+            <path d="M24 3V7M24 41V45M3 24H7M41 24H45" stroke="#f59e0b" stroke-opacity="0.7" stroke-width="1.5" stroke-linecap="round"/>
+            <polygon points="24,11 33,33 24,28.5 15,33" fill="url(#captoitGrad)"/>
+            <defs>
+              <linearGradient id="captoitGrad" x1="24" y1="11" x2="24" y2="33" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#fde68a"/>
+                <stop offset="55%" stop-color="#f59e0b"/>
+                <stop offset="100%" stop-color="#d97706"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+
+        <div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <h1 class="text-lg sm:text-xl font-black tracking-wide leading-none text-white">CAPTOIT</h1>
+            <button id="activeModeHeaderBtn" onclick="openModeSelectionGate()" title="Changer de mode (ITE / ITI)" class="text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/50 hover:bg-amber-500/30 transition cursor-pointer flex items-center gap-1">
+              <span id="activeModeHeaderBadge">ITE • Couvreurs &amp; Charpentiers</span>
+              <span>⇄</span>
+            </button>
+          </div>
+          <p id="headerSubtitleText" class="text-xs text-slate-300 mt-1">
+            Itinéraires Couvreurs &amp; Charpentiers • <span class="text-amber-400/90 font-medium">Flux SIRENE / INSEE (43.91A / 43.91B)</span>
+          </p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2.5 flex-wrap">
+        <!-- API Status Badge -->
+        <div id="apiStatusBadge" class="flex items-center gap-2 bg-slate-800 border border-slate-700 px-3 py-1.5 rounded-full text-xs">
+          <span id="apiStatusDot" class="w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse"></span>
+          <span id="apiStatusText" class="font-medium text-slate-200">Initialisation GPS &amp; SIRENE...</span>
+          <button id="retryApiBtn" onclick="retrySireneApi()" class="hidden ml-1 text-amber-400 hover:text-amber-300 underline font-semibold">Réessayer</button>
+        </div>
+
+        <!-- Visit Report Trigger -->
+        <button onclick="openVisitReportModal()" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold px-3 py-2 rounded-lg text-xs sm:text-sm flex items-center gap-1.5 shadow transition">
+          <span>📋 Rapport</span>
+        </button>
+
+        <!-- Tour Drawer Trigger -->
+        <button onclick="toggleTourDrawer(true)" class="bg-emerald-600 hover:bg-emerald-500 text-white font-semibold px-3.5 py-2 rounded-lg text-sm flex items-center gap-2 shadow transition">
+          <span>🗺️ Ma Tournée</span>
+          <span id="headerTourCount" class="bg-white text-emerald-800 font-extrabold px-2 py-0.5 rounded-full text-xs">0</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- MAIN TABS -->
+    <div class="bg-slate-800 border-t border-slate-700">
+      <div class="max-w-7xl mx-auto px-2 sm:px-4 grid grid-cols-3 gap-1 sm:flex sm:gap-2">
+        <button id="tabBtnCorridor" onclick="switchTab('corridor')" class="px-2 sm:px-4 py-2.5 text-xs sm:text-sm font-semibold border-b-2 border-amber-400 text-amber-400 flex items-center justify-center gap-1.5 transition">
+          <span>🛣️</span>
+          <span>Sur mon trajet</span>
+        </button>
+        <button id="tabBtnRadar" onclick="switchTab('radar')" class="px-2 sm:px-4 py-2.5 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-300 hover:text-white flex items-center justify-center gap-1.5 transition">
+          <span>📡</span>
+          <span>Autour de moi</span>
+        </button>
+        <button id="tabBtnHistory" onclick="switchTab('history')" class="px-2 sm:px-4 py-2.5 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-300 hover:text-white flex items-center justify-center gap-1.5 transition">
+          <span>🕒</span>
+          <span>Historique</span>
+          <span id="tabHistoryCount" class="bg-slate-700 text-slate-200 font-extrabold px-1.5 sm:px-2 py-0.5 rounded-full text-[10px] sm:text-[11px]">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTAINER -->
+  <main class="max-w-7xl mx-auto px-4 pt-5">
+
+    <!-- ==================== TAB 1: CORRIDOR ALLER-RETOUR ==================== -->
+    <section id="viewCorridor" class="space-y-5">
+
+      <!-- ROUTE CONFIGURATION CARD -->
+      <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-4 sm:p-5">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-end">
+
+          <!-- DEPARTURE INPUT (GPS + CITY SEARCH) -->
+          <div class="lg:col-span-4 relative">
+            <div class="flex items-center justify-between mb-1.5">
+              <label for="originInput" class="text-xs font-bold uppercase tracking-wide text-slate-600">
+                1. Départ (GPS / ville)
+              </label>
+              <span id="originSourceTag" class="text-[11px] font-semibold px-2 py-0.5 rounded bg-blue-50 text-blue-700 border border-blue-200">
+                📡 Détection GPS...
+              </span>
+            </div>
+            <div class="flex gap-1.5">
+              <div class="relative flex-1">
+                <input
+                  id="originInput"
+                  type="text"
+                  autocomplete="off"
+                  placeholder="Localisation GPS ou ville..."
+                  oninput="handleCityAutocomplete('origin', this.value); saveTempCache();"
+                  onfocus="handleCityAutocomplete('origin', this.value)"
+                  class="w-full pl-3 pr-8 py-2.5 text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none font-medium"
+                />
+                <button onclick="clearInput('origin')" title="Effacer le départ" class="absolute right-2.5 top-1/2 -translate-y-1/2 text-red-500 hover:text-red-700 text-xs font-bold">✕</button>
+                <div id="originDropdown" class="hidden absolute left-0 right-0 mt-1 bg-white border border-slate-200 rounded-lg shadow-xl z-40 max-h-56 overflow-y-auto scrollbar-thin"></div>
+              </div>
+              <button onclick="detectOriginGPS(true)" title="Utiliser ma position GPS actuelle" class="bg-blue-600 hover:bg-blue-700 text-white px-3 py-2.5 rounded-lg text-xs font-semibold whitespace-nowrap flex items-center gap-1.5 shadow-sm transition">
+                <span>📍</span>
+                <span class="hidden sm:inline">GPS</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- WAYPOINT INPUT (OPTIONAL INTERMEDIATE STOP) -->
+          <div class="lg:col-span-3 relative">
+            <div class="flex items-center justify-between mb-1.5">
+              <label for="waypointInput" class="text-xs font-bold uppercase tracking-wide text-slate-600">
+                2. Point de passage
+              </label>
+              <span class="text-[11px] font-semibold text-indigo-700 bg-indigo-50 border border-indigo-200 px-2 py-0.5 rounded">Optionnel</span>
+            </div>
+            <div class="relative">
+              <input
+                id="waypointInput"
+                type="text"
+                value=""
+                autocomplete="off"
+                placeholder="Étape intermédiaire (optionnel)..."
+                oninput="handleCityAutocomplete('waypoint', this.value); saveTempCache();"
+                onfocus="handleCityAutocomplete('waypoint', this.value)"
+                class="w-full pl-3 pr-8 py-2.5 text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none font-medium"
+              />
+              <button onclick="clearInput('waypoint')" title="Effacer le point de passage" class="absolute right-2.5 top-1/2 -translate-y-1/2 text-red-500 hover:text-red-700 text-xs font-bold">✕</button>
+              <div id="waypointDropdown" class="hidden absolute left-0 right-0 mt-1 bg-white border border-slate-200 rounded-lg shadow-xl z-40 max-h-56 overflow-y-auto scrollbar-thin"></div>
+            </div>
+          </div>
+
+          <!-- SWAP BUTTON -->
+          <div class="lg:col-span-1 flex justify-center">
+            <button onclick="swapOriginDestination()" title="Inverser départ et arrivée" class="w-10 h-10 rounded-full bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-700 font-bold flex items-center justify-center transition">
+              ⇄
+            </button>
+          </div>
+
+          <!-- DESTINATION INPUT (EMPTY BY DEFAULT) -->
+          <div class="lg:col-span-4 relative">
+            <div class="flex items-center justify-between mb-1.5">
+              <label for="destInput" class="text-xs font-bold uppercase tracking-wide text-slate-600">
+                3. Point d'arrivée
+              </label>
+              <span class="text-[11px] font-semibold text-amber-700 bg-amber-50 border border-amber-200 px-2 py-0.5 rounded">OSRM réel</span>
+            </div>
+            <div class="flex gap-1.5">
+              <div class="relative flex-1">
+                <input
+                  id="destInput"
+                  type="text"
+                  value=""
+                  autocomplete="off"
+                  placeholder="Ville d'arrivée (ex : Brive, Limoges)..."
+                  oninput="handleCityAutocomplete('dest', this.value); saveTempCache();"
+                  onfocus="handleCityAutocomplete('dest', this.value)"
+                  class="w-full pl-3 pr-8 py-2.5 text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-amber-500 outline-none font-medium"
+                />
+                <button onclick="clearInput('dest')" title="Vider l'arrivée" class="absolute right-2.5 top-1/2 -translate-y-1/2 text-red-500 hover:text-red-700 text-xs font-bold">✕</button>
+                <div id="destDropdown" class="hidden absolute left-0 right-0 mt-1 bg-white border border-slate-200 rounded-lg shadow-xl z-40 max-h-56 overflow-y-auto scrollbar-thin"></div>
+              </div>
+              <button onclick="launchCorridorSearch()" class="bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold px-4 py-2.5 rounded-lg text-sm whitespace-nowrap shadow-sm transition">
+                Rechercher
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- DETOUR RADIUS CONTROLS (2 KM TO 60 KM) + AVOID HIGHWAYS -->
+        <div class="mt-4 pt-4 border-t border-slate-100 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-3 flex-1">
+            <label for="detourSlider" class="text-xs font-bold text-slate-700 whitespace-nowrap">
+              Détour routier max : <span id="detourValueLabel" class="text-amber-600 text-sm font-extrabold">15 km</span>
+            </label>
+            <input id="detourSlider" type="range" min="2" max="60" step="1" value="15" oninput="updateDetourRadius(this.value, false)" onchange="updateDetourRadius(this.value, true)" class="w-full max-w-xs accent-amber-500 cursor-pointer" />
+            <label class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-amber-50/80 border border-amber-200 text-xs font-bold text-slate-800 cursor-pointer select-none hover:bg-amber-100/70 transition">
+              <input id="avoidHighwaysCheckbox" type="checkbox" checked onchange="toggleAvoidHighways(this.checked)" class="w-4 h-4 accent-amber-600 rounded cursor-pointer" />
+              <span>🛣️ Éviter les autoroutes</span>
+            </label>
+          </div>
+          <div class="flex flex-wrap gap-1.5" id="detourQuickBtns">
+            <button onclick="updateDetourRadius(5, true)" data-r="5" class="detour-pill px-2.5 py-1 rounded-md text-xs font-semibold border border-slate-200 bg-slate-50 hover:bg-slate-100">5 km</button>
+            <button onclick="updateDetourRadius(10, true)" data-r="10" class="detour-pill px-2.5 py-1 rounded-md text-xs font-semibold border border-slate-200 bg-slate-50 hover:bg-slate-100">10 km</button>
+            <button onclick="updateDetourRadius(15, true)" data-r="15" class="detour-pill px-2.5 py-1 rounded-md text-xs font-semibold border border-amber-500 bg-amber-50 text-amber-800">15 km</button>
+            <button onclick="updateDetourRadius(20, true)" data-r="20" class="detour-pill px-2.5 py-1 rounded-md text-xs font-semibold border border-slate-200 bg-slate-50 hover:bg-slate-100">20 km</button>
+            <button onclick="updateDetourRadius(30, true)" data-r="30" class="detour-pill px-2.5 py-1 rounded-md text-xs font-semibold border border-slate-200 bg-slate-50 hover:bg-slate-100">30 km</button>
+            <button onclick="updateDetourRadius(40, true)" data-r="40" class="detour-pill px-2.5 py-1 rounded-md text-xs font-semibold border border-slate-200 bg-slate-50 hover:bg-slate-100">40 km</button>
+            <button onclick="updateDetourRadius(50, true)" data-r="50" class="detour-pill px-2.5 py-1 rounded-md text-xs font-semibold border border-slate-200 bg-slate-50 hover:bg-slate-100">50 km</button>
+            <button onclick="updateDetourRadius(60, true)" data-r="60" class="detour-pill px-2.5 py-1 rounded-md text-xs font-semibold border border-slate-200 bg-slate-50 hover:bg-slate-100">60 km</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- FILTERS & STATS BAR -->
+      <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-3.5 flex flex-wrap items-center justify-between gap-3">
+        <!-- Leg Direction Filter -->
+        <div class="flex items-center gap-1.5 flex-wrap">
+          <span class="text-xs font-bold text-slate-500 mr-1">Trajet :</span>
+          <button onclick="setLegFilter('all')" id="legBtn-all" class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-blue-600 text-white">Aller &amp; Retour</button>
+          <button onclick="setLegFilter('aller')" id="legBtn-aller" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">↗ Sur l'aller</button>
+          <button onclick="setLegFilter('retour')" id="legBtn-retour" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">↙ Sur le retour</button>
+        </div>
+
+        <!-- Sort -->
+        <div class="flex items-center gap-2">
+          <label for="sortCorridor" class="text-xs font-bold text-slate-500">Trier :</label>
+          <select id="sortCorridor" onchange="renderCorridorResults(); drawCorridorMap();" class="text-xs font-semibold border border-slate-300 rounded-lg px-2.5 py-1.5 bg-white outline-none">
+            <option value="originDist" selected>Distance routière depuis le départ</option>
+            <option value="detour">Détour routier le plus court</option>
+            <option value="progress">Progression sur l'itinéraire</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- SPLIT VIEW: RESULTS LIST + MAP -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <!-- RESULTS COLUMN -->
+        <div class="lg:col-span-6 space-y-3">
+          <div class="flex items-center justify-between px-1">
+            <h2 class="text-sm font-bold text-slate-800" id="corridorListTitle">Artisans sur l'itinéraire routier</h2>
+            <span id="corridorCounter" class="text-xs font-semibold text-slate-500">En attente d'une destination</span>
+          </div>
+
+          <!-- Empty State before destination is set -->
+          <div id="corridorEmptyPrompt" class="bg-white border-2 border-dashed border-slate-300 rounded-xl p-8 text-center space-y-2">
+            <div class="text-3xl">🧭</div>
+            <h3 class="font-bold text-slate-800 text-base">Indique ton point d'arrivée ci-dessus</h3>
+            <p class="text-xs text-slate-500 max-w-md mx-auto">
+              Ton point de départ est calé sur ta position GPS (ou la ville choisie). Saisis une ville d'arrivée pour calculer le <strong>tracé routier réel</strong> et détecter les artisans ciblés avec le détour par la route le plus court.
+            </p>
+          </div>
+
+          <!-- Loading Skeleton -->
+          <div id="corridorLoading" class="hidden bg-white border border-slate-200 rounded-xl p-8 text-center space-y-2">
+            <div class="inline-block w-7 h-7 border-4 border-amber-500 border-t-transparent rounded-full animate-spin"></div>
+            <p class="text-sm font-semibold text-slate-700">Calcul de l'itinéraire routier &amp; flux SIRENE...</p>
+            <p class="text-xs text-slate-500">Analyse des détours réels par la route (OSRM + Base SIRENE / INSEE)</p>
+          </div>
+
+          <!-- Cards Container -->
+          <div id="corridorCards" class="space-y-3"></div>
+        </div>
+
+        <!-- MAP COLUMN -->
+        <div class="lg:col-span-6">
+          <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-2 sticky top-28">
+            <div id="corridorMap" class="w-full h-[460px] lg:h-[580px] rounded-lg"></div>
+            <div class="flex flex-wrap items-center justify-between gap-2 px-2 pt-2 text-[11px] text-slate-500">
+              <div class="flex items-center gap-3 flex-wrap">
+                <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-blue-600 inline-block"></span> Départ</span>
+                <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-indigo-600 inline-block"></span> Passage</span>
+                <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-red-600 inline-block"></span> Arrivée</span>
+                <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-orange-500 inline-block"></span> Entreprise</span>
+                <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-cyan-500 ring-2 ring-cyan-200 inline-block"></span> &lt; 1 an</span>
+                <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-emerald-600 inline-block"></span> Tournée</span>
+              </div>
+              <span id="routeSummaryText" class="font-semibold text-slate-700"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: AUTOUR DE MOI (RADAR LIVE) ==================== -->
+    <section id="viewRadar" class="hidden space-y-5">
+      <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-4 sm:p-5">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <h2 class="text-base font-bold text-slate-900 flex items-center gap-2 flex-wrap">
+              <span>📡 Radar Artisans autour de ta position</span>
+              <span id="radarCityBadge" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200">Position en cours...</span>
+            </h2>
+            <p class="text-xs text-slate-500 mt-0.5">Toutes les entreprises détectées apparaissent sur la carte radar : clique sur une bulle pour voir ses infos et l'ajouter à ta tournée.</p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <button onclick="detectRadarGPS()" class="bg-blue-600 hover:bg-blue-700 text-white font-semibold px-3.5 py-2 rounded-lg text-xs flex items-center gap-1.5 shadow-sm transition">
+              <span>📍 Actualiser mon GPS</span>
+            </button>
+            <div class="relative">
+              <input id="radarCityInput" type="text" placeholder="Ou chercher une commune..." oninput="handleCityAutocomplete('radar', this.value); saveTempCache();" class="text-xs border border-slate-300 rounded-lg px-3 py-2 w-52 focus:ring-2 focus:ring-blue-500 outline-none" />
+              <div id="radarDropdown" class="hidden absolute right-0 left-0 mt-1 bg-white border border-slate-200 rounded-lg shadow-xl z-40 max-h-52 overflow-y-auto scrollbar-thin"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Radar Radius Control + Trade Filter -->
+        <div class="mt-4 pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-3 flex-1 min-w-[240px]">
+            <label for="radarSlider" class="text-xs font-bold text-slate-700 whitespace-nowrap">
+              Rayon radar : <span id="radarRadiusLabel" class="text-blue-600 text-sm font-extrabold">20 km</span>
+            </label>
+            <input id="radarSlider" type="range" min="1" max="50" step="1" value="20" oninput="updateRadarRadius(this.value, false)" onchange="updateRadarRadius(this.value, true)" class="w-full max-w-xs accent-blue-600 cursor-pointer" />
+          </div>
+
+          <div class="flex flex-wrap gap-1.5">
+            <button onclick="updateRadarRadius(5, true)" class="px-2.5 py-1 rounded text-xs font-semibold border border-slate-200 bg-slate-50 hover:bg-slate-100">5 km</button>
+            <button onclick="updateRadarRadius(10, true)" class="px-2.5 py-1 rounded text-xs font-semibold border border-slate-200 bg-slate-50 hover:bg-slate-100">10 km</button>
+            <button onclick="updateRadarRadius(20, true)" class="px-2.5 py-1 rounded text-xs font-semibold border border-slate-200 bg-slate-50 hover:bg-slate-100">20 km</button>
+            <button onclick="updateRadarRadius(35, true)" class="px-2.5 py-1 rounded text-xs font-semibold border border-slate-200 bg-slate-50 hover:bg-slate-100">35 km</button>
+            <button onclick="updateRadarRadius(50, true)" class="px-2.5 py-1 rounded text-xs font-semibold border border-slate-200 bg-slate-50 hover:bg-slate-100">50 km</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <!-- ALL RADAR ARTISANS LIST -->
+        <div class="lg:col-span-5 space-y-3">
+          <div class="flex items-center justify-between px-1">
+            <h3 class="text-sm font-bold text-slate-800">Toutes les entreprises détectées</h3>
+            <span id="radarCounter" class="text-xs font-semibold text-blue-700">0 résultat</span>
+          </div>
+          <div id="radarCards" class="space-y-3 max-h-[620px] overflow-y-auto pr-1 scrollbar-thin"></div>
+        </div>
+
+        <!-- INTERACTIVE RADAR MAP (ALL COMPANIES SHOWN) -->
+        <div class="lg:col-span-7">
+          <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-2 sticky top-28">
+            <div id="radarMap" class="w-full h-[520px] lg:h-[600px] rounded-lg"></div>
+            <div class="flex flex-wrap items-center justify-between gap-2 px-2 pt-2 text-[11px] text-slate-500">
+              <div class="flex items-center gap-3 flex-wrap">
+                <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-blue-600 inline-block"></span> Centre Radar</span>
+                <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-orange-500 inline-block"></span> Entreprise</span>
+                <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-cyan-500 ring-2 ring-cyan-200 inline-block"></span> &lt; 1 an</span>
+                <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-emerald-600 inline-block"></span> Sélectionné (#)</span>
+              </div>
+              <span class="text-blue-700 font-semibold">Clique sur une bulle pour voir &amp; sélectionner</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: HISTORIQUE (CACHE 24H) ==================== -->
+    <section id="viewHistory" class="hidden space-y-5">
+      <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-4 sm:p-5">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <h2 class="text-base font-bold text-slate-900 flex items-center gap-2 flex-wrap">
+              <span>🕒 Historique des entreprises ajoutées à la tournée</span>
+              <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200">Cache persistant 24h</span>
+            </h2>
+            <p class="text-xs text-slate-500 mt-1">
+              Toutes les entreprises ajoutées à votre tournée sont conservées automatiquement pendant 24h pour les retrouver facilement, même après fermeture de la page ou retrait de la tournée en cours.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <button onclick="openVisitReportModal('history')" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold px-3.5 py-2 rounded-lg text-xs flex items-center gap-1.5 shadow-sm transition">
+              <span>📋 Générer le rapport de visite</span>
+            </button>
+            <button onclick="addAllHistoryToTour()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-semibold px-3.5 py-2 rounded-lg text-xs flex items-center gap-1.5 shadow-sm transition">
+              <span>+ Tout remettre dans la tournée</span>
+            </button>
+            <button onclick="clearHistoryCache()" class="bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 font-semibold px-3.5 py-2 rounded-lg text-xs flex items-center gap-1.5 transition">
+              <span>🗑️ Vider l'historique</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Filter / Search inside History -->
+        <div class="mt-4 pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-2 flex-1 max-w-xs">
+            <input id="historySearchInput" type="text" placeholder="Filtrer par nom, ville, dirigeant..." oninput="renderHistoryResults()" class="w-full text-xs border border-slate-300 rounded-lg px-3 py-1.5 focus:ring-2 focus:ring-amber-500 outline-none" />
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between px-1">
+        <h3 class="text-sm font-bold text-slate-800">Entreprises mémorisées (24h glissantes)</h3>
+        <span id="historyCounter" class="text-xs font-semibold text-slate-500">0 entreprise enregistrée</span>
+      </div>
+
+      <div id="historyCards" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </section>
+
+  </main>
+
+  <!-- FLOATING BOTTOM TOUR BAR -->
+  <div id="floatingTourBar" class="hidden fixed bottom-0 inset-x-0 bg-slate-900 text-white border-t border-slate-700 shadow-2xl z-30">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <span class="bg-emerald-500 text-slate-950 font-extrabold px-2.5 py-1 rounded-lg text-xs">
+          <span id="barTourCount">0</span> étape(s)
+        </span>
+        <div class="text-xs sm:text-sm">
+          <span class="font-bold">Tournée optimisée :</span>
+          <span id="barTourDistance" class="text-emerald-400 font-bold">0 km</span>
+          <span id="barSavedKm" class="hidden ml-2 text-[11px] bg-emerald-950 text-emerald-300 border border-emerald-700 px-2 py-0.5 rounded-full"></span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button onclick="optimizeCurrentTour(true)" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold px-3 py-1.5 rounded-lg text-xs flex items-center gap-1.5 transition">
+          <span>⚡ Optimiser la tournée</span>
+        </button>
+        <button onclick="openGoogleMapsRoute()" class="bg-blue-600 hover:bg-blue-500 text-white font-semibold px-3 py-1.5 rounded-lg text-xs flex items-center gap-1.5 transition">
+          <span>🧭 Lancer GPS</span>
+        </button>
+        <button onclick="toggleTourDrawer(true)" class="bg-slate-700 hover:bg-slate-600 text-white font-semibold px-3 py-1.5 rounded-lg text-xs transition">
+          Détails
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE-OVER TOUR DRAWER -->
+  <div id="tourDrawerOverlay" onclick="toggleTourDrawer(false)" class="hidden fixed inset-0 bg-slate-950/60 backdrop-blur-xs z-40"></div>
+  <aside id="tourDrawer" class="fixed top-0 right-0 bottom-0 w-full max-w-md bg-white shadow-2xl z-50 transform translate-x-full transition-transform duration-200 flex flex-col">
+    <div class="p-4 bg-slate-900 text-white flex items-center justify-between">
+      <div>
+        <h2 class="font-bold text-base">🗺️ Ma Tournée Optimisée</h2>
+        <p id="drawerSubtitle" class="text-xs text-slate-400">Ordre calculé automatiquement (Plus Proche Voisin + 2-opt)</p>
+      </div>
+      <button onclick="toggleTourDrawer(false)" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold">✕</button>
+    </div>
+
+    <div class="p-3 bg-emerald-50 border-b border-emerald-200 flex items-center justify-between gap-2">
+      <div class="text-xs text-emerald-900">
+        Distance totale estimée : <strong id="drawerTotalKm" class="text-sm">0 km</strong>
+      </div>
+      <button onclick="optimizeCurrentTour(true)" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-3 py-1.5 rounded-lg text-xs shadow-xs transition">
+        ⚡ Optimiser l'ordre
+      </button>
+    </div>
+
+    <div id="drawerStepsList" class="flex-1 overflow-y-auto p-4 space-y-2.5 scrollbar-thin">
+      <p class="text-xs text-slate-500 text-center py-10">Aucun artisan sélectionné pour le moment.</p>
+    </div>
+
+    <div class="p-4 border-t border-slate-200 bg-slate-50 space-y-2">
+      <button onclick="openGoogleMapsRoute()" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-2.5 rounded-lg text-sm shadow-sm transition">
+        🧭 Ouvrir l'itinéraire complet dans Google Maps
+      </button>
+      <button onclick="toggleTourDrawer(false); openVisitReportModal('tour');" class="w-full bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold py-2 rounded-lg text-xs shadow-xs transition">
+        📋 Générer le rapport de visite complet
+      </button>
+      <div class="grid grid-cols-2 gap-2">
+        <button onclick="copyTourText()" class="bg-white hover:bg-slate-100 border border-slate-300 text-slate-800 font-semibold py-2 rounded-lg text-xs transition">
+          📋 Copier la tournée
+        </button>
+        <button onclick="exportTourCSV()" class="bg-white hover:bg-slate-100 border border-slate-300 text-slate-800 font-semibold py-2 rounded-lg text-xs transition">
+          📥 Exporter CSV
+        </button>
+      </div>
+      <button onclick="clearTour()" class="w-full text-red-600 hover:text-red-700 text-xs font-semibold pt-1">
+        Vider la tournée
+      </button>
+    </div>
+  </aside>
+
+  <!-- VISIT REPORT MODAL -->
+  <div id="visitReportModal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5 overflow-y-auto">
+    <div class="bg-white w-full max-w-4xl rounded-2xl shadow-2xl border border-slate-200 overflow-hidden flex flex-col max-h-[92vh]">
+      <div class="bg-slate-900 text-white px-5 py-4 flex items-center justify-between gap-3">
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="text-lg">📋</span>
+            <h2 class="font-extrabold text-base sm:text-lg">Rapport de Visite Terrain — CAPTOIT</h2>
+          </div>
+          <p id="visitReportSubtitle" class="text-xs text-slate-300 mt-0.5">Synthèse automatique des entreprises visitées / sélectionnées</p>
+        </div>
+        <button onclick="closeVisitReportModal()" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold">✕</button>
+      </div>
+
+      <!-- Report Controls: Source + Commercial Name + Sector -->
+      <div class="bg-slate-50 border-b border-slate-200 px-5 py-3 grid grid-cols-1 sm:grid-cols-3 gap-3 items-end">
+        <div>
+          <label class="block text-[11px] font-bold text-slate-600 uppercase mb-1">Périmètre du rapport</label>
+          <select id="reportScopeSelect" onchange="renderVisitReportPreview()" class="w-full text-xs font-semibold border border-slate-300 rounded-lg px-2.5 py-2 bg-white outline-none">
+            <option value="all_saved">Tournée + Historique 24h (complet)</option>
+            <option value="tour">Tournée en cours uniquement</option>
+            <option value="history">Historique 24h uniquement</option>
+            <option value="new_only">Uniquement créations &lt; 1 an</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-[11px] font-bold text-slate-600 uppercase mb-1">Commercial / Rédacteur</label>
+          <input id="reportAuthorInput" type="text" value="Florian Guy — ACTIS" oninput="saveReportMeta(); renderVisitReportPreview();" class="w-full text-xs font-semibold border border-slate-300 rounded-lg px-2.5 py-2 bg-white outline-none" />
+        </div>
+        <div>
+          <label class="block text-[11px] font-bold text-slate-600 uppercase mb-1">Objet / Secteur du jour</label>
+          <input id="reportSectorInput" type="text" placeholder="Ex : Tournée Couvreurs Haute-Vienne" oninput="saveReportMeta(); renderVisitReportPreview();" class="w-full text-xs font-semibold border border-slate-300 rounded-lg px-2.5 py-2 bg-white outline-none" />
+        </div>
+      </div>
+
+      <!-- Report Live Preview -->
+      <div id="visitReportPreviewBody" class="flex-1 overflow-y-auto p-5 space-y-4 scrollbar-thin bg-white">
+      </div>
+
+      <!-- Export Actions Footer -->
+      <div class="bg-slate-100 border-t border-slate-200 px-5 py-3.5 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap items-center gap-2">
+          <button onclick="copyVisitReportText()" class="bg-slate-900 hover:bg-slate-800 text-white font-bold px-3.5 py-2 rounded-lg text-xs flex items-center gap-1.5 shadow-xs transition">
+            <span>📋 Copier le rapport (texte / mail)</span>
+          </button>
+          <button onclick="downloadVisitReportHTML()" class="bg-blue-600 hover:bg-blue-700 text-white font-bold px-3.5 py-2 rounded-lg text-xs flex items-center gap-1.5 shadow-xs transition">
+            <span>📄 Télécharger Fiche / PDF (Imprimer)</span>
+          </button>
+          <button onclick="exportVisitReportCSV()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-3.5 py-2 rounded-lg text-xs flex items-center gap-1.5 shadow-xs transition">
+            <span>📊 Exporter Excel / CSV</span>
+          </button>
+        </div>
+        <button onclick="closeVisitReportModal()" class="px-3 py-2 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-semibold text-xs">
+          Fermer
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toastBox" class="hidden fixed top-20 right-4 bg-slate-900 text-white px-4 py-3 rounded-xl shadow-xl border border-slate-700 z-50 flex items-center gap-3 text-xs font-medium max-w-sm">
+    <span id="toastMessage"></span>
+    <button id="toastUndoBtn" onclick="undoLastDismiss()" class="hidden bg-amber-500 text-slate-950 font-bold px-2.5 py-1 rounded">Annuler</button>
+  </div>
+
+<script>
+
+// ==================== PERSISTENT & TEMPORARY CACHE (24H APP SWITCH SAFE) ====================
+const CACHE_STORAGE_KEY = 'captoit_temp_cache_v1';
+const HISTORY_STORAGE_KEY = 'captoit_tour_history_24h_v1';
+const PERMANENT_MODE_KEY = 'captoit_prospecting_mode_permanent_v1';
+const CACHE_TTL_MS = 24 * 60 * 60 * 1000; // 24 hours
+
+function pruneExpiredHistory() {
+  const now = Date.now();
+  state.tourHistory = (state.tourHistory || []).filter(entry => entry && entry.addedAt && (now - entry.addedAt) <= CACHE_TTL_MS);
+}
+
+function saveHistoryCache() {
+  try {
+    pruneExpiredHistory();
+    localStorage.setItem(HISTORY_STORAGE_KEY, JSON.stringify(state.tourHistory));
+    updateHistoryBadge();
+  } catch (e) {}
+}
+
+function loadHistoryCache() {
+  try {
+    const raw = localStorage.getItem(HISTORY_STORAGE_KEY);
+    if (!raw) {
+      state.tourHistory = [];
+      return;
+    }
+    const parsed = JSON.parse(raw);
+    if (Array.isArray(parsed)) {
+      state.tourHistory = parsed;
+      pruneExpiredHistory();
+      localStorage.setItem(HISTORY_STORAGE_KEY, JSON.stringify(state.tourHistory));
+    } else {
+      state.tourHistory = [];
+    }
+  } catch (e) {
+    state.tourHistory = [];
+  }
+}
+
+function recordCompanyInHistory(item) {
+  if (!item || !item.id) return;
+  pruneExpiredHistory();
+  const now = Date.now();
+  const existingIdx = state.tourHistory.findIndex(h => h.id === item.id);
+  const entry = {
+    ...item,
+    addedAt: now
+  };
+  if (existingIdx !== -1) {
+    state.tourHistory.splice(existingIdx, 1);
+  }
+  state.tourHistory.unshift(entry);
+  saveHistoryCache();
+  if (state.activeTab === 'history') {
+    renderHistoryResults();
+  }
+}
+
+function updateHistoryBadge() {
+  pruneExpiredHistory();
+  const badge = document.getElementById('tabHistoryCount');
+  if (badge) badge.textContent = state.tourHistory.length;
+}
+
+function saveTempCache() {
+  try {
+    const originVal = document.getElementById('originInput')?.value ?? '';
+    const waypointVal = document.getElementById('waypointInput')?.value ?? '';
+    const destVal = document.getElementById('destInput')?.value ?? '';
+    const radarVal = document.getElementById('radarCityInput')?.value ?? '';
+
+    if (state.prospectingMode === 'ITE' || state.prospectingMode === 'ITI') {
+      savePermanentProspectingMode(state.prospectingMode);
+    }
+    const payload = {
+      savedAt: Date.now(),
+      prospectingMode: state.prospectingMode,
+      origin: state.origin,
+      waypoint: state.waypoint,
+      dest: state.dest,
+      originDraft: originVal,
+      waypointDraft: waypointVal,
+      destDraft: destVal,
+      radarDraft: radarVal,
+      radarCenter: state.radarCenter,
+      detourKm: state.detourKm,
+      avoidHighways: state.avoidHighways,
+      radarKm: state.radarKm,
+      tradeFilter: state.tradeFilter,
+      legFilter: state.legFilter,
+      radarTradeFilter: state.radarTradeFilter,
+      tour: state.tour,
+      dismissedIds: Array.from(state.dismissedIds)
+    };
+    const serialized = JSON.stringify(payload);
+    localStorage.setItem(CACHE_STORAGE_KEY, serialized);
+    sessionStorage.setItem(CACHE_STORAGE_KEY, serialized);
+    saveHistoryCache();
+  } catch (e) {}
+}
+
+function loadTempCache() {
+  loadHistoryCache();
+  try {
+    let raw = sessionStorage.getItem(CACHE_STORAGE_KEY) || localStorage.getItem(CACHE_STORAGE_KEY);
+    if (!raw) {
+      updateHistoryBadge();
+      return false;
+    }
+    const data = JSON.parse(raw);
+    if (!data || !data.savedAt || (Date.now() - data.savedAt) > CACHE_TTL_MS) {
+      localStorage.removeItem(CACHE_STORAGE_KEY);
+      sessionStorage.removeItem(CACHE_STORAGE_KEY);
+      updateHistoryBadge();
+      return false;
+    }
+
+    if (data.prospectingMode && MODE_CONFIG[data.prospectingMode]) {
+      state.prospectingMode = data.prospectingMode;
+      applyProspectingModeUI(state.prospectingMode);
+    }
+    if (data.origin) state.origin = data.origin;
+    if (data.waypoint) state.waypoint = data.waypoint;
+    if (data.dest) state.dest = data.dest;
+    if (data.radarCenter) state.radarCenter = data.radarCenter;
+    if (typeof data.detourKm === 'number') state.detourKm = data.detourKm;
+    if (typeof data.avoidHighways === 'boolean') state.avoidHighways = data.avoidHighways;
+    if (typeof data.radarKm === 'number') state.radarKm = data.radarKm;
+    if (data.tradeFilter) state.tradeFilter = data.tradeFilter;
+    if (data.legFilter) state.legFilter = data.legFilter;
+    if (data.radarTradeFilter) state.radarTradeFilter = data.radarTradeFilter;
+    if (Array.isArray(data.tour)) {
+      state.tour = data.tour;
+      data.tour.forEach(item => {
+        if (!state.tourHistory.some(h => h.id === item.id)) {
+          state.tourHistory.push({ ...item, addedAt: data.savedAt || Date.now() });
+        }
+      });
+      saveHistoryCache();
+    }
+    if (Array.isArray(data.dismissedIds)) state.dismissedIds = new Set(data.dismissedIds);
+
+    const originInput = document.getElementById('originInput');
+    const waypointInput = document.getElementById('waypointInput');
+    const destInput = document.getElementById('destInput');
+    const radarInput = document.getElementById('radarCityInput');
+
+    if (originInput && (data.originDraft || state.origin?.label)) {
+      originInput.value = data.originDraft || state.origin.label;
+    }
+    if (waypointInput && (data.waypointDraft || state.waypoint?.label)) {
+      waypointInput.value = data.waypointDraft || state.waypoint.label;
+    }
+    if (destInput && (data.destDraft || state.dest?.label)) {
+      destInput.value = data.destDraft || state.dest.label;
+    }
+    if (radarInput && data.radarDraft) {
+      radarInput.value = data.radarDraft;
+    }
+    if (state.radarCenter) {
+      const badge = document.getElementById('radarCityBadge');
+      if (badge) badge.textContent = state.radarCenter.label;
+    }
+
+    const avoidCb = document.getElementById('avoidHighwaysCheckbox');
+    if (avoidCb) avoidCb.checked = state.avoidHighways;
+    document.getElementById('detourSlider').value = state.detourKm;
+    document.getElementById('detourValueLabel').textContent = `${state.detourKm} km`;
+    document.getElementById('radarSlider').value = state.radarKm;
+    document.getElementById('radarRadiusLabel').textContent = `${state.radarKm} km`;
+
+    if (state.origin) {
+      const tag = document.getElementById('originSourceTag');
+      if (tag) {
+        tag.textContent = state.origin.source === 'gps' ? '✅ GPS (cache)' : '💾 Cache actif';
+        tag.className = 'text-[11px] font-semibold px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200';
+      }
+    }
+
+    return Boolean(state.origin || state.waypoint || state.dest || state.radarCenter || (data.originDraft || data.waypointDraft || data.destDraft));
+  } catch (e) {
+    return false;
+  }
+}
+
+window.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'hidden') saveTempCache();
+});
+window.addEventListener('pagehide', saveTempCache);
+window.addEventListener('beforeunload', saveTempCache);
+
+
+// ==================== MULTI-SOURCE PHONE & EMAIL ENRICHMENT ====================
+const contactCache = new Map();
+
+function normalizePhone(raw) {
+  if (!raw) return null;
+  const cleaned = String(raw).replace(/[^+\d]/g, '');
+  return cleaned.length >= 9 ? String(raw).trim() : null;
+}
+
+function normalizeEmail(raw) {
+  if (!raw) return null;
+  const match = String(raw).trim().match(/[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/);
+  return match ? match[0].toLowerCase() : null;
+}
+
+async function fetchGoogleContactViaVercelApi(a) {
+  if (!a || !a.name) return null;
+  if (!window.location.protocol.startsWith('http')) return null;
+
+  const cacheKey = `gapi:${String(a.name).toLowerCase()}|${String(a.city || '').toLowerCase()}|${a.cp || ''}`;
+  if (contactCache.has(cacheKey)) {
+    return contactCache.get(cacheKey);
+  }
+
+  try {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 3500);
+    const params = new URLSearchParams({
+      name: a.name,
+      city: a.city || '',
+      cp: a.cp || ''
+    });
+    const res = await fetch(`/api/contact?${params.toString()}`, { signal: controller.signal });
+    clearTimeout(timer);
+    if (!res.ok) {
+      contactCache.set(cacheKey, null);
+      return null;
+    }
+    const data = await res.json();
+    if (!data || data.configured === false) {
+      contactCache.set(cacheKey, null);
+      return null;
+    }
+    const parsed = {
+      phone: normalizePhone(data.phone),
+      email: normalizeEmail(data.email),
+      website: data.website || null,
+      source: data.source || 'Google API'
+    };
+    contactCache.set(cacheKey, parsed);
+    return parsed;
+  } catch (e) {
+    contactCache.set(cacheKey, null);
+    return null;
+  }
+}
+
+async function enrichArtisansContacts(artisans) {
+  if (!Array.isArray(artisans) || artisans.length === 0) return artisans;
+  const missing = artisans.filter(a => !a.phone || !a.email);
+  if (missing.length === 0) return artisans;
+
+  // Query Vercel /api/contact (Google search API) for top missing companies automatically
+  const targetsForGoogleApi = missing.slice(0, 8);
+  const googleMap = new Map();
+  await Promise.all(targetsForGoogleApi.map(async (item) => {
+    const g = await fetchGoogleContactViaVercelApi(item);
+    if (g && (g.phone || g.email || g.website)) {
+      googleMap.set(item.id, g);
+    }
+  }));
+
+  // Query Overpass around bounding box of missing artisans (with short timeout)
+  let lats = missing.map(a => a.lat).filter(Number.isFinite);
+  let lons = missing.map(a => a.lon).filter(Number.isFinite);
+  if (lats.length === 0 || lons.length === 0) return artisans;
+
+  const pad = 0.08;
+  const south = Math.min(...lats) - pad;
+  const north = Math.max(...lats) + pad;
+  const west = Math.min(...lons) - pad;
+  const east = Math.max(...lons) + pad;
+  const bboxKey = `${south.toFixed(2)},${west.toFixed(2)},${north.toFixed(2)},${east.toFixed(2)}`;
+
+  let osmNodes = contactCache.get(bboxKey);
+  if (!osmNodes) {
+    osmNodes = [];
+    try {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 3500);
+      const query = `[out:json][timeout:4];(node["phone"](${south},${west},${north},${east});node["contact:phone"](${south},${west},${north},${east});node["email"](${south},${west},${north},${east});node["contact:email"](${south},${west},${north},${east});way["phone"](${south},${west},${north},${east});way["contact:phone"](${south},${west},${north},${east});way["email"](${south},${west},${north},${east});way["contact:email"](${south},${west},${north},${east}););out center tags;`;
+      const res = await fetch('https://overpass-api.de/api/interpreter', {
+        method: 'POST',
+        body: 'data=' + encodeURIComponent(query),
+        signal: controller.signal
+      });
+      clearTimeout(timer);
+      if (res.ok) {
+        const data = await res.json();
+        osmNodes = (data.elements || []).map(el => {
+          const lat = el.lat ?? el.center?.lat;
+          const lon = el.lon ?? el.center?.lon;
+          const tags = el.tags || {};
+          return {
+            lat,
+            lon,
+            name: (tags.name || '').toLowerCase(),
+            phone: normalizePhone(tags['contact:phone'] || tags.phone || tags['contact:mobile']),
+            email: normalizeEmail(tags['contact:email'] || tags.email),
+            website: tags['contact:website'] || tags.website || null
+          };
+        }).filter(n => Number.isFinite(n.lat) && Number.isFinite(n.lon) && (n.phone || n.email));
+        contactCache.set(bboxKey, osmNodes);
+      }
+    } catch (e) {
+      contactCache.set(bboxKey, []);
+    }
+  }
+
+  return artisans.map(a => {
+    let phone = a.phone || null;
+    let email = a.email || null;
+    let website = a.website || null;
+    let contactSource = a.contactSource || null;
+
+    if (osmNodes && osmNodes.length > 0) {
+      const targetTokens = String(a.name || '')
+        .toLowerCase()
+        .replace(/\b(sarl|sas|eurl|sa|sci|couverture|charpente|toiture|batiment|bâtiment|etablissements|établissements|entreprise|ets)\b/g, ' ')
+        .split(/[^a-z0-9àâäéèêëîïôöùûüç]+/)
+        .filter(t => t.length >= 4);
+
+      let bestMatch = null;
+      let bestScore = 0;
+      for (const n of osmNodes) {
+        const distKm = haversineKm(a.lat, a.lon, n.lat, n.lon);
+        if (distKm > 1.5) continue;
+        let score = Math.max(0, 1.5 - distKm);
+        if (n.name && targetTokens.some(tok => n.name.includes(tok))) {
+          score += 5;
+        }
+        if (score > bestScore) {
+          bestScore = score;
+          bestMatch = n;
+        }
+      }
+      if (bestMatch && bestScore >= 1.2) {
+        if (!phone && bestMatch.phone) { phone = bestMatch.phone; contactSource = 'OSM'; }
+        if (!email && bestMatch.email) { email = bestMatch.email; contactSource = contactSource ? `${contactSource}+OSM` : 'OSM'; }
+        if (!website && bestMatch.website) website = bestMatch.website;
+      }
+    }
+
+    const gHit = googleMap.get(a.id);
+    if (gHit) {
+      if (!phone && gHit.phone) {
+        phone = gHit.phone;
+        contactSource = contactSource ? `${contactSource}+${gHit.source}` : gHit.source;
+      }
+      if (!email && gHit.email) {
+        email = gHit.email;
+        contactSource = contactSource ? `${contactSource}+${gHit.source}` : gHit.source;
+      }
+      if (!website && gHit.website) {
+        website = gHit.website;
+      }
+    }
+
+    return { ...a, phone, email, website, contactSource };
+  });
+}
+
+const targetedLookupCache = new Map();
+
+function buildTargetedSearchUrl(a, mode = 'all') {
+  const cleanName = String(a.name || '').trim();
+  const loc = [a.city, a.cp].filter(Boolean).join(' ').trim();
+  if (mode === 'phone') {
+    return `https://www.google.com/search?q=${encodeURIComponent(`"${cleanName}" ${loc} téléphone`.trim())}`;
+  }
+  if (mode === 'email') {
+    return `https://www.google.com/search?q=${encodeURIComponent(`"${cleanName}" ${loc} email contact "@"`.trim())}`;
+  }
+  const missingFields = [];
+  if (!a.phone) missingFields.push('téléphone');
+  if (!a.email) missingFields.push('email');
+  if (!a.website) missingFields.push('site web');
+  const fieldsStr = missingFields.length > 0 ? missingFields.join(' ') : 'téléphone email site web';
+  const q = `"${cleanName}" ${loc} ${fieldsStr}`.trim();
+  return `https://www.google.com/search?q=${encodeURIComponent(q)}`;
+}
+
+function runTargetedContactSearch(id, mode = 'all') {
+  const a = findArtisanById(id);
+  if (!a) return;
+  const searchUrl = buildTargetedSearchUrl(a, mode);
+  window.open(searchUrl, '_blank', 'noopener');
+  const label = mode === 'phone' ? 'téléphone' : mode === 'email' ? 'email' : 'téléphone / email / site';
+  showToast(`Recherche Google ouverte (${label}) : ${a.name}`);
+}
+
+function copyContactValue(value, label, btnEl) {
+  if (!value) return;
+  const onSuccess = () => {
+    showToast(`${label} copié : ${value}`);
+    if (btnEl) {
+      const prev = btnEl.textContent;
+      btnEl.textContent = '✓';
+      setTimeout(() => { btnEl.textContent = prev; }, 1400);
+    }
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(value).then(onSuccess).catch(() => {
+      fallbackCopyText(value);
+      onSuccess();
+    });
+  } else {
+    fallbackCopyText(value);
+    onSuccess();
+  }
+}
+
+function fallbackCopyText(text) {
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.style.position = 'fixed';
+  ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.select();
+  try { document.execCommand('copy'); } catch (e) {}
+  document.body.removeChild(ta);
+}
+
+function buildAiContactPrompt(a) {
+  const cleanName = String(a.name || '').trim();
+  const fullAddr = [a.address, a.cp, a.city].filter(Boolean).join(', ').trim();
+  return `Trouve le numéro de téléphone et l'adresse email de contact de l'entreprise "${cleanName}" située à ${fullAddr}. Donne uniquement les coordonnées vérifiées.`;
+}
+
+
+// ==================== VISIT REPORT GENERATION & EXPORTS ====================
+const REPORT_META_STORAGE_KEY = 'captoit_report_meta_v1';
+
+function saveReportMeta() {
+  try {
+    const author = document.getElementById('reportAuthorInput')?.value || '';
+    const sector = document.getElementById('reportSectorInput')?.value || '';
+    localStorage.setItem(REPORT_META_STORAGE_KEY, JSON.stringify({ author, sector }));
+  } catch (e) {}
+}
+
+function loadReportMeta() {
+  try {
+    const raw = localStorage.getItem(REPORT_META_STORAGE_KEY);
+    if (!raw) return;
+    const data = JSON.parse(raw);
+    if (data.author && document.getElementById('reportAuthorInput')) {
+      document.getElementById('reportAuthorInput').value = data.author;
+    }
+    if (data.sector && document.getElementById('reportSectorInput')) {
+      document.getElementById('reportSectorInput').value = data.sector;
+    }
+  } catch (e) {}
+}
+
+function getReportCompanies(scope = 'all_saved') {
+  const map = new Map();
+  if (scope === 'tour') {
+    state.tour.forEach((item, idx) => map.set(item.id, { ...item, tourOrder: idx + 1 }));
+  } else if (scope === 'history') {
+    pruneExpiredHistory();
+    state.tourHistory.forEach(item => map.set(item.id, { ...item }));
+  } else {
+    state.tour.forEach((item, idx) => map.set(item.id, { ...item, tourOrder: idx + 1 }));
+    pruneExpiredHistory();
+    state.tourHistory.forEach(item => {
+      if (!map.has(item.id)) map.set(item.id, { ...item });
+    });
+  }
+  return Array.from(map.values());
+}
+
+function openVisitReportModal(defaultScope = null) {
+  loadReportMeta();
+  const scopeSel = document.getElementById('reportScopeSelect');
+  if (defaultScope && scopeSel) {
+    scopeSel.value = defaultScope;
+  } else if (scopeSel) {
+    scopeSel.value = state.tour.length > 0 ? 'all_saved' : 'history';
+  }
+
+  const sectorInput = document.getElementById('reportSectorInput');
+  if (sectorInput && !sectorInput.value.trim()) {
+    const modeLabel = getCurrentModeConfig().label;
+    if (state.origin && state.dest) {
+      sectorInput.value = `Tournée ${modeLabel} : ${state.origin.label.split('(')[0].trim()} → ${state.dest.label.split('(')[0].trim()}`;
+    } else if (state.radarCenter) {
+      sectorInput.value = `Prospection ${modeLabel} — Secteur ${state.radarCenter.label}`;
+    } else {
+      sectorInput.value = `Rapport de prospection terrain ${modeLabel}`;
+    }
+  }
+
+  document.getElementById('visitReportModal').classList.remove('hidden');
+  renderVisitReportPreview();
+}
+
+function closeVisitReportModal() {
+  document.getElementById('visitReportModal').classList.add('hidden');
+}
+
+function generateEnrichedVisitNarratives(c, index) {
+  const isNew = Boolean(c.isNewCompany || isUnderOneYear(c.creationDate));
+  const hasDirector = c.director && c.director !== 'Non publié';
+  const contactPerson = hasDirector ? `M./Mme ${c.director}` : `le responsable d'exploitation sur site`;
+  const isITI = c.naf === '43.31Z';
+  const tradeFocus = isITI
+    ? 'solutions de doublage thermique et acoustique intérieur (ITI)'
+    : c.naf === '43.91A'
+      ? 'isolation thermique par l’extérieur (sarking, caissons chevronnés et complexes toiture)'
+      : 'isolation réflective alvéolaire sous/sur rampants et rénovation de couverture';
+
+  const statusTags = [
+    { label: 'Contact établi sur place', color: 'bg-emerald-100 text-emerald-800 border-emerald-300' },
+    { label: 'Passage dépôt / chantier', color: 'bg-blue-100 text-blue-800 border-blue-300' },
+    { label: 'Visite de qualification', color: 'bg-amber-100 text-amber-800 border-amber-300' }
+  ];
+  const tag = statusTags[index % statusTags.length];
+
+  const contextTemplates = [
+    `Passage terrain au siège / dépôt à ${c.city} (${c.cp}). Présentation de notre gamme ${tradeFocus} et point sur les chantiers de rénovation énergétique en cours sur le secteur.`,
+    `Visite de prospection ciblée auprès de ${contactPerson}. Échange sur les habitudes d'approvisionnement négoce, les contraintes de mise en œuvre et l'intérêt pour nos solutions à forte résistance thermique.`,
+    `Rencontre terrain à ${c.city} afin de qualifier le potentiel annuel de l'entreprise (${c.staff || 'structure artisanale'}) et présenter nos nouveautés produits ainsi que l'accompagnement technique chantier.`
+  ];
+
+  const followUpTemplates = [
+    `Envoi de la documentation technique et grille tarifaire négoce partenaire + relance téléphonique sous 7 jours pour chiffrage d'un premier chantier test.`,
+    `Transmission des fiches techniques / certificats ACERMI par mail et mise en relation avec le négoce de proximité pour suivi des commandes.`,
+    `Planifier un point d'avancement lors du prochain passage sur le secteur ${String(c.cp || '').slice(0, 2)} et proposer un accompagnement démarrage chantier.`
+  ];
+
+  const newCompanyNote = isNew
+    ? ` Jeune entreprise créée le ${formatCreationDate(c.creationDate)} (< 1 an) : fort enjeu de référencement dès le démarrage d'activité.`
+    : '';
+
+  return {
+    statusLabel: tag.label,
+    statusClass: tag.color,
+    objective: `Présentation gamme & qualification besoins (${isITI ? 'ITI / Plâtrerie' : 'ITE / Toiture'})`,
+    summary: contextTemplates[index % contextTemplates.length] + newCompanyNote,
+    nextStep: followUpTemplates[index % followUpTemplates.length]
+  };
+}
+
+function renderVisitReportPreview() {
+  const scope = document.getElementById('reportScopeSelect')?.value || 'all_saved';
+  const author = document.getElementById('reportAuthorInput')?.value.trim() || 'Florian Guy — ACTIS';
+  const sector = document.getElementById('reportSectorInput')?.value.trim() || 'Prospection terrain';
+  let companies = getReportCompanies(scope);
+  if (scope === 'new_only') {
+    companies = getReportCompanies('all_saved').filter(c => c.isNewCompany || isUnderOneYear(c.creationDate));
+  }
+  const dateStr = new Date().toLocaleDateString('fr-FR', { weekday: 'long', day: '2-digit', month: 'long', year: 'numeric' });
+  const cities = [...new Set(companies.map(c => c.city).filter(Boolean))];
+  const citiesSummary = cities.length > 0 ? cities.slice(0, 5).join(', ') + (cities.length > 5 ? ` (+${cities.length - 5})` : '') : 'Secteur régional';
+
+  const container = document.getElementById('visitReportPreviewBody');
+  document.getElementById('visitReportSubtitle').textContent = `${companies.length} compte(s)-rendu(s) de visite • Généré le ${dateStr}`;
+
+  const newCount = companies.filter(c => c.isNewCompany || isUnderOneYear(c.creationDate)).length;
+  const phoneCount = companies.filter(c => Boolean(c.phone)).length;
+  const emailCount = companies.filter(c => Boolean(c.email)).length;
+
+  if (companies.length === 0) {
+    container.innerHTML = `
+      <div class="border-2 border-dashed border-slate-300 rounded-xl p-8 text-center space-y-2">
+        <div class="text-3xl">📋</div>
+        <h3 class="font-bold text-slate-800 text-sm">Aucune entreprise dans ce périmètre</h3>
+        <p class="text-xs text-slate-500 max-w-md mx-auto">
+          Ajoutez d'abord des entreprises à votre tournée depuis <em>Sur mon trajet</em> ou <em>Autour de moi</em> pour générer votre rapport.
+        </p>
+      </div>
+    `;
+    return;
+  }
+
+  const rowsHtml = companies.map((c, idx) => {
+    const isNew = Boolean(c.isNewCompany || isUnderOneYear(c.creationDate));
+    const narr = generateEnrichedVisitNarratives(c, idx);
+    return `
+      <div class="border border-slate-200 rounded-xl p-4 bg-white shadow-2xs space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="px-2.5 py-0.5 rounded bg-slate-900 text-white font-extrabold text-xs">Visite #${idx + 1}</span>
+            <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-800 text-[11px] font-bold border border-slate-200">${escapeHtml(c.trade)} (${escapeHtml(c.naf)})</span>
+            <span class="px-2 py-0.5 rounded border text-[11px] font-bold ${narr.statusClass}">${escapeHtml(narr.statusLabel)}</span>
+            ${isNew ? '<span class="px-2 py-0.5 rounded bg-cyan-400 text-cyan-950 font-extrabold text-[11px]">✨ Création &lt; 1 an</span>' : ''}
+          </div>
+          <span class="text-[11px] font-mono text-slate-500">SIRET : ${escapeHtml(c.siret || 'NC')}</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-2 text-xs">
+          <div>
+            <div class="font-extrabold text-slate-900 text-sm">${escapeHtml(c.name)}</div>
+            <div class="text-slate-600 mt-0.5">📍 ${escapeHtml(c.address)} — <strong>${escapeHtml(c.cp)} ${escapeHtml(c.city)}</strong></div>
+          </div>
+          <div class="text-slate-600 space-y-0.5 md:text-right">
+            <div>👤 Interlocuteur / Dirigeant : <strong class="text-slate-800">${escapeHtml(c.director || 'Non publié')}</strong></div>
+            <div>👥 Structure : <strong class="text-slate-800">${escapeHtml(c.staff || 'NC')}</strong> • 📅 Création : ${formatCreationDate(c.creationDate)}</div>
+            ${c.phone ? `<div>📞 Tél : <strong class="text-slate-800">${escapeHtml(c.phone)}</strong></div>` : ''}
+            ${c.email ? `<div>✉️ Email : <strong class="text-slate-800">${escapeHtml(c.email)}</strong></div>` : ''}
+            ${c.website ? `<div>🌐 Site : <strong class="text-slate-800">${escapeHtml(c.website)}</strong></div>` : ''}
+          </div>
+        </div>
+
+        <div class="bg-slate-50 border border-slate-200/80 rounded-lg p-3 space-y-1.5 text-xs">
+          <div class="text-slate-700"><strong class="text-slate-900">🎯 Objet de la visite :</strong> ${escapeHtml(narr.objective)}</div>
+          <div class="text-slate-700 leading-relaxed"><strong class="text-slate-900">📝 Compte-rendu d'échange :</strong> ${escapeHtml(narr.summary)}</div>
+          <div class="text-emerald-900 bg-emerald-50/80 border border-emerald-200 rounded px-2.5 py-1.5 mt-1">
+            <strong>➡️ Action &amp; suivi :</strong> ${escapeHtml(narr.nextStep)}
+          </div>
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  container.innerHTML = `
+    <div class="border border-slate-200 rounded-xl p-4 sm:p-5 bg-slate-900 text-white space-y-4">
+      <div class="flex flex-wrap items-start justify-between gap-4">
+        <div>
+          <div class="text-[11px] uppercase tracking-wider text-amber-400 font-bold">Compte-rendu de tournée commerciale</div>
+          <h3 class="text-base sm:text-lg font-extrabold mt-0.5">${escapeHtml(sector)}</h3>
+          <div class="text-xs text-slate-300 mt-1">Commercial : <strong>${escapeHtml(author)}</strong> • Date : ${escapeHtml(dateStr)}</div>
+          <div class="text-xs text-slate-400 mt-0.5">Communes couvertes : ${escapeHtml(citiesSummary)}</div>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center">
+          <div class="bg-slate-800 px-3 py-2 rounded-lg border border-slate-700">
+            <div class="text-base font-black text-white">${companies.length}</div>
+            <div class="text-[10px] text-slate-400 uppercase">Visites</div>
+          </div>
+          <div class="bg-slate-800 px-3 py-2 rounded-lg border border-slate-700">
+            <div class="text-base font-black text-cyan-400">${newCount}</div>
+            <div class="text-[10px] text-slate-400 uppercase">&lt; 1 an</div>
+          </div>
+          <div class="bg-slate-800 px-3 py-2 rounded-lg border border-slate-700">
+            <div class="text-base font-black text-emerald-400">${phoneCount}</div>
+            <div class="text-[10px] text-slate-400 uppercase">Tél qualifiés</div>
+          </div>
+          <div class="bg-slate-800 px-3 py-2 rounded-lg border border-slate-700">
+            <div class="text-base font-black text-amber-400">${emailCount}</div>
+            <div class="text-[10px] text-slate-400 uppercase">Emails</div>
+          </div>
+        </div>
+      </div>
+      <div class="text-xs text-slate-200 bg-slate-800/80 border border-slate-700 rounded-lg p-3 leading-relaxed">
+        <strong>Synthèse de la journée :</strong> Tournée terrain réalisée auprès de <strong>${companies.length} entreprise(s)</strong> spécialisée(s) sur l'axe <em>${escapeHtml(sector)}</em>. L'ensemble des comptes visités a fait l'objet d'une qualification de structure, d'une présentation des solutions techniques et de la planification d'actions de suivi commercial.
+      </div>
+    </div>
+
+    <div class="space-y-3">
+      ${rowsHtml}
+    </div>
+  `;
+}
+
+function buildVisitReportPlainText() {
+  const scope = document.getElementById('reportScopeSelect')?.value || 'all_saved';
+  const author = document.getElementById('reportAuthorInput')?.value.trim() || 'Florian Guy — ACTIS';
+  const sector = document.getElementById('reportSectorInput')?.value.trim() || 'Prospection terrain';
+  let companies = getReportCompanies(scope);
+  if (scope === 'new_only') {
+    companies = getReportCompanies('all_saved').filter(c => c.isNewCompany || isUnderOneYear(c.creationDate));
+  }
+  const dateStr = new Date().toLocaleDateString('fr-FR', { weekday: 'long', day: '2-digit', month: 'long', year: 'numeric' });
+  const cities = [...new Set(companies.map(c => c.city).filter(Boolean))];
+
+  const lines = [
+    `COMPTE-RENDU DE VISITE TERRAIN — ${sector.toUpperCase()}`,
+    `Date : ${dateStr} | Commercial : ${author}`,
+    `Périmètre : ${companies.length} visite(s) réalisée(s) | Secteurs : ${cities.join(', ') || 'Régional'}`,
+    `====================================================================`,
+    ``,
+    `SYNTHÈSE DE TOURNÉE :`,
+    `Prospection terrain menée auprès de ${companies.length} entreprise(s) qualifiée(s) afin de présenter nos solutions techniques, identifier les chantiers en cours et renforcer le maillage avec nos partenaires négoces locaux.`,
+    ``
+  ];
+
+  companies.forEach((c, i) => {
+    const isNew = Boolean(c.isNewCompany || isUnderOneYear(c.creationDate));
+    const narr = generateEnrichedVisitNarratives(c, i);
+    lines.push(`VISITE #${i + 1} — ${c.name} [${narr.statusLabel}]`);
+    lines.push(`• Activité : ${c.trade} (NAF ${c.naf}) | Effectif : ${c.staff || 'NC'} | Création : ${formatCreationDate(c.creationDate)}${isNew ? ' (Création < 1 an)' : ''}`);
+    lines.push(`• Adresse : ${c.address}, ${c.cp} ${c.city} | SIRET : ${c.siret || 'NC'}`);
+    lines.push(`• Dirigeant / Contact : ${c.director || 'Non publié'}${c.phone ? ' | Tél : ' + c.phone : ''}${c.email ? ' | Email : ' + c.email : ''}${c.website ? ' | Site : ' + c.website : ''}`);
+    lines.push(`• Objet : ${narr.objective}`);
+    lines.push(`• Compte-rendu : ${narr.summary}`);
+    lines.push(`• Suite à donner : ${narr.nextStep}`);
+    lines.push(`--------------------------------------------------------------------`);
+  });
+
+  lines.push(``);
+  lines.push(`Les fiches entreprises et actions de suivi ont été enregistrées pour relance commerciale et accompagnement chiffrage sur les prochains dossiers.`);
+
+  return lines.join('\n');
+}
+
+function copyVisitReportText() {
+  const txt = buildVisitReportPlainText();
+  copyContactValue(txt, 'Rapport de visite complet');
+}
+
+function exportVisitReportCSV() {
+  const scope = document.getElementById('reportScopeSelect')?.value || 'all_saved';
+  let companies = getReportCompanies(scope);
+  if (scope === 'new_only') {
+    companies = getReportCompanies('all_saved').filter(c => c.isNewCompany || isUnderOneYear(c.creationDate));
+  }
+  if (companies.length === 0) {
+    showToast("Aucune entreprise à exporter.");
+    return;
+  }
+  const header = "Visite;Entreprise;Statut_Visite;Metier;Code_NAF;Adresse;Code_Postal;Ville;Dirigeant_Legal;Effectif;Date_Creation;Moins_1_An;SIRET;Telephone;Email;Site_Web;Compte_Rendu;Action_Suivi\n";
+  const rows = companies.map((c, i) => {
+    const isNew = Boolean(c.isNewCompany || isUnderOneYear(c.creationDate));
+    const narr = generateEnrichedVisitNarratives(c, i);
+    const esc = (v) => `"${String(v || '').replace(/"/g, '""')}"`;
+    return [
+      i + 1,
+      esc(c.name),
+      esc(narr.statusLabel),
+      esc(c.trade),
+      esc(c.naf),
+      esc(c.address),
+      esc(c.cp),
+      esc(c.city),
+      esc(c.director),
+      esc(c.staff),
+      esc(formatCreationDate(c.creationDate)),
+      esc(isNew ? 'Oui' : 'Non'),
+      esc(c.siret),
+      esc(c.phone),
+      esc(c.email),
+      esc(c.website),
+      esc(narr.summary),
+      esc(narr.nextStep)
+    ].join(';');
+  }).join('\n');
+
+  const dateTag = new Date().toISOString().slice(0, 10);
+  const blob = new Blob(["﻿" + header + rows], { type: 'text/csv;charset=utf-8;' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `rapport_visite_captoit_${dateTag}.csv`;
+  a.click();
+  showToast("Export CSV du rapport de visite téléchargé !");
+}
+
+function downloadVisitReportHTML() {
+  const scope = document.getElementById('reportScopeSelect')?.value || 'all_saved';
+  const author = document.getElementById('reportAuthorInput')?.value.trim() || 'Florian Guy — ACTIS';
+  const sector = document.getElementById('reportSectorInput')?.value.trim() || 'Prospection terrain';
+  let companies = getReportCompanies(scope);
+  if (scope === 'new_only') {
+    companies = getReportCompanies('all_saved').filter(c => c.isNewCompany || isUnderOneYear(c.creationDate));
+  }
+  if (companies.length === 0) {
+    showToast("Aucune entreprise à inclure dans la fiche.");
+    return;
+  }
+  const dateStr = new Date().toLocaleDateString('fr-FR', { weekday: 'long', day: '2-digit', month: 'long', year: 'numeric' });
+  const cities = [...new Set(companies.map(c => c.city).filter(Boolean))];
+  const cards = companies.map((c, i) => {
+    const isNew = Boolean(c.isNewCompany || isUnderOneYear(c.creationDate));
+    const narr = generateEnrichedVisitNarratives(c, i);
+    return `
+      <div class="visit-card">
+        <div class="visit-top">
+          <div>
+            <span class="badge-num">VISITE #${i + 1}</span>
+            <strong class="comp-name">${escapeHtml(c.name)}</strong>
+            <span class="badge-trade">${escapeHtml(c.trade)} (${escapeHtml(c.naf)})</span>
+            ${isNew ? '<span class="badge-new">Création &lt; 1 an</span>' : ''}
+          </div>
+          <span class="badge-status">${escapeHtml(narr.statusLabel)}</span>
+        </div>
+        <div class="visit-grid">
+          <div>
+            <div><strong>Adresse :</strong> ${escapeHtml(c.address)}, ${escapeHtml(c.cp)} ${escapeHtml(c.city)}</div>
+            <div><strong>SIRET :</strong> ${escapeHtml(c.siret || 'NC')} • <strong>Création :</strong> ${formatCreationDate(c.creationDate)}</div>
+          </div>
+          <div>
+            <div><strong>Dirigeant :</strong> ${escapeHtml(c.director || 'Non publié')} (${escapeHtml(c.staff || 'NC')})</div>
+            <div><strong>Contact :</strong> ${c.phone ? `Tél ${escapeHtml(c.phone)}` : 'Tél NC'}${c.email ? ` • ${escapeHtml(c.email)}` : ''}${c.website ? ` • ${escapeHtml(c.website)}` : ''}</div>
+          </div>
+        </div>
+        <div class="visit-notes">
+          <div><strong>Objet :</strong> ${escapeHtml(narr.objective)}</div>
+          <div style="margin-top:4px;"><strong>Compte-rendu d'échange :</strong> ${escapeHtml(narr.summary)}</div>
+          <div class="next-step"><strong>Action &amp; suivi :</strong> ${escapeHtml(narr.nextStep)}</div>
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  const printableDoc = `<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Compte-Rendu de Visite — ${escapeHtml(sector)}</title>
+<style>
+  body { font-family: Arial, Helvetica, sans-serif; color: #0f172a; margin: 28px; font-size: 12px; line-height: 1.45; }
+  .header { border-bottom: 3px solid #0f172a; padding-bottom: 14px; margin-bottom: 16px; display: flex; justify-content: space-between; align-items: flex-end; }
+  h1 { margin: 0; font-size: 19px; letter-spacing: 0.2px; }
+  .meta { color: #475569; font-size: 12px; margin-top: 4px; }
+  .intro-box { background: #f1f5f9; border-left: 4px solid #0f172a; padding: 10px 14px; margin-bottom: 18px; border-radius: 4px; }
+  .visit-card { border: 1px solid #cbd5e1; border-radius: 8px; padding: 12px 14px; margin-bottom: 12px; page-break-inside: avoid; }
+  .visit-top { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #e2e8f0; padding-bottom: 8px; margin-bottom: 8px; flex-wrap: wrap; gap: 6px; }
+  .badge-num { background: #0f172a; color: #fff; font-weight: bold; padding: 2px 7px; border-radius: 4px; font-size: 11px; margin-right: 6px; }
+  .comp-name { font-size: 14px; margin-right: 6px; }
+  .badge-trade { background: #e2e8f0; color: #1e293b; padding: 2px 6px; border-radius: 4px; font-size: 11px; font-weight: bold; }
+  .badge-new { background: #cffafe; color: #155e75; padding: 2px 6px; border-radius: 4px; font-size: 11px; font-weight: bold; margin-left: 4px; }
+  .badge-status { background: #dcfce7; color: #166534; border: 1px solid #86efac; padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: bold; }
+  .visit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 8px; color: #334155; }
+  .visit-notes { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 9px 11px; }
+  .next-step { margin-top: 6px; color: #065f46; background: #ecfdf5; border: 1px solid #a7f3d0; padding: 5px 8px; border-radius: 4px; }
+  .closing { margin-top: 18px; padding-top: 12px; border-top: 1px solid #cbd5e1; color: #334155; }
+  @media print { .no-print { display: none; } body { margin: 14px; } }
+</style>
+</head>
+<body>
+  <div class="no-print" style="margin-bottom:14px;padding:10px;background:#fef3c7;border:1px solid #f59e0b;border-radius:6px;">
+    <button onclick="window.print()" style="background:#0f172a;color:#fff;border:none;padding:8px 14px;border-radius:6px;font-weight:bold;cursor:pointer;">🖨️ Imprimer / Enregistrer en PDF</button>
+  </div>
+  <div class="header">
+    <div>
+      <h1>COMPTE-RENDU DE VISITE TERRAIN — ${escapeHtml(sector)}</h1>
+      <div class="meta">Rédacteur : <strong>${escapeHtml(author)}</strong> • Date : ${escapeHtml(dateStr)}</div>
+    </div>
+    <div style="text-align:right;">
+      <strong>${companies.length} visite(s) qualifiée(s)</strong><br>
+      <span style="color:#475569;font-size:11px;">Secteurs : ${escapeHtml(cities.join(', ') || 'Régional')}</span>
+    </div>
+  </div>
+  <div class="intro-box">
+    <strong>Synthèse de tournée :</strong> Prospection commerciale menée sur le secteur <em>${escapeHtml(sector)}</em> auprès de ${companies.length} entreprise(s) qualifiée(s), incluant la présentation des gammes techniques, le relevé des besoins chantiers et la planification des relances.
+  </div>
+  ${cards}
+  <div class="closing">
+    L'ensemble des fiches contacts et actions de suivi a été consolidé pour relance commerciale et accompagnement technique sur les prochains dossiers.
+  </div>
+</body>
+</html>`;
+
+  const dateTag = new Date().toISOString().slice(0, 10);
+  const blob = new Blob([printableDoc], { type: 'text/html;charset=utf-8;' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `compte_rendu_visite_${dateTag}.html`;
+  a.click();
+  showToast("Compte-rendu de visite téléchargé (imprimable en PDF) !");
+}
+
+function buildQuickCopyArtisanText(a) {
+  if (!a) return '';
+  const parts = [
+    a.name,
+    [a.address, a.cp, a.city].filter(Boolean).join(' '),
+    a.director && a.director !== 'Non publié' ? `Dirigeant : ${a.director}` : '',
+    a.phone ? `Tél : ${a.phone}` : '',
+    a.email ? `Email : ${a.email}` : '',
+    a.siret ? `SIRET : ${a.siret}` : ''
+  ].filter(Boolean);
+  return parts.join(' | ');
+}
+
+function copyArtisanQuick(id, btnEl) {
+  const a = findArtisanById(id);
+  if (!a) return;
+  copyContactValue(buildQuickCopyArtisanText(a), 'Infos artisan', btnEl);
+}
+
+function buildContactBlockHTML(a) {
+  const annuaireUrl = `https://annuaire-entreprises.data.gouv.fr/entreprise/${encodeURIComponent(a.siret || a.name)}`;
+  const searchUrl = buildTargetedSearchUrl(a);
+  const aiPrompt = encodeURIComponent(buildAiContactPrompt(a));
+  const chatGptUrl = `https://chatgpt.com/?q=${aiPrompt}`;
+
+  return `
+    <div class="mt-2.5 pt-2 border-t border-slate-100 flex flex-wrap items-center justify-between gap-1.5 text-[11px]">
+      <div class="flex flex-wrap items-center gap-1.5">
+        <button type="button" onclick="copyArtisanQuick('${a.id}', this)" class="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-slate-900 hover:bg-slate-800 text-white font-bold transition shadow-2xs cursor-pointer" title="Copier rapidement nom, adresse, dirigeant et coordonnées">
+          📋 Copier
+        </button>
+        <a href="${searchUrl}" target="_blank" rel="noopener" class="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-blue-600 hover:bg-blue-700 text-white font-bold transition shadow-2xs" title="Rechercher le téléphone et l'email sur Google">
+          🔍 Google
+        </a>
+        <a href="${chatGptUrl}" target="_blank" rel="noopener" onclick="copyContactValue(buildAiContactPrompt(findArtisanById('${a.id}')), 'Prompt IA')" class="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-emerald-600 hover:bg-emerald-700 text-white font-bold transition shadow-2xs" title="Ouvrir ChatGPT avec le nom et l'adresse pré-remplis">
+          🤖 ChatGPT
+        </a>
+      </div>
+      <a href="${annuaireUrl}" target="_blank" rel="noopener" class="text-[11px] font-semibold text-slate-500 hover:underline">Annuaire</a>
+    </div>
+  `;
+}
+
+// ==================== CONSTANTS & STATE ====================
+const CORRIDOR_MAX_VISIBLE_CARDS = 5;
+
+const MODE_CONFIG = {
+  ITE: {
+    code: 'ITE',
+    label: 'ITE',
+    badgeText: 'ITE • Couvreurs & Charpentiers',
+    subtitleHTML: 'Itinéraires Couvreurs &amp; Charpentiers • <span class="text-amber-400/90 font-medium">Flux SIRENE / INSEE (43.91A / 43.91B)</span>',
+    nafCodes: ['43.91A', '43.91B'],
+    nafParam: '43.91A,43.91B',
+    badgeClass: 'text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/50 hover:bg-amber-500/30 transition cursor-pointer flex items-center gap-1'
+  },
+  ITI: {
+    code: 'ITI',
+    label: 'ITI',
+    badgeText: 'ITI • Plaquistes',
+    subtitleHTML: 'Itinéraires Plaquistes • <span class="text-cyan-400/90 font-medium">Flux SIRENE / INSEE (43.31Z)</span>',
+    nafCodes: ['43.31Z'],
+    nafParam: '43.31Z',
+    badgeClass: 'text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-cyan-500/20 text-cyan-300 border border-cyan-400/50 hover:bg-cyan-500/30 transition cursor-pointer flex items-center gap-1'
+  }
+};
+
+function getCurrentModeConfig() {
+  return MODE_CONFIG[state.prospectingMode] || MODE_CONFIG.ITE;
+}
+
+function getTradeLabelFromNaf(naf) {
+  if (naf === '43.91B') return 'Couvreur';
+  if (naf === '43.91A') return 'Charpentier';
+  if (naf === '43.31Z') return 'Plaquiste';
+  return 'Artisan';
+}
+
+function openModeSelectionGate() {
+  const gate = document.getElementById('modeSelectionGate');
+  if (gate) gate.classList.remove('hidden');
+}
+
+function applyProspectingModeUI(mode) {
+  const cfg = MODE_CONFIG[mode] || MODE_CONFIG.ITE;
+  const btn = document.getElementById('activeModeHeaderBtn');
+  const badge = document.getElementById('activeModeHeaderBadge');
+  const sub = document.getElementById('headerSubtitleText');
+  if (btn) btn.className = cfg.badgeClass;
+  if (badge) badge.textContent = cfg.badgeText;
+  if (sub) sub.innerHTML = cfg.subtitleHTML;
+}
+
+function savePermanentProspectingMode(mode) {
+  try {
+    localStorage.setItem(PERMANENT_MODE_KEY, mode);
+  } catch (e) {}
+}
+
+function loadPermanentProspectingMode() {
+  try {
+    const saved = localStorage.getItem(PERMANENT_MODE_KEY);
+    return (saved === 'ITE' || saved === 'ITI') ? saved : null;
+  } catch (e) {
+    return null;
+  }
+}
+
+function selectProspectingMode(mode, skipReload = false) {
+  const normalized = (mode === 'ITI') ? 'ITI' : 'ITE';
+  const changed = state.prospectingMode !== normalized;
+  state.prospectingMode = normalized;
+  savePermanentProspectingMode(normalized);
+  applyProspectingModeUI(normalized);
+
+  const gate = document.getElementById('modeSelectionGate');
+  if (gate) gate.classList.add('hidden');
+
+  if (changed) {
+    state.apiCache.clear();
+    state.corridorPool = [];
+    state.radarPool = [];
+    state.selectedRadarId = null;
+    state.tradeFilter = 'all';
+    state.radarTradeFilter = 'all';
+    saveTempCache();
+  }
+
+  if (!skipReload) {
+    if (state.origin && state.dest) {
+      launchCorridorSearch();
+    } else if (state.activeTab === 'radar' && state.radarCenter) {
+      loadRadarArtisans();
+    } else {
+      renderCorridorResults();
+      drawCorridorMap();
+    }
+  }
+}
+
+const state = {
+  prospectingMode: 'ITE',
+  activeTab: 'corridor',
+  origin: null,   // { label, lat, lon, source: 'gps'|'city' }
+  waypoint: null, // { label, lat, lon }
+  dest: null,     // { label, lat, lon }
+  detourKm: 15,
+  avoidHighways: true,
+  tradeFilter: 'all', // 'all' | '43.91B' | '43.91A'
+  legFilter: 'all',   // 'all' | 'aller' | 'retour'
+  corridorPool: [],
+  routeGeometry: null, // Array of [lat, lon] from OSRM real road route
+  routeBaseKm: 0,
+  routeBaseMin: 0,
+  dismissedIds: new Set(),
+  lastDismissedId: null,
+  tour: [], // ordered array of artisan objects
+  radarCenter: null, // { label, lat, lon }
+  radarKm: 20,
+  radarTradeFilter: 'all',
+  radarPool: [],
+  selectedRadarId: null,
+  tourHistory: [],
+  historyTradeFilter: 'all',
+  apiCache: new Map(),
+  roadCache: new Map(),
+  lastApiRequestTime: 0
+};
+
+// Fallback sample dataset (only used if SIRENE API is unreachable)
+const FALLBACK_ARTISANS = [
+  { id: 'fb-1', name: 'SARL LIMOUSIN COUVERTURE ZINGUERIE', naf: '43.91B', trade: 'Couvreur', address: '14 Rue de Toulouse', cp: '87000', city: 'Limoges', lat: 45.8245, lon: 1.2611, director: 'Marc Delage', staff: '6 à 9 salariés', siret: '81245678900014', creationDate: '2026-04-15' },
+  { id: 'fb-2', name: 'CHARPENTES DU HAUT LIMOUSIN', naf: '43.91A', trade: 'Charpentier', address: 'Zone Artisanale La Croix', cp: '87380', city: 'Magnac-Bourg', lat: 45.6162, lon: 1.4485, director: 'Laurent Peyrot', staff: '3 à 5 salariés', siret: '79451236800021', creationDate: '2018-03-10' },
+  { id: 'fb-3', name: 'ETABLISSEMENTS POUYADOUX COUVERTURE', naf: '43.91B', trade: 'Couvreur', address: '8 Avenue du Général de Gaulle', cp: '87500', city: 'Saint-Yrieix-la-Perche', lat: 45.5144, lon: 1.2033, director: 'Christophe Pouyadoux', staff: '10 à 19 salariés', siret: '48963214500019', creationDate: '2012-09-22' },
+  { id: 'fb-4', name: 'CHARPENTE BOIS CORRÈZE', naf: '43.91A', trade: 'Charpentier', address: '22 Route de Limoges', cp: '19140', city: 'Uzerche', lat: 45.4241, lon: 1.5633, director: 'Sylvain Chaumeil', staff: '6 à 9 salariés', siret: '51239874100032', creationDate: '2026-07-02' },
+  { id: 'fb-5', name: 'BRIVE TOITURE & ARDOISE', naf: '43.91B', trade: 'Couvreur', address: '115 Avenue Ribot', cp: '19100', city: 'Brive-la-Gaillarde', lat: 45.1589, lon: 1.5332, director: 'Olivier Farge', staff: '10 à 19 salariés', siret: '82345612300011', creationDate: '2016-05-18' },
+  { id: 'fb-6', name: 'ATELIER CHARPENTE TRADITIONNELLE 19', naf: '43.91A', trade: 'Charpentier', address: '4 Impasse des Artisans', cp: '19240', city: 'Allassac', lat: 45.2583, lon: 1.4756, director: 'Damien Lachaud', staff: '1 ou 2 salariés', siret: '88451296300017', creationDate: '2020-11-04' },
+  { id: 'fb-7', name: 'TOITURES DE LA VIENNE', naf: '43.91B', trade: 'Couvreur', address: '19 Rue Jean Jaurès', cp: '87200', city: 'Saint-Junien', lat: 45.8872, lon: 0.9014, director: 'Nicolas Verdier', staff: '6 à 9 salariés', siret: '53147896500028', creationDate: '2015-01-19' },
+  { id: 'fb-8', name: 'CHARPENTE & OSSATURE PÉRIGORD', naf: '43.91A', trade: 'Charpentier', address: 'Route de Périgueux', cp: '24300', city: 'Nontron', lat: 45.5294, lon: 0.6619, director: 'Thierry Lassaigne', staff: '3 à 5 salariés', siret: '49874563200015', creationDate: '2019-06-30' },
+  { id: 'fb-9', name: 'LIMOUSIN PLACO & ISOLATION', naf: '43.31Z', trade: 'Plaquiste', address: '12 Rue Frédéric Bastiat', cp: '87280', city: 'Limoges', lat: 45.8712, lon: 1.2895, director: 'Jérôme Vergne', staff: '6 à 9 salariés', siret: '83124598700012', creationDate: '2026-03-12' },
+  { id: 'fb-10', name: 'CORRÈZE CLOISONS & DOUBLAGE', naf: '43.31Z', trade: 'Plaquiste', address: '9 Avenue Pasteur', cp: '19100', city: 'Brive-la-Gaillarde', lat: 45.1622, lon: 1.5241, director: 'Sébastien Marty', staff: '3 à 5 salariés', siret: '84561239800019', creationDate: '2019-09-05' },
+  { id: 'fb-11', name: 'ATELIER PLATRERIE DU CENTRE', naf: '43.31Z', trade: 'Plaquiste', address: '5 Route de Toulouse', cp: '87380', city: 'Magnac-Bourg', lat: 45.6151, lon: 1.4512, director: 'Kévin Bourdeau', staff: '1 ou 2 salariés', siret: '89234561200014', creationDate: '2021-04-20' }
+];
+
+// ==================== COMPANY AGE HELPERS (< 1 YEAR) ====================
+function isUnderOneYear(dateStr) {
+  if (!dateStr) return false;
+  const created = new Date(dateStr);
+  if (isNaN(created.getTime())) return false;
+  const oneYearAgo = new Date();
+  oneYearAgo.setFullYear(oneYearAgo.getFullYear() - 1);
+  return created >= oneYearAgo;
+}
+
+function formatCreationDate(dateStr) {
+  if (!dateStr) return 'Date NC';
+  const d = new Date(dateStr);
+  if (isNaN(d.getTime())) return String(dateStr);
+  return d.toLocaleDateString('fr-FR', { day: '2-digit', month: '2-digit', year: 'numeric' });
+}
+
+// ==================== LEAFLET MAPS (LIGHT OSM) ====================
+let corridorMap, corridorLayerGroup;
+let radarMap, radarLayerGroup;
+let radarMarkersById = new Map();
+
+function initMaps() {
+  corridorMap = L.map('corridorMap').setView([45.65, 1.35], 8);
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    attribution: '&copy; OpenStreetMap contributors',
+    maxZoom: 19
+  }).addTo(corridorMap);
+  corridorLayerGroup = L.layerGroup().addTo(corridorMap);
+
+  radarMap = L.map('radarMap').setView([45.65, 1.35], 10);
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    attribution: '&copy; OpenStreetMap contributors',
+    maxZoom: 19
+  }).addTo(radarMap);
+  radarLayerGroup = L.layerGroup().addTo(radarMap);
+
+  radarMap.on('click', async (e) => {
+    const { lat, lng } = e.latlng;
+    const rev = await reverseGeocode(lat, lng);
+    state.radarCenter = { label: rev || `${lat.toFixed(4)}, ${lng.toFixed(4)}`, lat, lon: lng };
+    document.getElementById('radarCityBadge').textContent = state.radarCenter.label;
+    await loadRadarArtisans();
+  });
+}
+
+// ==================== GEOLOCATION & GEOCODING (API ADRESSE GOUV.FR) ====================
+async function reverseGeocode(lat, lon) {
+  try {
+    const res = await fetch(`https://api-adresse.data.gouv.fr/reverse/?lon=${lon}&lat=${lat}`);
+    if (res.ok) {
+      const data = await res.json();
+      if (data.features && data.features.length > 0) {
+        const p = data.features[0].properties;
+        return `${p.city || p.name} (${p.postcode || ''})`.trim();
+      }
+    }
+  } catch (e) {}
+  return null;
+}
+
+function detectOriginGPS(userTriggered = false) {
+  const tag = document.getElementById('originSourceTag');
+  const input = document.getElementById('originInput');
+  tag.textContent = '📡 Recherche GPS...';
+  tag.className = 'text-[11px] font-semibold px-2 py-0.5 rounded bg-amber-50 text-amber-700 border border-amber-200';
+
+  if (!navigator.geolocation) {
+    tag.textContent = '⚠️ GPS indisponible';
+    if (userTriggered) showToast("La géolocalisation n'est pas supportée par ton navigateur.");
+    return;
+  }
+
+  navigator.geolocation.getCurrentPosition(
+    async (pos) => {
+      const lat = pos.coords.latitude;
+      const lon = pos.coords.longitude;
+      const cityLabel = await reverseGeocode(lat, lon);
+      const label = cityLabel ? `Ma position (${cityLabel})` : `Ma position GPS (${lat.toFixed(4)}, ${lon.toFixed(4)})`;
+
+      state.origin = { label, lat, lon, source: 'gps' };
+      input.value = label;
+      tag.textContent = '✅ GPS actif';
+      tag.className = 'text-[11px] font-semibold px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200';
+
+      if (!state.radarCenter) {
+        state.radarCenter = { label: cityLabel || 'Ma position GPS', lat, lon };
+        document.getElementById('radarCityBadge').textContent = state.radarCenter.label;
+      }
+
+      if (state.tour.length > 0) optimizeCurrentTour(false);
+      if (state.dest) {
+        await launchCorridorSearch();
+      } else {
+        corridorMap.setView([lat, lon], 10);
+        drawCorridorMap();
+      }
+    },
+    (err) => {
+      tag.textContent = '✏️ Saisie manuelle';
+      tag.className = 'text-[11px] font-semibold px-2 py-0.5 rounded bg-slate-100 text-slate-600 border border-slate-200';
+      if (userTriggered) {
+        showToast("Accès GPS refusé ou bloqué. Saisis directement ta ville de départ.");
+      }
+    },
+    { enableHighAccuracy: true, timeout: 8000, maximumAge: 60000 }
+  );
+}
+
+function detectRadarGPS() {
+  if (!navigator.geolocation) {
+    showToast("GPS non disponible sur ce navigateur.");
+    return;
+  }
+  document.getElementById('radarCityBadge').textContent = '📡 Localisation GPS...';
+  navigator.geolocation.getCurrentPosition(
+    async (pos) => {
+      const lat = pos.coords.latitude;
+      const lon = pos.coords.longitude;
+      const city = await reverseGeocode(lat, lon);
+      state.radarCenter = { label: city || 'Ma position GPS', lat, lon };
+      document.getElementById('radarCityBadge').textContent = state.radarCenter.label;
+      await loadRadarArtisans();
+    },
+    () => {
+      showToast("Impossible d'obtenir le GPS. Clique sur la carte radar ou tape une commune.");
+      if (!state.radarCenter) {
+        state.radarCenter = { label: 'Limoges (87000)', lat: 45.8336, lon: 1.2611 };
+        document.getElementById('radarCityBadge').textContent = state.radarCenter.label;
+        loadRadarArtisans();
+      }
+    },
+    { enableHighAccuracy: true, timeout: 8000 }
+  );
+}
+
+let autocompleteTimers = {};
+const autocompleteResultsStore = { origin: [], waypoint: [], dest: [], radar: [] };
+
+function getCorridorRouteStops() {
+  const stops = [];
+  if (state.origin) stops.push({ lat: state.origin.lat, lon: state.origin.lon });
+  if (state.waypoint) stops.push({ lat: state.waypoint.lat, lon: state.waypoint.lon });
+  if (state.dest) stops.push({ lat: state.dest.lat, lon: state.dest.lon });
+  return stops;
+}
+
+function handleCityAutocomplete(target, query) {
+  clearTimeout(autocompleteTimers[target]);
+  const dropdown = document.getElementById(`${target}Dropdown`);
+  if (!query || query.trim().length < 2 || query.startsWith('Ma position')) {
+    dropdown.classList.add('hidden');
+    return;
+  }
+
+  autocompleteTimers[target] = setTimeout(async () => {
+    try {
+      const res = await fetch(`https://api-adresse.data.gouv.fr/search/?q=${encodeURIComponent(query.trim())}&limit=6`);
+      if (!res.ok) return;
+      const data = await res.json();
+      const features = data.features || [];
+      if (features.length === 0) {
+        dropdown.classList.add('hidden');
+        return;
+      }
+
+      autocompleteResultsStore[target] = features.map((f) => ({
+        label: f.properties.label,
+        lat: f.geometry.coordinates[1],
+        lon: f.geometry.coordinates[0]
+      }));
+
+      dropdown.innerHTML = features.map((f, idx) => {
+        const p = f.properties;
+        return `<button type="button" onclick="selectPlaceByIndex('${target}', ${idx})" class="w-full text-left px-3 py-2 text-xs hover:bg-blue-50 border-b border-slate-100 last:border-none flex items-center justify-between">
+          <span class="font-semibold text-slate-800">${escapeHtml(p.name)}</span>
+          <span class="text-slate-400">${escapeHtml(p.postcode || '')}</span>
+        </button>`;
+      }).join('');
+      dropdown.classList.remove('hidden');
+    } catch (e) {}
+  }, 220);
+}
+
+function selectPlaceByIndex(target, idx) {
+  const place = autocompleteResultsStore[target]?.[idx];
+  if (!place) return;
+  selectPlace(target, place);
+}
+
+function selectPlace(target, place) {
+  document.getElementById(`${target}Dropdown`).classList.add('hidden');
+  if (target === 'origin') {
+    state.origin = { ...place, source: 'city' };
+    document.getElementById('originInput').value = place.label;
+    const tag = document.getElementById('originSourceTag');
+    tag.textContent = '🏙️ Ville choisie';
+    tag.className = 'text-[11px] font-semibold px-2 py-0.5 rounded bg-slate-100 text-slate-700 border border-slate-200';
+    if (state.tour.length > 0) optimizeCurrentTour(false);
+    if (state.dest) launchCorridorSearch();
+    else {
+      corridorMap.setView([place.lat, place.lon], 10);
+      drawCorridorMap();
+    }
+  } else if (target === 'waypoint') {
+    state.waypoint = place;
+    document.getElementById('waypointInput').value = place.label;
+    if (state.tour.length > 0) optimizeCurrentTour(false);
+    if (state.origin && state.dest) launchCorridorSearch();
+    else drawCorridorMap();
+  } else if (target === 'dest') {
+    state.dest = place;
+    document.getElementById('destInput').value = place.label;
+    launchCorridorSearch();
+  } else if (target === 'radar') {
+    state.radarCenter = place;
+    document.getElementById('radarCityInput').value = place.label;
+    document.getElementById('radarCityBadge').textContent = place.label;
+    loadRadarArtisans();
+  }
+  saveTempCache();
+}
+
+function clearInput(target) {
+  document.getElementById(`${target}Input`).value = '';
+  document.getElementById(`${target}Dropdown`).classList.add('hidden');
+  if (target === 'origin') {
+    state.origin = null;
+    document.getElementById('originSourceTag').textContent = 'Non défini';
+  } else if (target === 'waypoint') {
+    state.waypoint = null;
+    if (state.tour.length > 0) optimizeCurrentTour(false);
+    if (state.origin && state.dest) launchCorridorSearch();
+    else drawCorridorMap();
+  } else if (target === 'dest') {
+    state.dest = null;
+    state.corridorPool = [];
+    state.routeGeometry = null;
+    document.getElementById('corridorCards').innerHTML = '';
+    document.getElementById('corridorEmptyPrompt').classList.remove('hidden');
+    document.getElementById('corridorCounter').textContent = "En attente d'une destination";
+    document.getElementById('routeSummaryText').textContent = '';
+    drawCorridorMap();
+  }
+  saveTempCache();
+}
+
+function swapOriginDestination() {
+  if (!state.origin && !state.dest) return;
+  const temp = state.origin;
+  state.origin = state.dest ? { ...state.dest, source: 'city' } : null;
+  state.dest = temp ? { label: temp.label, lat: temp.lat, lon: temp.lon } : null;
+
+  document.getElementById('originInput').value = state.origin ? state.origin.label : '';
+  document.getElementById('destInput').value = state.dest ? state.dest.label : '';
+  if (state.origin) {
+    document.getElementById('originSourceTag').textContent = '🔄 Inversé';
+  }
+  if (state.origin && state.dest) launchCorridorSearch();
+}
+
+document.addEventListener('click', (e) => {
+  if (!e.target.closest('#originInput') && !e.target.closest('#originDropdown')) {
+    document.getElementById('originDropdown').classList.add('hidden');
+  }
+  if (!e.target.closest('#waypointInput') && !e.target.closest('#waypointDropdown')) {
+    document.getElementById('waypointDropdown').classList.add('hidden');
+  }
+  if (!e.target.closest('#destInput') && !e.target.closest('#destDropdown')) {
+    document.getElementById('destDropdown').classList.add('hidden');
+  }
+  if (!e.target.closest('#radarCityInput') && !e.target.closest('#radarDropdown')) {
+    document.getElementById('radarDropdown').classList.add('hidden');
+  }
+});
+
+// ==================== REAL ROAD ROUTING (OSRM - SHORTEST DISTANCE / AVOID HIGHWAYS) ====================
+function toggleAvoidHighways(checked) {
+  state.avoidHighways = Boolean(checked);
+  state.roadCache.clear();
+  state.apiCache.clear();
+  state.corridorPool = [];
+  state.routeGeometry = null;
+  saveTempCache();
+  if (state.origin && state.dest) {
+    launchCorridorSearch();
+  } else {
+    renderCorridorResults();
+    drawCorridorMap();
+  }
+}
+
+function getRouteMotorwayMeters(route) {
+  let highwayDistanceMeters = 0;
+  if (!route || !Array.isArray(route.legs)) return 0;
+  for (const leg of route.legs) {
+    for (const step of (leg.steps || [])) {
+      const ref = String(step.ref || '').toUpperCase();
+      const name = String(step.name || '').toLowerCase();
+      const cls = String(step.maneuver?.modifier || '').toLowerCase();
+      const isMotorway = /\bA\s?\d+\b/.test(ref) || name.includes('autoroute') || cls.includes('motorway');
+      if (isMotorway) {
+        highwayDistanceMeters += (step.distance || 0);
+      }
+    }
+  }
+  return highwayDistanceMeters;
+}
+
+async function fetchOsrmRoute(coordsList) {
+  const avoidFlag = state.avoidHighways ? 'nohw' : 'allroads';
+  const key = `${avoidFlag}|` + coordsList.map(c => `${c.lat.toFixed(4)},${c.lon.toFixed(4)}`).join(';');
+  if (state.roadCache.has(key)) return state.roadCache.get(key);
+
+  const coordStr = coordsList.map(c => `${c.lon.toFixed(5)},${c.lat.toFixed(5)}`).join(';');
+  const excludeParam = state.avoidHighways ? '&exclude=motorway' : '';
+  const url = `https://router.project-osrm.org/route/v1/driving/${coordStr}?overview=full&geometries=geojson&alternatives=3&steps=true${excludeParam}`;
+
+  let res = await fetch(url);
+  let data = res.ok ? await res.json() : null;
+
+  // If avoidHighways is active and no clean non-motorway route came back, also query without exclude=motorway
+  // to inspect all alternatives and pick the one with zero motorway distance if available.
+  if (state.avoidHighways) {
+    const hasZeroMotorway = data?.routes?.some(r => getRouteMotorwayMeters(r) === 0);
+    if (!hasZeroMotorway) {
+      const altUrl = `https://router.project-osrm.org/route/v1/driving/${coordStr}?overview=full&geometries=geojson&alternatives=3&steps=true`;
+      const altRes = await fetch(altUrl);
+      if (altRes.ok) {
+        const altData = await altRes.json();
+        const combined = [...(data?.routes || []), ...(altData?.routes || [])];
+        if (combined.length > 0) {
+          data = { routes: combined };
+        }
+      }
+    }
+  }
+
+  if (!data || !Array.isArray(data.routes) || data.routes.length === 0) {
+    throw new Error('No route found');
+  }
+
+  let candidateRoutes = data.routes;
+  if (state.avoidHighways) {
+    const withoutMotorway = data.routes.filter(r => getRouteMotorwayMeters(r) === 0);
+    if (withoutMotorway.length > 0) {
+      candidateRoutes = withoutMotorway;
+    }
+  }
+
+  // Optimize by shortest road distance (never travel time) + heavy penalty on autoroutes when checked
+  let bestRoute = candidateRoutes[0];
+  let bestScore = Infinity;
+
+  for (const r of candidateRoutes) {
+    const highwayDistanceMeters = state.avoidHighways ? getRouteMotorwayMeters(r) : 0;
+    const score = r.distance + (state.avoidHighways ? highwayDistanceMeters * 10 : 0);
+    if (score < bestScore) {
+      bestScore = score;
+      bestRoute = r;
+    }
+  }
+
+  const latLngs = bestRoute.geometry.coordinates.map(([lon, lat]) => [lat, lon]);
+  const result = {
+    distanceKm: bestRoute.distance / 1000,
+    durationMin: bestRoute.duration / 60,
+    geometry: latLngs
+  };
+  state.roadCache.set(key, result);
+  return result;
+}
+
+// Compute real road detour (km & minutes) via OSRM:
+// Evaluates best insertion (before or after waypoint if present) and true road distance from Origin
+async function computeRealRoadDetours(candidates, baseRoute) {
+  const results = [];
+  const batchSize = 5;
+  for (let i = 0; i < candidates.length; i += batchSize) {
+    const slice = candidates.slice(i, i + batchSize);
+    const settled = await Promise.all(slice.map(async (item) => {
+      try {
+        if (state.waypoint) {
+          const stopsBeforeWp = [
+            { lat: state.origin.lat, lon: state.origin.lon },
+            { lat: item.lat, lon: item.lon },
+            { lat: state.waypoint.lat, lon: state.waypoint.lon },
+            { lat: state.dest.lat, lon: state.dest.lon }
+          ];
+          const stopsAfterWp = [
+            { lat: state.origin.lat, lon: state.origin.lon },
+            { lat: state.waypoint.lat, lon: state.waypoint.lon },
+            { lat: item.lat, lon: item.lon },
+            { lat: state.dest.lat, lon: state.dest.lon }
+          ];
+
+          const [routeBefore, routeAfter, legOriginToItem, legOriginWpItem] = await Promise.all([
+            fetchOsrmRoute(stopsBeforeWp),
+            fetchOsrmRoute(stopsAfterWp),
+            fetchOsrmRoute([
+              { lat: state.origin.lat, lon: state.origin.lon },
+              { lat: item.lat, lon: item.lon }
+            ]),
+            fetchOsrmRoute([
+              { lat: state.origin.lat, lon: state.origin.lon },
+              { lat: state.waypoint.lat, lon: state.waypoint.lon },
+              { lat: item.lat, lon: item.lon }
+            ])
+          ]);
+
+          const useBefore = routeBefore.distanceKm <= routeAfter.distanceKm;
+          const bestViaRoute = useBefore ? routeBefore : routeAfter;
+          const bestLegFromOrigin = useBefore ? legOriginToItem : legOriginWpItem;
+
+          const detourRoadKm = Math.max(0, Math.round((bestViaRoute.distanceKm - baseRoute.distanceKm) * 10) / 10);
+          const detourRoadMin = Math.max(0, Math.round(bestViaRoute.durationMin - baseRoute.durationMin));
+          const originRoadKm = Math.round(bestLegFromOrigin.distanceKm * 10) / 10;
+          const originRoadMin = Math.max(1, Math.round(bestLegFromOrigin.durationMin));
+
+          return {
+            ...item,
+            originDistKm: originRoadKm,
+            originDriveMin: originRoadMin,
+            detourKm: detourRoadKm,
+            detourMin: detourRoadMin,
+            beforeWaypoint: useBefore,
+            isRoadCalculated: true
+          };
+        } else {
+          const [viaRoute, legToArtisan] = await Promise.all([
+            fetchOsrmRoute([
+              { lat: state.origin.lat, lon: state.origin.lon },
+              { lat: item.lat, lon: item.lon },
+              { lat: state.dest.lat, lon: state.dest.lon }
+            ]),
+            fetchOsrmRoute([
+              { lat: state.origin.lat, lon: state.origin.lon },
+              { lat: item.lat, lon: item.lon }
+            ])
+          ]);
+          const detourRoadKm = Math.max(0, Math.round((viaRoute.distanceKm - baseRoute.distanceKm) * 10) / 10);
+          const detourRoadMin = Math.max(0, Math.round(viaRoute.durationMin - baseRoute.durationMin));
+          const originRoadKm = Math.round(legToArtisan.distanceKm * 10) / 10;
+          const originRoadMin = Math.max(1, Math.round(legToArtisan.durationMin));
+          return {
+            ...item,
+            originDistKm: originRoadKm,
+            originDriveMin: originRoadMin,
+            detourKm: detourRoadKm,
+            detourMin: detourRoadMin,
+            isRoadCalculated: true
+          };
+        }
+      } catch (e) {
+        const fallbackOriginKm = Math.round(haversineKm(state.origin.lat, state.origin.lon, item.lat, item.lon) * 1.32 * 10) / 10;
+        const fallbackDetourKm = Math.round(item.perpKm * 2 * 1.35 * 10) / 10;
+        return {
+          ...item,
+          originDistKm: fallbackOriginKm,
+          originDriveMin: Math.max(2, Math.round((fallbackOriginKm / 55) * 60)),
+          detourKm: fallbackDetourKm,
+          detourMin: Math.max(1, Math.round((fallbackDetourKm / 55) * 60)),
+          isRoadCalculated: false
+        };
+      }
+    }));
+    results.push(...settled);
+  }
+  return results;
+}
+
+// ==================== OFFICIAL SIRENE / INSEE API CLIENT ====================
+function setApiStatus(mode, text) {
+  const dot = document.getElementById('apiStatusDot');
+  const label = document.getElementById('apiStatusText');
+  const retryBtn = document.getElementById('retryApiBtn');
+  label.textContent = text;
+  retryBtn.classList.add('hidden');
+
+  if (mode === 'live') {
+    dot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-400';
+  } else if (mode === 'loading') {
+    dot.className = 'w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse';
+  } else {
+    dot.className = 'w-2.5 h-2.5 rounded-full bg-red-500';
+    retryBtn.classList.remove('hidden');
+  }
+}
+
+const STAFF_LABELS = {
+  'NN': 'Non renseigné', '00': '0 salarié', '01': '1 ou 2 salariés', '02': '3 à 5 salariés',
+  '03': '6 à 9 salariés', '11': '10 à 19 salariés', '12': '20 à 49 salariés',
+  '21': '50 à 99 salariés', '22': '100 à 199 salariés', '31': '200 à 249 salariés'
+};
+
+async function fetchSireneNearPoint(lat, lon, radiusKm, maxPages = 1) {
+  const modeCfg = getCurrentModeConfig();
+  const clampedR = Math.min(50, Math.max(2, Math.round(radiusKm)));
+  const cacheKey = `${modeCfg.code}_${lat.toFixed(2)}_${lon.toFixed(2)}_${clampedR}_${maxPages}`;
+  if (state.apiCache.has(cacheKey)) {
+    return state.apiCache.get(cacheKey);
+  }
+
+  const parsedMap = new Map();
+  for (let page = 1; page <= maxPages; page++) {
+    const now = Date.now();
+    const wait = Math.max(0, 180 - (now - state.lastApiRequestTime));
+    if (wait > 0) await new Promise(r => setTimeout(r, wait));
+    state.lastApiRequestTime = Date.now();
+
+    const url = `https://recherche-entreprises.api.gouv.fr/near_point?lat=${lat.toFixed(5)}&long=${lon.toFixed(5)}&radius=${clampedR}&activite_principale=${encodeURIComponent(modeCfg.nafParam)}&per_page=25&page=${page}`;
+    const res = await fetch(url);
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const data = await res.json();
+    const results = data.results || [];
+    if (results.length === 0) break;
+
+    for (const item of results) {
+      if (item.etat_administratif && item.etat_administratif !== 'A') continue;
+      const estabs = (item.matching_etablissements && item.matching_etablissements.length > 0)
+        ? item.matching_etablissements
+        : (item.siege ? [item.siege] : []);
+
+      for (const est of estabs) {
+        const naf = est.activite_principale || item.activite_principale;
+        if (!modeCfg.nafCodes.includes(naf)) continue;
+        const eLat = parseFloat(est.latitude);
+        const eLon = parseFloat(est.longitude);
+        if (isNaN(eLat) || isNaN(eLon)) continue;
+
+        const dir = (item.dirigeants && item.dirigeants.length > 0)
+          ? `${item.dirigeants[0].prenoms || ''} ${item.dirigeants[0].nom || ''}`.trim()
+          : 'Non publié';
+
+        const creationDate = est.date_creation || item.date_creation || (item.siege && item.siege.date_creation) || null;
+        const isNewCompany = isUnderOneYear(creationDate);
+        const comp = item.complements || {};
+        const sirenePhone = normalizePhone(comp.telephone || est.telephone || item.telephone || null);
+        const sireneEmail = normalizeEmail(comp.email || est.email || item.email || null);
+        const sireneWebsite = comp.site_internet || item.site_internet || null;
+
+        const id = est.siret || `${item.siren}_${eLat}_${eLon}`;
+        parsedMap.set(id, {
+          id,
+          siret: est.siret || item.siren,
+          name: item.nom_complet || item.nom_raison_sociale || 'Entreprise sans nom',
+          naf,
+          trade: getTradeLabelFromNaf(naf),
+          address: est.adresse || est.geo_adresse || 'Adresse non précisée',
+          cp: est.code_postal || '',
+          city: est.libelle_commune || '',
+          lat: eLat,
+          lon: eLon,
+          director: dir || 'Non publié',
+          staff: STAFF_LABELS[est.tranche_effectif_salarie || item.tranche_effectif_salarie] || 'Effectif NC',
+          staffCode: est.tranche_effectif_salarie || item.tranche_effectif_salarie || '00',
+          creationDate,
+          isNewCompany,
+          phone: sirenePhone,
+          email: sireneEmail,
+          website: sireneWebsite,
+          contactSource: (sirenePhone || sireneEmail) ? 'SIRENE' : null
+        });
+      }
+    }
+    if (results.length < 25) break;
+  }
+
+  const parsed = Array.from(parsedMap.values());
+  state.apiCache.set(cacheKey, parsed);
+  return parsed;
+}
+
+async function retrySireneApi() {
+  state.apiCache.clear();
+  if (state.activeTab === 'corridor' && state.origin && state.dest) {
+    await launchCorridorSearch();
+  } else if (state.activeTab === 'radar' && state.radarCenter) {
+    await loadRadarArtisans();
+  }
+}
+
+// ==================== GEOMETRY HELPERS ====================
+function haversineKm(lat1, lon1, lat2, lon2) {
+  const R = 6371;
+  const dLat = (lat2 - lat1) * Math.PI / 180;
+  const dLon = (lon2 - lon1) * Math.PI / 180;
+  const a = Math.sin(dLat / 2) ** 2 +
+            Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
+            Math.sin(dLon / 2) ** 2;
+  return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+}
+
+function pointToPolylineMetrics(pLat, pLon, polyCoords, aLat, aLon, bLat, bLon) {
+  let minPerpKm = Infinity;
+  let bestProgress = 0;
+
+  if (polyCoords && polyCoords.length >= 2) {
+    const step = Math.max(1, Math.floor(polyCoords.length / 180));
+    for (let i = 0; i < polyCoords.length; i += step) {
+      const [rLat, rLon] = polyCoords[i];
+      const d = haversineKm(pLat, pLon, rLat, rLon);
+      if (d < minPerpKm) {
+        minPerpKm = d;
+        bestProgress = i / (polyCoords.length - 1);
+      }
+    }
+  } else {
+    const m = pointToSegmentMetrics(pLat, pLon, aLat, aLon, bLat, bLon);
+    minPerpKm = m.perpKm;
+    bestProgress = m.progress;
+  }
+
+  const cosLat = Math.cos(((aLat + bLat) / 2) * Math.PI / 180);
+  const dx = (bLon - aLon) * cosLat;
+  const dy = bLat - aLat;
+  const cross = dx * (pLat - aLat) - dy * ((pLon - aLon) * cosLat);
+  const leg = cross >= 0 ? 'aller' : 'retour';
+
+  return { perpKm: minPerpKm, progress: bestProgress, leg };
+}
+
+function pointToSegmentMetrics(pLat, pLon, aLat, aLon, bLat, bLon) {
+  const cosLat = Math.cos(((aLat + bLat) / 2) * Math.PI / 180);
+  const ax = aLon * cosLat, ay = aLat;
+  const bx = bLon * cosLat, by = bLat;
+  const px = pLon * cosLat, py = pLat;
+
+  const dx = bx - ax, dy = by - ay;
+  const lenSq = dx * dx + dy * dy;
+  let t = lenSq === 0 ? 0 : ((px - ax) * dx + (py - ay) * dy) / lenSq;
+  t = Math.max(0, Math.min(1, t));
+
+  const projLat = aLat + t * (bLat - aLat);
+  const projLon = aLon + t * (bLon - aLon);
+  const perpKm = haversineKm(pLat, pLon, projLat, projLon);
+  const cross = dx * (py - ay) - dy * (px - ax);
+  return { perpKm, progress: t, leg: cross >= 0 ? 'aller' : 'retour' };
+}
+
+function getCardinalDirection(lat1, lon1, lat2, lon2) {
+  const dLon = (lon2 - lon1) * Math.PI / 180;
+  const y = Math.sin(dLon) * Math.cos(lat2 * Math.PI / 180);
+  const x = Math.cos(lat1 * Math.PI / 180) * Math.sin(lat2 * Math.PI / 180) -
+            Math.sin(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) * Math.cos(dLon);
+  const brng = (Math.atan2(y, x) * 180 / Math.PI + 360) % 360;
+  const dirs = ['Nord', 'Nord-Est', 'Est', 'Sud-Est', 'Sud', 'Sud-Ouest', 'Ouest', 'Nord-Ouest'];
+  return dirs[Math.round(brng / 45) % 8];
+}
+
+// ==================== CORRIDOR SEARCH (REAL ROAD DETOUR) ====================
+async function launchCorridorSearch() {
+  const destInputVal = document.getElementById('destInput').value.trim();
+  const waypointInputVal = document.getElementById('waypointInput')?.value.trim() || '';
+  const originInputVal = document.getElementById('originInput').value.trim();
+
+  if (!state.origin && originInputVal) {
+    const g = await geocodeFirst(originInputVal);
+    if (g) state.origin = { ...g, source: 'city' };
+  }
+  if (!waypointInputVal) {
+    state.waypoint = null;
+  } else if (!state.waypoint || state.waypoint.label !== waypointInputVal) {
+    const gw = await geocodeFirst(waypointInputVal);
+    if (gw) state.waypoint = gw;
+  }
+  if ((!state.dest || state.dest.label !== destInputVal) && destInputVal) {
+    const g = await geocodeFirst(destInputVal);
+    if (g) state.dest = g;
+  }
+
+  if (!state.origin) {
+    showToast("Indique d'abord un point de départ (GPS ou ville).");
+    return;
+  }
+  if (!state.dest) {
+    showToast("Saisis une ville d'arrivée pour lancer la recherche.");
+    return;
+  }
+
+  document.getElementById('corridorEmptyPrompt').classList.add('hidden');
+  document.getElementById('corridorLoading').classList.remove('hidden');
+  document.getElementById('corridorCards').innerHTML = '';
+  setApiStatus('loading', 'Calcul route OSRM & SIRENE...');
+
+  // 1. Fetch real driving route between Origin and Destination
+  let baseRoute = null;
+  try {
+    baseRoute = await fetchOsrmRoute(getCorridorRouteStops());
+    state.routeGeometry = baseRoute.geometry;
+    state.routeBaseKm = Math.round(baseRoute.distanceKm * 10) / 10;
+    state.routeBaseMin = Math.round(baseRoute.durationMin);
+  } catch (e) {
+    const directBird = haversineKm(state.origin.lat, state.origin.lon, state.dest.lat, state.dest.lon);
+    baseRoute = {
+      distanceKm: directBird * 1.28,
+      durationMin: (directBird * 1.28 / 65) * 60,
+      geometry: [[state.origin.lat, state.origin.lon], [state.dest.lat, state.dest.lon]]
+    };
+    state.routeGeometry = baseRoute.geometry;
+    state.routeBaseKm = Math.round(baseRoute.distanceKm * 10) / 10;
+    state.routeBaseMin = Math.round(baseRoute.durationMin);
+  }
+
+  // 2. Sample points along the ACTUAL road geometry to query SIRENE
+  const geom = state.routeGeometry;
+  const steps = Math.max(2, Math.min(6, Math.ceil(state.routeBaseKm / 32) + 1));
+  const samplePoints = [];
+  for (let i = 0; i < steps; i++) {
+    const idx = Math.min(geom.length - 1, Math.floor((i / (steps - 1)) * (geom.length - 1)));
+    samplePoints.push({ lat: geom[idx][0], lon: geom[idx][1] });
+  }
+
+  let rawMap = new Map();
+  try {
+    const searchR = Math.max(15, Math.min(50, state.detourKm));
+    for (const pt of samplePoints) {
+      const list = await fetchSireneNearPoint(pt.lat, pt.lon, searchR, 2);
+      for (const item of list) {
+        rawMap.set(item.id, item);
+      }
+    }
+    setApiStatus('live', 'OSRM Route + SIRENE Live');
+  } catch (err) {
+    setApiStatus('fallback', 'Mode secours (API bloquée)');
+    const allowedNafs = getCurrentModeConfig().nafCodes;
+    FALLBACK_ARTISANS.filter(item => allowedNafs.includes(item.naf)).forEach(item => rawMap.set(item.id, { ...item, isNewCompany: isUnderOneYear(item.creationDate) }));
+  }
+
+  // 3. Pre-filter candidates near the road polyline, then compute exact OSRM road detours
+  const preCandidates = [];
+  for (const item of rawMap.values()) {
+    const m = pointToPolylineMetrics(item.lat, item.lon, state.routeGeometry, state.origin.lat, state.origin.lon, state.dest.lat, state.dest.lon);
+    if (m.perpKm <= state.detourKm * 0.85 + 3) {
+      preCandidates.push({
+        ...item,
+        perpKm: Math.round(m.perpKm * 10) / 10,
+        progress: m.progress,
+        leg: m.leg
+      });
+    }
+  }
+
+  preCandidates.sort((a, b) => a.perpKm - b.perpKm);
+  const topCandidates = preCandidates.slice(0, 60);
+
+  const roadEnriched = await computeRealRoadDetours(topCandidates, baseRoute);
+  const filteredCorridor = roadEnriched.filter(a => a.detourKm <= state.detourKm);
+  state.corridorPool = await enrichArtisansContacts(filteredCorridor);
+
+  document.getElementById('corridorLoading').classList.add('hidden');
+  renderCorridorResults();
+  drawCorridorMap();
+}
+
+async function geocodeFirst(q) {
+  try {
+    const res = await fetch(`https://api-adresse.data.gouv.fr/search/?q=${encodeURIComponent(q)}&limit=1`);
+    if (res.ok) {
+      const data = await res.json();
+      if (data.features && data.features.length > 0) {
+        const f = data.features[0];
+        return { label: f.properties.label, lat: f.geometry.coordinates[1], lon: f.geometry.coordinates[0] };
+      }
+    }
+  } catch (e) {}
+  return null;
+}
+
+function updateDetourRadius(val, triggerFetch) {
+  state.detourKm = parseInt(val, 10);
+  document.getElementById('detourSlider').value = state.detourKm;
+  document.getElementById('detourValueLabel').textContent = `${state.detourKm} km`;
+
+  document.querySelectorAll('.detour-pill').forEach(btn => {
+    const r = parseInt(btn.dataset.r, 10);
+    if (r === state.detourKm) {
+      btn.className = 'detour-pill px-2.5 py-1 rounded-md text-xs font-semibold border border-amber-500 bg-amber-50 text-amber-800';
+    } else {
+      btn.className = 'detour-pill px-2.5 py-1 rounded-md text-xs font-semibold border border-slate-200 bg-slate-50 hover:bg-slate-100';
+    }
+  });
+
+  if (triggerFetch && state.origin && state.dest) {
+    launchCorridorSearch();
+  } else {
+    drawCorridorMap();
+  }
+}
+
+function setTradeFilter(naf) {
+  state.tradeFilter = naf;
+  ['all', '43.91B', '43.91A'].forEach(k => {
+    const btn = document.getElementById(`tradeBtn-${k}`);
+    btn.className = (k === naf)
+      ? 'px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-900 text-white'
+      : 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200';
+  });
+  renderCorridorResults();
+  drawCorridorMap();
+}
+
+function setLegFilter(leg) {
+  state.legFilter = leg;
+  ['all', 'aller', 'retour'].forEach(k => {
+    const btn = document.getElementById(`legBtn-${k}`);
+    btn.className = (k === leg)
+      ? 'px-2.5 py-1.5 rounded-lg text-xs font-bold bg-blue-600 text-white'
+      : 'px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200';
+  });
+  renderCorridorResults();
+  drawCorridorMap();
+}
+
+function getFilteredCorridorList() {
+  const sortMode = document.getElementById('sortCorridor').value;
+  return state.corridorPool
+    .filter(a => !state.dismissedIds.has(a.id))
+    .filter(a => state.tradeFilter === 'all' || a.naf === state.tradeFilter)
+    .filter(a => state.legFilter === 'all' || a.leg === state.legFilter)
+    .sort((a, b) => {
+      if (sortMode === 'detour') return a.detourKm - b.detourKm;
+      if (sortMode === 'progress') return a.progress - b.progress;
+      if (sortMode === 'staff') return (b.staffCode || '00').localeCompare(a.staffCode || '00');
+      return a.originDistKm - b.originDistKm;
+    });
+}
+
+function renderCorridorResults() {
+  if (!state.origin || !state.dest) return;
+  const list = getFilteredCorridorList();
+  const container = document.getElementById('corridorCards');
+  const visible = list.slice(0, CORRIDOR_MAX_VISIBLE_CARDS);
+
+  document.getElementById('corridorCounter').textContent = `Affichage de ${visible.length} sur ${list.length} artisan(s)`;
+
+  if (visible.length === 0) {
+    container.innerHTML = `<div class="bg-white border border-slate-200 rounded-xl p-6 text-center text-xs text-slate-500">
+      Aucun artisan trouvé avec un détour routier ≤ ${state.detourKm} km. Augmente le curseur de détour routier ci-dessus.
+    </div>`;
+    return;
+  }
+
+  container.innerHTML = visible.map((a, idx) => buildArtisanCardHTML(a, 'corridor', idx + 1)).join('');
+}
+
+function buildArtisanCardHTML(a, context, rank = null) {
+  const tourIdx = state.tour.findIndex(t => t.id === a.id);
+  const inTour = tourIdx !== -1;
+  const isNew = Boolean(a.isNewCompany || isUnderOneYear(a.creationDate));
+  const isSelectedRadar = context === 'radar' && state.selectedRadarId === a.id;
+
+  const newBadge = isNew
+    ? `<span class="px-2 py-0.5 rounded text-[11px] font-extrabold bg-cyan-400 text-cyan-950 border border-cyan-500 shadow-2xs">✨ &lt; 1 an</span>`
+    : '';
+
+  const rankBadge = rank !== null
+    ? `<span class="px-2 py-0.5 rounded text-[11px] font-extrabold bg-slate-900 text-white">#${rank}</span>`
+    : '';
+
+  const metricBadge = context === 'corridor'
+    ? `<span class="px-2 py-0.5 rounded text-[11px] font-bold bg-blue-50 text-blue-800 border border-blue-200">
+         🚗 À ${a.originDistKm} km par la route
+       </span>
+       <span class="px-2 py-0.5 rounded text-[11px] font-semibold ${a.leg === 'aller' ? 'bg-indigo-50 text-indigo-700 border border-indigo-200' : 'bg-purple-50 text-purple-700 border border-purple-200'}">
+         ${a.leg === 'aller' ? '↗ Aller' : '↙ Retour'} • Détour : +${a.detourKm} km
+       </span>`
+    : `<span class="px-2 py-0.5 rounded text-[11px] font-bold bg-blue-50 text-blue-800 border border-blue-200">
+         📍 À ${a.distKm} km • ${a.cardinal}
+       </span>`;
+
+  const actionBtn = inTour
+    ? `<button onclick="toggleTourItem('${a.id}')" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2 px-3 rounded-lg text-xs flex items-center justify-center gap-1.5 transition">
+         <span>✓ Dans la tournée (Étape #${tourIdx + 1})</span>
+       </button>`
+    : `<button onclick="toggleTourItem('${a.id}')" class="flex-1 bg-slate-900 hover:bg-slate-800 text-white font-bold py-2 px-3 rounded-lg text-xs flex items-center justify-center gap-1.5 shadow-xs transition">
+         <span>+ Ajouter à la tournée</span>
+       </button>`;
+
+  const focusMapBtn = context === 'radar'
+    ? `<button onclick="focusRadarBubble('${a.id}')" class="px-2.5 py-2 rounded-lg bg-amber-50 hover:bg-amber-100 border border-amber-300 text-amber-900 font-semibold text-xs transition" title="Centrer la bulle sur la carte">
+         🎯 Bulle
+       </button>`
+    : '';
+
+  const gmapsQuery = encodeURIComponent(`${a.name} ${a.address} ${a.cp} ${a.city}`);
+
+  let cardStyleClass = 'bg-white border-slate-200';
+  if (inTour) {
+    cardStyleClass = isNew
+      ? 'bg-cyan-50/40 border-emerald-500 ring-2 ring-cyan-400/60'
+      : 'bg-white border-emerald-500 ring-2 ring-emerald-500/20';
+  } else if (isNew) {
+    cardStyleClass = isSelectedRadar
+      ? 'bg-cyan-50/70 border-cyan-500 ring-2 ring-cyan-500/50'
+      : 'bg-cyan-50/50 border-cyan-400 ring-1 ring-cyan-400/40';
+  } else if (isSelectedRadar) {
+    cardStyleClass = 'bg-white border-blue-500 ring-2 ring-blue-500/25';
+  }
+
+  return `
+    <article id="card-${a.id}" class="card-enter rounded-xl border ${cardStyleClass} p-4 shadow-xs hover:shadow-md transition relative">
+      <!-- RED DISMISS CROSS BUTTON -->
+      <button onclick="dismissArtisan('${a.id}')" title="Masquer cet artisan" class="absolute top-3 right-3 w-7 h-7 rounded-full bg-red-50 hover:bg-red-600 text-red-600 hover:text-white border border-red-200 font-extrabold text-xs flex items-center justify-center transition">
+        ✕
+      </button>
+
+      <div class="pr-9 flex flex-wrap items-center gap-1.5 mb-2">
+        ${rankBadge}
+        ${newBadge}
+        ${metricBadge}
+      </div>
+
+      <h3 class="font-bold text-slate-900 text-sm leading-snug pr-7">${escapeHtml(a.name)}</h3>
+      <p class="text-xs text-slate-700 font-semibold mt-1">📍 ${escapeHtml(a.cp)} ${escapeHtml(a.city)}</p>
+      ${buildContactBlockHTML(a)}
+
+      <div class="mt-3 pt-3 border-t border-slate-100 flex flex-wrap items-center gap-2">
+        ${actionBtn}
+        ${focusMapBtn}
+        <a href="https://www.google.com/maps/search/?api=1&query=${gmapsQuery}" target="_blank" rel="noopener" class="px-2.5 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs transition" title="Voir sur Google Maps">
+          🗺️ Maps
+        </a>
+      </div>
+    </article>
+  `;
+}
+
+// ==================== DISMISS & AUTO-REPLACE ====================
+function dismissArtisan(id) {
+  state.dismissedIds.add(id);
+  state.lastDismissedId = id;
+  if (state.activeTab === 'corridor') {
+    renderCorridorResults();
+    drawCorridorMap();
+  } else if (state.activeTab === 'radar') {
+    renderRadarResults();
+    drawRadarMap();
+  } else if (state.activeTab === 'history') {
+    renderHistoryResults();
+  }
+  showToast("Artisan masqué.", true);
+}
+
+function undoLastDismiss() {
+  if (!state.lastDismissedId) return;
+  state.dismissedIds.delete(state.lastDismissedId);
+  state.lastDismissedId = null;
+  document.getElementById('toastBox').classList.add('hidden');
+  if (state.activeTab === 'corridor') {
+    renderCorridorResults();
+    drawCorridorMap();
+  } else {
+    renderRadarResults();
+    drawRadarMap();
+  }
+}
+
+// ==================== TABS NAVIGATION (TRAJET / RADAR / HISTORIQUE) ====================
+function switchTab(tab) {
+  state.activeTab = tab;
+  const cBtn = document.getElementById('tabBtnCorridor');
+  const rBtn = document.getElementById('tabBtnRadar');
+  const hBtn = document.getElementById('tabBtnHistory');
+  const cView = document.getElementById('viewCorridor');
+  const rView = document.getElementById('viewRadar');
+  const hView = document.getElementById('viewHistory');
+
+  const activeCls = 'px-2 sm:px-4 py-2.5 text-xs sm:text-sm font-semibold border-b-2 border-amber-400 text-amber-400 flex items-center justify-center gap-1.5 transition';
+  const inactiveCls = 'px-2 sm:px-4 py-2.5 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-300 hover:text-white flex items-center justify-center gap-1.5 transition';
+
+  cBtn.className = tab === 'corridor' ? activeCls : inactiveCls;
+  rBtn.className = tab === 'radar' ? activeCls : inactiveCls;
+  hBtn.className = tab === 'history' ? activeCls : inactiveCls;
+
+  cView.classList.toggle('hidden', tab !== 'corridor');
+  rView.classList.toggle('hidden', tab !== 'radar');
+  hView.classList.toggle('hidden', tab !== 'history');
+
+  if (tab === 'corridor') {
+    setTimeout(() => corridorMap.invalidateSize(), 100);
+  } else if (tab === 'radar') {
+    setTimeout(() => radarMap.invalidateSize(), 100);
+    if (!state.radarCenter) {
+      detectRadarGPS();
+    } else if (state.radarPool.length === 0) {
+      loadRadarArtisans();
+    }
+  } else if (tab === 'history') {
+    renderHistoryResults();
+  }
+}
+
+// ==================== HISTORY TAB (24H CACHE OF ADDED TOUR COMPANIES) ====================
+function setHistoryTradeFilter(naf) {
+  state.historyTradeFilter = naf;
+  ['all', '43.91B', '43.91A'].forEach(k => {
+    const btn = document.getElementById(`histTradeBtn-${k}`);
+    if (!btn) return;
+    btn.className = (k === naf)
+      ? 'px-2.5 py-1 rounded text-xs font-bold bg-slate-900 text-white'
+      : 'px-2.5 py-1 rounded text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200';
+  });
+  renderHistoryResults();
+}
+
+function formatRemaining24h(addedAt) {
+  const remainingMs = Math.max(0, CACHE_TTL_MS - (Date.now() - addedAt));
+  const hrs = Math.floor(remainingMs / (1000 * 60 * 60));
+  const mins = Math.floor((remainingMs % (1000 * 60 * 60)) / (1000 * 60));
+  const addedDate = new Date(addedAt);
+  const timeStr = addedDate.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
+  return { timeStr, remainingLabel: `${hrs}h${String(mins).padStart(2, '0')} restantes` };
+}
+
+function removeFromHistory(id) {
+  state.tourHistory = state.tourHistory.filter(h => h.id !== id);
+  saveHistoryCache();
+  renderHistoryResults();
+  showToast("Entreprise supprimée de l'historique.");
+}
+
+function clearHistoryCache() {
+  state.tourHistory = [];
+  saveHistoryCache();
+  renderHistoryResults();
+  showToast("Historique 24h vidé.");
+}
+
+function addAllHistoryToTour() {
+  pruneExpiredHistory();
+  if (state.tourHistory.length === 0) {
+    showToast("Aucune entreprise dans l'historique.");
+    return;
+  }
+  let addedCount = 0;
+  state.tourHistory.forEach(item => {
+    if (!state.tour.some(t => t.id === item.id)) {
+      state.tour.push(item);
+      addedCount++;
+    }
+  });
+  if (addedCount > 0) {
+    optimizeCurrentTour(false);
+    showToast(`${addedCount} entreprise(s) ajoutée(s) à la tournée.`);
+  } else {
+    showToast("Toutes les entreprises de l'historique sont déjà dans votre tournée.");
+  }
+}
+
+function renderHistoryResults() {
+  pruneExpiredHistory();
+  updateHistoryBadge();
+  const container = document.getElementById('historyCards');
+  const counter = document.getElementById('historyCounter');
+  if (!container || !counter) return;
+
+  const query = (document.getElementById('historySearchInput')?.value || '').trim().toLowerCase();
+  const filtered = state.tourHistory
+    .filter(a => state.historyTradeFilter === 'all' || a.naf === state.historyTradeFilter)
+    .filter(a => {
+      if (!query) return true;
+      const hay = `${a.name} ${a.city} ${a.cp} ${a.director} ${a.address}`.toLowerCase();
+      return hay.includes(query);
+    });
+
+  counter.textContent = `${filtered.length} entreprise(s) enregistrée(s)`;
+
+  if (filtered.length === 0) {
+    container.innerHTML = `<div class="col-span-full bg-white border-2 border-dashed border-slate-300 rounded-xl p-8 text-center space-y-2">
+      <div class="text-3xl">🕒</div>
+      <h3 class="font-bold text-slate-800 text-sm">Aucune entreprise dans l'historique</h3>
+      <p class="text-xs text-slate-500 max-w-md mx-auto">
+        Dès que vous cliquez sur <strong>« + Ajouter à la tournée »</strong> depuis <em>Sur mon trajet</em> ou <em>Autour de moi</em>, l'entreprise est automatiquement mémorisée ici pendant 24h.
+      </p>
+    </div>`;
+    return;
+  }
+
+  container.innerHTML = filtered.map(a => {
+    const tourIdx = state.tour.findIndex(t => t.id === a.id);
+    const inTour = tourIdx !== -1;
+    const isCouvreur = a.naf === '43.91B';
+    const isNew = Boolean(a.isNewCompany || isUnderOneYear(a.creationDate));
+    const { timeStr, remainingLabel } = formatRemaining24h(a.addedAt);
+    const gmapsQuery = encodeURIComponent(`${a.name} ${a.address} ${a.cp} ${a.city}`);
+
+
+
+    const newBadge = isNew
+      ? `<span class="px-2 py-0.5 rounded text-[11px] font-extrabold bg-cyan-400 text-cyan-950 border border-cyan-500 shadow-2xs">✨ &lt; 1 an</span>`
+      : '';
+
+    const timeBadge = `<span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-slate-100 text-slate-700 border border-slate-200">
+      🕒 Ajoutée à ${timeStr} • Cache : ${remainingLabel}
+    </span>`;
+
+    const actionBtn = inTour
+      ? `<button onclick="toggleTourItem('${a.id}')" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2 px-3 rounded-lg text-xs flex items-center justify-center gap-1.5 transition">
+           <span>✓ Dans la tournée (Étape #${tourIdx + 1})</span>
+         </button>`
+      : `<button onclick="toggleTourItem('${a.id}')" class="flex-1 bg-slate-900 hover:bg-slate-800 text-white font-bold py-2 px-3 rounded-lg text-xs flex items-center justify-center gap-1.5 shadow-xs transition">
+           <span>+ Remettre dans la tournée</span>
+         </button>`;
+
+    return `
+      <article class="card-enter rounded-xl border ${inTour ? 'bg-emerald-50/20 border-emerald-500 ring-1 ring-emerald-500/30' : 'bg-white border-slate-200'} p-4 shadow-xs hover:shadow-md transition relative">
+        <button onclick="removeFromHistory('${a.id}')" title="Supprimer de l'historique" class="absolute top-3 right-3 w-7 h-7 rounded-full bg-red-50 hover:bg-red-600 text-red-600 hover:text-white border border-red-200 font-extrabold text-xs flex items-center justify-center transition">
+          ✕
+        </button>
+
+        <div class="pr-9 flex flex-wrap items-center gap-1.5 mb-2">
+          ${newBadge}
+          ${timeBadge}
+        </div>
+
+        <h3 class="font-bold text-slate-900 text-sm leading-snug pr-7">${escapeHtml(a.name)}</h3>
+        <p class="text-xs text-slate-600 mt-1">📍 ${escapeHtml(a.address)} — <strong class="text-slate-800">${escapeHtml(a.cp)} ${escapeHtml(a.city)}</strong></p>
+
+        <div class="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-[11px] text-slate-500">
+          <span>👤 Dirigeant : <strong class="text-slate-700">${escapeHtml(a.director)}</strong></span>
+          <span>👥 ${escapeHtml(a.staff)}</span>
+          <span class="${isNew ? 'text-cyan-800 font-bold' : ''}">📅 Création : ${formatCreationDate(a.creationDate)}</span>
+          <span>🏢 SIRET : ${escapeHtml(a.siret)}</span>
+        </div>
+        ${buildContactBlockHTML(a)}
+  
+        <div class="mt-3 pt-3 border-t border-slate-100 flex flex-wrap items-center gap-2">
+          ${actionBtn}
+          <a href="https://www.google.com/maps/search/?api=1&query=${gmapsQuery}" target="_blank" rel="noopener" class="px-2.5 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs transition" title="Voir sur Google Maps">
+            🗺️ Maps
+          </a>
+        </div>
+      </article>
+    `;
+  }).join('');
+}
+
+function setRadarTradeFilter(naf) {
+  state.radarTradeFilter = naf;
+  ['all', '43.91B', '43.91A'].forEach(k => {
+    const btn = document.getElementById(`radarTradeBtn-${k}`);
+    btn.className = (k === naf)
+      ? 'px-2.5 py-1 rounded text-xs font-bold bg-slate-900 text-white'
+      : 'px-2.5 py-1 rounded text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200';
+  });
+  renderRadarResults();
+  drawRadarMap();
+}
+
+function updateRadarRadius(val, triggerFetch) {
+  state.radarKm = parseInt(val, 10);
+  document.getElementById('radarSlider').value = state.radarKm;
+  document.getElementById('radarRadiusLabel').textContent = `${state.radarKm} km`;
+  if (triggerFetch && state.radarCenter) {
+    loadRadarArtisans();
+  } else {
+    drawRadarMap();
+  }
+}
+
+async function loadRadarArtisans() {
+  if (!state.radarCenter) return;
+  setApiStatus('loading', 'Scan radar SIRENE complet...');
+  let list = [];
+  try {
+    // Fetch up to 3 pages (up to 75 companies) so ALL local roofers & carpenters appear on the radar map
+    list = await fetchSireneNearPoint(state.radarCenter.lat, state.radarCenter.lon, state.radarKm, 6);
+    setApiStatus('live', 'Radar SIRENE en direct');
+  } catch (e) {
+    setApiStatus('fallback', 'Mode secours (API bloquée)');
+    const allowedNafs = getCurrentModeConfig().nafCodes;
+    list = FALLBACK_ARTISANS.filter(item => allowedNafs.includes(item.naf)).map(item => ({ ...item, isNewCompany: isUnderOneYear(item.creationDate) }));
+  }
+
+  const radarFiltered = list
+    .map(a => {
+      const birdKm = haversineKm(state.radarCenter.lat, state.radarCenter.lon, a.lat, a.lon);
+      const roadKm = Math.round(birdKm * 1.28 * 10) / 10;
+      return {
+        ...a,
+        isNewCompany: Boolean(a.isNewCompany || isUnderOneYear(a.creationDate)),
+        birdKm,
+        distKm: roadKm,
+        driveMin: Math.max(2, Math.round((roadKm / 55) * 60)),
+        cardinal: getCardinalDirection(state.radarCenter.lat, state.radarCenter.lon, a.lat, a.lon)
+      };
+    })
+    .filter(a => a.birdKm <= state.radarKm)
+    .sort((a, b) => a.distKm - b.distKm);
+
+  state.radarPool = await enrichArtisansContacts(radarFiltered);
+
+  renderRadarResults();
+  drawRadarMap();
+}
+
+function getFilteredRadarList() {
+  return state.radarPool
+    .filter(a => !state.dismissedIds.has(a.id))
+    .filter(a => state.radarTradeFilter === 'all' || a.naf === state.radarTradeFilter);
+}
+
+function renderRadarResults() {
+  const allVisible = getFilteredRadarList();
+  document.getElementById('radarCounter').textContent = `${allVisible.length} entreprise(s) sur le radar`;
+  const container = document.getElementById('radarCards');
+  if (allVisible.length === 0) {
+    container.innerHTML = `<div class="bg-white border border-slate-200 rounded-xl p-6 text-center text-xs text-slate-500">
+      Aucun artisan trouvé dans ce rayon. Agrandis le rayon radar.
+    </div>`;
+    return;
+  }
+  container.innerHTML = allVisible.map((a, idx) => buildArtisanCardHTML(a, 'radar', idx + 1)).join('');
+}
+
+function focusRadarBubble(id) {
+  state.selectedRadarId = id;
+  const marker = radarMarkersById.get(id);
+  const item = state.radarPool.find(a => a.id === id);
+  if (item && radarMap) {
+    radarMap.setView([item.lat, item.lon], Math.max(radarMap.getZoom(), 12));
+  }
+  if (marker) {
+    marker.openPopup();
+  }
+  renderRadarResults();
+}
+
+function buildArtisanPopupHTML(a, mode = 'radar') {
+  const tourIdx = state.tour.findIndex(t => t.id === a.id);
+  const inTour = tourIdx !== -1;
+  const isNew = Boolean(a.isNewCompany || isUnderOneYear(a.creationDate));
+  const gmapsQuery = encodeURIComponent(`${a.name} ${a.address} ${a.cp} ${a.city}`);
+  const btnHtml = inTour
+    ? `<button onclick="toggleTourItem('${a.id}')" style="width:100%;background:#059669;color:#ffffff;font-weight:700;padding:7px 10px;border-radius:8px;font-size:12px;cursor:pointer;border:none;">✓ Dans la tournée (Étape #${tourIdx + 1}) — Retirer</button>`
+    : `<button onclick="toggleTourItem('${a.id}')" style="width:100%;background:#0f172a;color:#ffffff;font-weight:700;padding:7px 10px;border-radius:8px;font-size:12px;cursor:pointer;border:none;">+ Sélectionner pour ma tournée</button>`;
+
+  const metricLine = mode === 'corridor'
+    ? `🚗 Route départ : ${a.originDistKm} km • Détour : +${a.detourKm} km`
+    : `📍 À ${a.distKm} km • ${a.cardinal}`;
+
+  const newTagHtml = isNew
+    ? `<span style="background:#22d3ee;color:#083344;border:1px solid #06b6d4;padding:2px 7px;border-radius:5px;font-size:10px;font-weight:800;">✨ &lt; 1 an</span>`
+    : '';
+
+  return `
+    <div style="min-width:225px;max-width:265px;font-family:inherit;color:#0f172a;">
+      <div style="display:flex;align-items:center;gap:6px;margin-bottom:6px;flex-wrap:wrap;">
+        ${newTagHtml}
+        <span style="background:#eff6ff;color:#1e40af;border:1px solid #bfdbfe;padding:2px 7px;border-radius:5px;font-size:10px;font-weight:700;">
+          ${metricLine}
+        </span>
+      </div>
+      <div style="font-weight:800;font-size:13px;color:#0f172a;line-height:1.3;">${escapeHtml(a.name)}</div>
+      <div style="font-size:11px;color:#0f172a;font-weight:600;margin-top:4px;">📍 ${escapeHtml(a.cp)} ${escapeHtml(a.city)}</div>
+      <div style="margin-top:8px;display:flex;flex-direction:column;gap:5px;">
+        ${btnHtml}
+        <a href="https://www.google.com/maps/search/?api=1&query=${gmapsQuery}" target="_blank" rel="noopener" style="text-align:center;background:#f1f5f9;color:#334155;padding:5px 8px;border-radius:6px;font-size:11px;font-weight:600;text-decoration:none;border:1px solid #cbd5e1;">
+          🗺️ Ouvrir dans Google Maps
+        </a>
+      </div>
+    </div>
+  `;
+}
+
+// ==================== TOUR OPTIMIZATION (NEAREST NEIGHBOR + 2-OPT) ====================
+function findArtisanById(id) {
+  return state.corridorPool.find(a => a.id === id)
+      || state.radarPool.find(a => a.id === id)
+      || state.tour.find(a => a.id === id)
+      || state.tourHistory.find(a => a.id === id);
+}
+
+function toggleTourItem(id) {
+  const idx = state.tour.findIndex(t => t.id === id);
+  if (idx !== -1) {
+    state.tour.splice(idx, 1);
+    showToast("Étape retirée de la tournée (conservée dans l'historique 24h).");
+  } else {
+    const item = findArtisanById(id);
+    if (!item) return;
+    state.tour.push(item);
+    recordCompanyInHistory(item);
+    showToast(`Ajouté : ${item.name}`);
+  }
+  optimizeCurrentTour(false);
+}
+
+function calcTourDistance(orderedStops) {
+  if (orderedStops.length === 0) return 0;
+  const start = state.origin || state.radarCenter || orderedStops[0];
+  const end = state.dest || start;
+  let total = 0;
+  let prev = start;
+
+  if (state.waypoint && state.origin && state.dest) {
+    total += haversineKm(prev.lat, prev.lon, state.waypoint.lat, state.waypoint.lon) * 1.28;
+    prev = state.waypoint;
+  }
+
+  for (const s of orderedStops) {
+    total += haversineKm(prev.lat, prev.lon, s.lat, s.lon) * 1.28;
+    prev = s;
+  }
+  total += haversineKm(prev.lat, prev.lon, end.lat, end.lon) * 1.28;
+  return Math.round(total * 10) / 10;
+}
+
+function optimizeCurrentTour(showFeedback = false) {
+  if (state.tour.length <= 1) {
+    updateTourUI(0);
+    if (showFeedback && state.tour.length === 1) showToast("1 seule étape : itinéraire déjà optimal.");
+    return;
+  }
+
+  const beforeKm = calcTourDistance(state.tour);
+  const start = state.origin || state.radarCenter || state.tour[0];
+
+  // 1. Nearest Neighbor from start
+  const remaining = [...state.tour];
+  const ordered = [];
+  let curr = start;
+  while (remaining.length > 0) {
+    let bestIdx = 0;
+    let bestDist = Infinity;
+    for (let i = 0; i < remaining.length; i++) {
+      const d = haversineKm(curr.lat, curr.lon, remaining[i].lat, remaining[i].lon);
+      if (d < bestDist) {
+        bestDist = d;
+        bestIdx = i;
+      }
+    }
+    curr = remaining.splice(bestIdx, 1)[0];
+    ordered.push(curr);
+  }
+
+  // 2. 2-opt refinement
+  let improved = true;
+  while (improved) {
+    improved = false;
+    for (let i = 0; i < ordered.length - 1; i++) {
+      for (let k = i + 1; k < ordered.length; k++) {
+        const candidate = [
+          ...ordered.slice(0, i),
+          ...ordered.slice(i, k + 1).reverse(),
+          ...ordered.slice(k + 1)
+        ];
+        if (calcTourDistance(candidate) + 0.05 < calcTourDistance(ordered)) {
+          ordered.splice(0, ordered.length, ...candidate);
+          improved = true;
+        }
+      }
+    }
+  }
+
+  state.tour = ordered;
+  const afterKm = calcTourDistance(state.tour);
+  const saved = Math.max(0, Math.round((beforeKm - afterKm) * 10) / 10);
+
+  updateTourUI(saved);
+  if (showFeedback) {
+    showToast(saved > 0 ? `Tournée optimisée ! ${saved} km économisés.` : "Tournée déjà dans l'ordre optimal.");
+  }
+}
+
+function updateTourUI(savedKm = 0) {
+  const count = state.tour.length;
+  const totalKm = calcTourDistance(state.tour);
+
+  document.getElementById('headerTourCount').textContent = count;
+  document.getElementById('barTourCount').textContent = count;
+  document.getElementById('barTourDistance').textContent = `${totalKm} km`;
+  document.getElementById('drawerTotalKm').textContent = `${totalKm} km`;
+
+  const bar = document.getElementById('floatingTourBar');
+  if (count > 0) bar.classList.remove('hidden');
+  else bar.classList.add('hidden');
+  saveTempCache();
+
+  const savedBadge = document.getElementById('barSavedKm');
+  if (savedKm > 0) {
+    savedBadge.textContent = `-${savedKm} km optimisés`;
+    savedBadge.classList.remove('hidden');
+  } else {
+    savedBadge.classList.add('hidden');
+  }
+
+  // Render Drawer Steps
+  const drawerList = document.getElementById('drawerStepsList');
+  if (count === 0) {
+    drawerList.innerHTML = `<p class="text-xs text-slate-500 text-center py-10">Aucun artisan sélectionné pour le moment.</p>`;
+  } else {
+    const start = state.origin || state.radarCenter;
+    let html = '';
+    if (start) {
+      html += `<div class="p-2.5 rounded-lg bg-blue-50 border border-blue-200 text-xs flex items-center gap-2">
+        <span class="font-bold text-blue-700">🚩 Départ :</span>
+        <span class="text-slate-800 truncate">${escapeHtml(start.label)}</span>
+      </div>`;
+    }
+
+    let prev = start || state.tour[0];
+    if (state.waypoint) {
+      const wpLegKm = prev
+        ? Math.round(haversineKm(prev.lat, prev.lon, state.waypoint.lat, state.waypoint.lon) * 1.28 * 10) / 10
+        : null;
+      prev = state.waypoint;
+      html += `<div class="p-2.5 rounded-lg bg-indigo-50 border border-indigo-200 text-xs flex items-center justify-between gap-2">
+        <div class="truncate">
+          <span class="font-bold text-indigo-700">📍 Point de passage :</span>
+          <span class="text-slate-800">${escapeHtml(state.waypoint.label)}</span>
+        </div>
+        ${wpLegKm !== null ? `<span class="font-semibold text-indigo-700 shrink-0">+${wpLegKm} km</span>` : ''}
+      </div>`;
+    }
+    state.tour.forEach((step, idx) => {
+      const legKm = Math.round(haversineKm(prev.lat, prev.lon, step.lat, step.lon) * 1.28 * 10) / 10;
+      const isNew = Boolean(step.isNewCompany || isUnderOneYear(step.creationDate));
+      prev = step;
+      html += `
+        <div class="p-3 rounded-xl ${isNew ? 'bg-cyan-50/50 border-cyan-400' : 'bg-white border-slate-200'} border shadow-2xs flex items-start justify-between gap-2">
+          <div class="flex items-start gap-2.5">
+            <span class="w-6 h-6 rounded-full bg-emerald-600 text-white font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">${idx + 1}</span>
+            <div>
+              <div class="text-[11px] font-semibold text-emerald-700 flex items-center gap-1.5 flex-wrap">
+                <span>+${legKm} km depuis l'étape précédente</span>
+                ${isNew ? '<span class="px-1.5 py-0.2 rounded bg-cyan-400 text-cyan-950 font-extrabold text-[10px]">✨ &lt; 1 an</span>' : ''}
+              </div>
+              <div class="font-bold text-slate-900 text-xs">${escapeHtml(step.name)}</div>
+              <div class="text-[11px] text-slate-500">${escapeHtml(step.address)} — ${escapeHtml(step.cp)} ${escapeHtml(step.city)}</div>
+            </div>
+          </div>
+          <button onclick="toggleTourItem('${step.id}')" title="Retirer de la tournée" class="w-6 h-6 rounded-full bg-red-50 hover:bg-red-600 text-red-600 hover:text-white font-extrabold text-xs flex items-center justify-center shrink-0 transition">✕</button>
+        </div>
+      `;
+    });
+
+    const end = state.dest || start;
+    if (end) {
+      const returnKm = Math.round(haversineKm(prev.lat, prev.lon, end.lat, end.lon) * 1.28 * 10) / 10;
+      html += `<div class="p-2.5 rounded-lg bg-slate-100 border border-slate-200 text-xs flex items-center justify-between">
+        <span class="text-slate-700">🏁 <strong>Arrivée :</strong> ${escapeHtml(end.label)}</span>
+        <span class="font-semibold text-slate-600">+${returnKm} km</span>
+      </div>`;
+    }
+    drawerList.innerHTML = html;
+  }
+
+  if (state.activeTab === 'corridor') {
+    renderCorridorResults();
+    drawCorridorMap();
+  } else {
+    renderRadarResults();
+    drawRadarMap();
+  }
+}
+
+function toggleTourDrawer(open) {
+  const overlay = document.getElementById('tourDrawerOverlay');
+  const drawer = document.getElementById('tourDrawer');
+  if (open) {
+    overlay.classList.remove('hidden');
+    drawer.classList.remove('translate-x-full');
+  } else {
+    overlay.classList.add('hidden');
+    drawer.classList.add('translate-x-full');
+  }
+}
+
+function clearTour() {
+  state.tour = [];
+  updateTourUI(0);
+  toggleTourDrawer(false);
+}
+
+// ==================== MAP RENDERING ====================
+function drawCorridorMap() {
+  if (!corridorLayerGroup) return;
+  corridorLayerGroup.clearLayers();
+  const bounds = [];
+
+  if (state.origin) {
+    L.marker([state.origin.lat, state.origin.lon], {
+      icon: L.divIcon({ className: '', html: `<div class="custom-marker bg-blue-600 w-7 h-7 text-xs">D</div>`, iconSize: [28, 28] })
+    }).bindPopup(`<strong>Départ :</strong> ${escapeHtml(state.origin.label)}`).addTo(corridorLayerGroup);
+    bounds.push([state.origin.lat, state.origin.lon]);
+  }
+
+  if (state.waypoint) {
+    L.marker([state.waypoint.lat, state.waypoint.lon], {
+      icon: L.divIcon({ className: '', html: `<div class="custom-marker bg-indigo-600 w-7 h-7 text-xs">P</div>`, iconSize: [28, 28] })
+    }).bindPopup(`<strong>Point de passage :</strong> ${escapeHtml(state.waypoint.label)}`).addTo(corridorLayerGroup);
+    bounds.push([state.waypoint.lat, state.waypoint.lon]);
+  }
+
+  if (state.dest) {
+    L.marker([state.dest.lat, state.dest.lon], {
+      icon: L.divIcon({ className: '', html: `<div class="custom-marker bg-red-600 w-7 h-7 text-xs">A</div>`, iconSize: [28, 28] })
+    }).bindPopup(`<strong>Arrivée :</strong> ${escapeHtml(state.dest.label)}`).addTo(corridorLayerGroup);
+    bounds.push([state.dest.lat, state.dest.lon]);
+  }
+
+  if (state.origin && state.dest) {
+    const fallbackCoords = state.waypoint
+      ? [[state.origin.lat, state.origin.lon], [state.waypoint.lat, state.waypoint.lon], [state.dest.lat, state.dest.lon]]
+      : [[state.origin.lat, state.origin.lon], [state.dest.lat, state.dest.lon]];
+    const roadCoords = (state.routeGeometry && state.routeGeometry.length >= 2)
+      ? state.routeGeometry
+      : fallbackCoords;
+
+    L.polyline(roadCoords, { color: '#2563eb', weight: 4, opacity: 0.7 }).addTo(corridorLayerGroup);
+    document.getElementById('routeSummaryText').textContent = `Distance directe : ${state.routeBaseKm} km ${state.avoidHighways ? '(hors autoroutes)' : ''} • Détour max : ${state.detourKm} km`;
+  }
+
+  // Clickable bubbles for ALL filtered results on the corridor
+  const visible = getFilteredCorridorList();
+  visible.forEach(a => {
+    if (state.tour.some(t => t.id === a.id)) return;
+    const isNew = Boolean(a.isNewCompany || isUnderOneYear(a.creationDate));
+    const colorClass = isNew ? 'new-company-marker' : 'bg-orange-500';
+    const marker = L.marker([a.lat, a.lon], {
+      icon: L.divIcon({ className: '', html: `<div class="custom-marker ${colorClass} w-6 h-6 text-[10px]">•</div>`, iconSize: [24, 24] })
+    });
+    marker.bindPopup(() => buildArtisanPopupHTML(a, 'corridor'), { maxWidth: 290 });
+    marker.on('click', () => {
+      const cardEl = document.getElementById(`card-${a.id}`);
+      if (cardEl) cardEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    });
+    marker.addTo(corridorLayerGroup);
+  });
+
+  // Optimized Tour Polyline & Numbered Markers
+  if (state.tour.length > 0) {
+    const tourCoords = [];
+    if (state.origin) tourCoords.push([state.origin.lat, state.origin.lon]);
+    if (state.waypoint) tourCoords.push([state.waypoint.lat, state.waypoint.lon]);
+    state.tour.forEach((s, idx) => {
+      tourCoords.push([s.lat, s.lon]);
+      bounds.push([s.lat, s.lon]);
+      const isNew = Boolean(s.isNewCompany || isUnderOneYear(s.creationDate));
+      const newRing = isNew ? 'new-company-ring' : '';
+      const m = L.marker([s.lat, s.lon], {
+        icon: L.divIcon({ className: '', html: `<div class="custom-marker bg-emerald-600 ${newRing} w-7 h-7 text-xs">#${idx + 1}</div>`, iconSize: [28, 28] })
+      });
+      m.bindPopup(() => buildArtisanPopupHTML(s, 'corridor'), { maxWidth: 290 });
+      m.addTo(corridorLayerGroup);
+    });
+    if (state.dest) tourCoords.push([state.dest.lat, state.dest.lon]);
+    else if (state.origin) tourCoords.push([state.origin.lat, state.origin.lon]);
+
+    L.polyline(tourCoords, { color: '#059669', weight: 4, dashArray: '8, 6', opacity: 0.9 }).addTo(corridorLayerGroup);
+  }
+
+  if (bounds.length >= 2) {
+    corridorMap.fitBounds(bounds, { padding: [35, 35] });
+  } else if (bounds.length === 1) {
+    corridorMap.setView(bounds[0], 10);
+  }
+}
+
+function drawRadarMap() {
+  if (!radarLayerGroup || !state.radarCenter) return;
+  radarLayerGroup.clearLayers();
+  radarMarkersById.clear();
+  const c = state.radarCenter;
+
+  L.circle([c.lat, c.lon], {
+    radius: state.radarKm * 1000,
+    color: '#2563eb',
+    fillColor: '#3b82f6',
+    fillOpacity: 0.08,
+    weight: 2,
+    dashArray: '6, 6'
+  }).addTo(radarLayerGroup);
+
+  L.circle([c.lat, c.lon], {
+    radius: (state.radarKm * 1000) / 2,
+    color: '#64748b',
+    fill: false,
+    opacity: 0.35,
+    weight: 1,
+    dashArray: '3, 5'
+  }).addTo(radarLayerGroup);
+
+  L.marker([c.lat, c.lon], {
+    icon: L.divIcon({ className: '', html: `<div class="pulse-gps"></div>`, iconSize: [18, 18] })
+  }).bindPopup(`<strong>Centre radar :</strong> ${escapeHtml(c.label)}`).addTo(radarLayerGroup);
+
+  // Plot ALL filtered radar companies as clickable bubbles
+  const allRadarItems = getFilteredRadarList();
+  allRadarItems.forEach(a => {
+    const tourIdx = state.tour.findIndex(t => t.id === a.id);
+    const isSelected = state.selectedRadarId === a.id;
+    const isNew = Boolean(a.isNewCompany || isUnderOneYear(a.creationDate));
+    let marker;
+
+    if (tourIdx !== -1) {
+      const newRing = isNew ? 'new-company-ring' : '';
+      marker = L.marker([a.lat, a.lon], {
+        icon: L.divIcon({ className: '', html: `<div class="custom-marker bg-emerald-600 ${newRing} w-7 h-7 text-xs">#${tourIdx + 1}</div>`, iconSize: [28, 28] })
+      });
+    } else {
+      const colorClass = isNew ? 'new-company-marker' : 'bg-orange-500';
+      const ring = isSelected ? 'ring-4 ring-blue-500 scale-110' : '';
+      marker = L.marker([a.lat, a.lon], {
+        icon: L.divIcon({ className: '', html: `<div class="custom-marker ${colorClass} ${ring} w-6 h-6 text-[10px]">•</div>`, iconSize: [24, 24] })
+      });
+    }
+
+    marker.bindPopup(() => buildArtisanPopupHTML(a, 'radar'), { maxWidth: 290 });
+    marker.on('click', () => {
+      state.selectedRadarId = a.id;
+      const cardEl = document.getElementById(`card-${a.id}`);
+      if (cardEl) {
+        cardEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+    });
+
+    marker.addTo(radarLayerGroup);
+    radarMarkersById.set(a.id, marker);
+  });
+
+  radarMap.setView([c.lat, c.lon], state.radarKm <= 10 ? 11 : state.radarKm <= 25 ? 10 : 9);
+}
+
+// ==================== EXPORTS & GOOGLE MAPS ====================
+function openGoogleMapsRoute() {
+  if (state.tour.length === 0) {
+    showToast("Ajoute d'abord au moins un artisan à ta tournée.");
+    return;
+  }
+  const start = state.origin || state.radarCenter;
+  const end = state.dest || start;
+  const originParam = start ? `${start.lat},${start.lon}` : `${state.tour[0].lat},${state.tour[0].lon}`;
+  const destParam = end ? `${end.lat},${end.lon}` : `${state.tour[state.tour.length - 1].lat},${state.tour[state.tour.length - 1].lon}`;
+  const waypointCoords = [];
+  if (state.waypoint) waypointCoords.push(`${state.waypoint.lat},${state.waypoint.lon}`);
+  state.tour.forEach(s => waypointCoords.push(`${s.lat},${s.lon}`));
+  const waypoints = waypointCoords.join('|');
+
+  const avoidParam = state.avoidHighways ? '&avoid=highways' : '';
+  const url = `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(originParam)}&destination=${encodeURIComponent(destParam)}&waypoints=${encodeURIComponent(waypoints)}&travelmode=driving${avoidParam}`;
+  window.open(url, '_blank', 'noopener');
+}
+
+function copyTourText() {
+  if (state.tour.length === 0) return;
+  const lines = state.tour.map((s, i) => `Étape #${i + 1} : ${s.name} (${s.trade}) — ${s.address}, ${s.cp} ${s.city} | Dirigeant : ${s.director}`);
+  navigator.clipboard?.writeText(lines.join('\\n'));
+  showToast("Tournée copiée dans le presse-papiers !");
+}
+
+function exportTourCSV() {
+  if (state.tour.length === 0) return;
+  const header = "Etape;Entreprise;Metier;Code_NAF;Date_Creation;Moins_1_An;Adresse;Code_Postal;Ville;Dirigeant;Effectif;SIRET\\n";
+  const rows = state.tour.map((s, i) => {
+    const isNew = Boolean(s.isNewCompany || isUnderOneYear(s.creationDate));
+    return `${i + 1};"${s.name}";"${s.trade}";"${s.naf}";"${formatCreationDate(s.creationDate)}";"${isNew ? 'Oui' : 'Non'}";"${s.address}";"${s.cp}";"${s.city}";"${s.director}";"${s.staff}";"${s.siret}"`;
+  }).join('\\n');
+  const blob = new Blob(["﻿" + header + rows], { type: 'text/csv;charset=utf-8;' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'tournee_couvreurs_charpentiers.csv';
+  a.click();
+}
+
+// ==================== UTILS ====================
+let toastTimeout;
+function showToast(msg, allowUndo = false) {
+  const box = document.getElementById('toastBox');
+  document.getElementById('toastMessage').textContent = msg;
+  const undoBtn = document.getElementById('toastUndoBtn');
+  if (allowUndo) undoBtn.classList.remove('hidden');
+  else undoBtn.classList.add('hidden');
+  box.classList.remove('hidden');
+  clearTimeout(toastTimeout);
+  toastTimeout = setTimeout(() => box.classList.add('hidden'), 4500);
+}
+
+function escapeHtml(str) {
+  return String(str || '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+}
+
+// ==================== INIT ====================
+window.addEventListener('DOMContentLoaded', () => {
+  initMaps();
+  const restored = loadTempCache();
+  const permanentMode = loadPermanentProspectingMode();
+
+  if (permanentMode) {
+    state.prospectingMode = permanentMode;
+    applyProspectingModeUI(permanentMode);
+    const gate = document.getElementById('modeSelectionGate');
+    if (gate) gate.classList.add('hidden');
+  }
+
+  updateHistoryBadge();
+  if (state.tour.length > 0) {
+    updateTourUI(0);
+  }
+  if (!state.origin) {
+    detectOriginGPS(false);
+  } else if (permanentMode && state.origin && state.dest && restored) {
+    launchCorridorSearch();
+  } else {
+    corridorMap.setView([state.origin.lat, state.origin.lon], 10);
+    drawCorridorMap();
+  }
+});
+</script>
+<!-- Suivi Vercel Speed Insights -->
+<SpeedInsights/>
+<script>
+  window.si = window.si || function () { (window.siq = window.siq || []).push(arguments); };
+  if (window.location.protocol.startsWith('http')) {
+    const siScript = document.createElement('script');
+    siScript.defer = true;
+    siScript.src = '/_vercel/speed-insights/script.js';
+    document.body.appendChild(siScript);
+  }
+</script>
+</body>
+</html>
