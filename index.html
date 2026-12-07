@@ -157,7 +157,7 @@
           </span>
         </div>
         <p class="text-sm text-slate-300 max-w-xl mx-auto">
-          Choisissez votre univers de prospection pour cibler automatiquement les bons artisans sur votre itinéraire et autour de votre position.
+          Choisissez votre univers de prospection pour cibler automatiquement les bons professionnels sur votre itinéraire et autour de vous.
         </p>
       </div>
 
@@ -254,10 +254,10 @@
 
   <!-- HEADER -->
   <header class="bg-slate-900 text-white sticky top-0 z-30 shadow-md">
-    <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
-      <div class="flex items-center gap-3.5">
-        <div class="relative w-12 h-12 rounded-full bg-slate-950 border border-amber-400/50 flex items-center justify-center shadow-lg shrink-0" style="box-shadow: 0 0 18px rgba(245, 158, 11, 0.22);">
-          <svg class="w-11 h-11" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <div class="max-w-7xl mx-auto px-3 sm:px-4 py-2.5 flex flex-wrap items-center justify-between gap-2.5">
+      <div class="flex items-center gap-2.5 sm:gap-3">
+        <div class="relative w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-slate-950 border border-amber-400/50 flex items-center justify-center shadow-lg shrink-0" style="box-shadow: 0 0 18px rgba(245, 158, 11, 0.22);">
+          <svg class="w-9 h-9 sm:w-10 sm:h-10" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
             <circle cx="24" cy="24" r="20" stroke="#f59e0b" stroke-opacity="0.35" stroke-width="1.2" stroke-dasharray="3 3"/>
             <circle cx="24" cy="24" r="13.5" stroke="#38bdf8" stroke-opacity="0.45" stroke-width="1"/>
             <path d="M24 3V7M24 41V45M3 24H7M41 24H45" stroke="#f59e0b" stroke-opacity="0.7" stroke-width="1.5" stroke-linecap="round"/>
@@ -274,31 +274,32 @@
 
         <div>
           <div class="flex items-center gap-2 flex-wrap">
-            <h1 class="text-lg sm:text-xl font-black tracking-wide leading-none text-white">CAPTOIT</h1>
-            <button id="activeModeHeaderBtn" onclick="openModeSelectionGate()" title="Changer de mode (ITE / ITI / Préscripteur)" class="text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/50 hover:bg-amber-500/30 transition cursor-pointer flex items-center gap-1">
+            <h1 class="text-base sm:text-lg font-black tracking-wide leading-none text-white">CAPTOIT</h1>
+            <button id="activeModeHeaderBtn" onclick="openModeSelectionGate()" title="Changer de mode (ITE / ITI / Préscripteur)" class="text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/50 hover:bg-amber-500/30 transition cursor-pointer flex items-center gap-1">
               <span id="activeModeHeaderBadge">ITE • Couvreurs &amp; Charpentiers</span>
               <span>⇄</span>
             </button>
           </div>
-          <p id="headerSubtitleText" class="text-xs text-slate-300 mt-1">
-            Itinéraires Couvreurs &amp; Charpentiers • <span class="text-amber-400/90 font-medium">Flux SIRENE / INSEE (43.91A / 43.91B)</span>
+          <p id="headerSubtitleText" class="hidden sm:block text-[11px] text-slate-400 mt-0.5">
+            Itinéraires Couvreurs &amp; Charpentiers • <span class="text-amber-400/90 font-medium">SIRENE (43.91A / 43.91B)</span>
           </p>
         </div>
       </div>
 
-      <div class="flex items-center gap-2.5 flex-wrap">
-        <div id="apiStatusBadge" class="flex items-center gap-2 bg-slate-800 border border-slate-700 px-3 py-1.5 rounded-full text-xs">
-          <span id="apiStatusDot" class="w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse"></span>
-          <span id="apiStatusText" class="font-medium text-slate-200">Initialisation GPS &amp; SIRENE...</span>
-          <button id="retryApiBtn" onclick="retrySireneApi()" class="hidden ml-1 text-amber-400 hover:text-amber-300 underline font-semibold">Réessayer</button>
+      <div class="flex items-center gap-2">
+        <!-- Statut API compact -->
+        <div id="apiStatusBadge" title="Initialisation GPS & SIRENE..." onclick="showToast(document.getElementById('apiStatusText').textContent)" class="flex items-center gap-1.5 bg-slate-800 border border-slate-700 px-2.5 py-2 rounded-lg text-xs cursor-pointer">
+          <span id="apiStatusDot" class="w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse shrink-0"></span>
+          <span id="apiStatusText" class="hidden md:inline font-medium text-slate-200 max-w-[180px] truncate">GPS &amp; SIRENE...</span>
+          <button id="retryApiBtn" onclick="event.stopPropagation(); retrySireneApi();" class="hidden text-amber-400 hover:text-amber-300 underline font-bold text-[11px]">↻</button>
         </div>
 
         <button onclick="openVisitReportModal()" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold px-3 py-2 rounded-lg text-xs sm:text-sm flex items-center gap-1.5 shadow transition">
           <span>📋 Rapport</span>
         </button>
 
-        <button onclick="toggleTourDrawer(true)" class="bg-emerald-600 hover:bg-emerald-500 text-white font-semibold px-3.5 py-2 rounded-lg text-sm flex items-center gap-2 shadow transition">
-          <span>🗺️ Ma Tournée</span>
+        <button onclick="toggleTourDrawer(true)" class="bg-emerald-600 hover:bg-emerald-500 text-white font-semibold px-3 py-2 rounded-lg text-xs sm:text-sm flex items-center gap-1.5 shadow transition">
+          <span>🗺️ Tournée</span>
           <span id="headerTourCount" class="bg-white text-emerald-800 font-extrabold px-2 py-0.5 rounded-full text-xs">0</span>
         </button>
       </div>
@@ -325,20 +326,20 @@
   </header>
 
   <!-- MAIN CONTAINER -->
-  <main class="max-w-7xl mx-auto px-4 pt-5">
+  <main class="max-w-7xl mx-auto px-3 sm:px-4 pt-4 sm:pt-5">
 
     <!-- ==================== TAB 1: CORRIDOR ALLER-RETOUR ==================== -->
-    <section id="viewCorridor" class="space-y-5">
+    <section id="viewCorridor" class="space-y-4">
 
-      <!-- ROUTE CONFIGURATION CARD -->
-      <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-4 sm:p-5">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-end">
+      <!-- ROUTE CONFIGURATION CARD (SIMPLIFIED & COMPACT) -->
+      <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-3.5 sm:p-5 space-y-3.5">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 items-end">
 
           <!-- DEPARTURE INPUT -->
-          <div class="lg:col-span-4 relative">
-            <div class="flex items-center justify-between mb-1.5">
+          <div class="lg:col-span-5 relative">
+            <div class="flex items-center justify-between mb-1">
               <label for="originInput" class="text-xs font-bold uppercase tracking-wide text-slate-600">
-                1. Départ (GPS / ville)
+                Départ
               </label>
               <span id="originSourceTag" class="text-[11px] font-semibold px-2 py-0.5 rounded bg-blue-50 text-blue-700 border border-blue-200">
                 📡 Détection GPS...
@@ -353,56 +354,35 @@
                   placeholder="Localisation GPS ou ville..."
                   oninput="handleCityAutocomplete('origin', this.value); saveTempCache();"
                   onfocus="handleCityAutocomplete('origin', this.value)"
-                  class="w-full pl-3 pr-8 py-2.5 text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none font-medium"
+                  class="w-full pl-3 pr-10 py-2.5 text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none font-medium"
                 />
-                <button onclick="clearInput('origin')" title="Effacer le départ" class="absolute right-2.5 top-1/2 -translate-y-1/2 text-red-500 hover:text-red-700 text-xs font-bold">✕</button>
+                <button type="button" onclick="clearInput('origin')" title="Effacer le départ" class="absolute right-1.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-md text-slate-400 hover:text-red-600 hover:bg-red-50 flex items-center justify-center text-sm font-bold transition">✕</button>
                 <div id="originDropdown" class="hidden absolute left-0 right-0 mt-1 bg-white border border-slate-200 rounded-lg shadow-xl z-40 max-h-56 overflow-y-auto scrollbar-thin"></div>
               </div>
-              <button onclick="detectOriginGPS(true)" title="Utiliser ma position GPS actuelle" class="bg-blue-600 hover:bg-blue-700 text-white px-3 py-2.5 rounded-lg text-xs font-semibold whitespace-nowrap flex items-center gap-1.5 shadow-sm transition">
+              <button type="button" onclick="detectOriginGPS(true)" title="Utiliser ma position GPS actuelle" class="bg-blue-600 hover:bg-blue-700 text-white px-3.5 py-2.5 rounded-lg text-xs font-bold whitespace-nowrap flex items-center gap-1.5 shadow-sm transition">
                 <span>📍</span>
-                <span class="hidden sm:inline">GPS</span>
+                <span>GPS</span>
               </button>
             </div>
           </div>
 
-          <!-- WAYPOINT INPUT -->
-          <div class="lg:col-span-3 relative">
-            <div class="flex items-center justify-between mb-1.5">
-              <label for="waypointInput" class="text-xs font-bold uppercase tracking-wide text-slate-600">
-                2. Point de passage
-              </label>
-              <span class="text-[11px] font-semibold text-indigo-700 bg-indigo-50 border border-indigo-200 px-2 py-0.5 rounded">Optionnel</span>
-            </div>
-            <div class="relative">
-              <input
-                id="waypointInput"
-                type="text"
-                value=""
-                autocomplete="off"
-                placeholder="Étape intermédiaire (optionnel)..."
-                oninput="handleCityAutocomplete('waypoint', this.value); saveTempCache();"
-                onfocus="handleCityAutocomplete('waypoint', this.value)"
-                class="w-full pl-3 pr-8 py-2.5 text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none font-medium"
-              />
-              <button onclick="clearInput('waypoint')" title="Effacer le point de passage" class="absolute right-2.5 top-1/2 -translate-y-1/2 text-red-500 hover:text-red-700 text-xs font-bold">✕</button>
-              <div id="waypointDropdown" class="hidden absolute left-0 right-0 mt-1 bg-white border border-slate-200 rounded-lg shadow-xl z-40 max-h-56 overflow-y-auto scrollbar-thin"></div>
-            </div>
-          </div>
-
-          <!-- SWAP BUTTON -->
-          <div class="lg:col-span-1 flex justify-center">
-            <button onclick="swapOriginDestination()" title="Inverser départ et arrivée" class="w-10 h-10 rounded-full bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-700 font-bold flex items-center justify-center transition">
+          <!-- SWAP + ADD WAYPOINT CONTROLS -->
+          <div class="lg:col-span-2 flex items-center justify-center gap-2">
+            <button type="button" onclick="swapOriginDestination()" title="Inverser départ et arrivée" class="w-10 h-10 rounded-lg bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-700 font-bold flex items-center justify-center transition">
               ⇄
+            </button>
+            <button type="button" id="toggleWaypointBtn" onclick="toggleWaypointRow()" class="h-10 px-3 rounded-lg bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-indigo-700 font-bold text-xs flex items-center gap-1 transition">
+              <span>+ Étape</span>
             </button>
           </div>
 
           <!-- DESTINATION INPUT -->
-          <div class="lg:col-span-4 relative">
-            <div class="flex items-center justify-between mb-1.5">
+          <div class="lg:col-span-5 relative">
+            <div class="flex items-center justify-between mb-1">
               <label for="destInput" class="text-xs font-bold uppercase tracking-wide text-slate-600">
-                3. Point d'arrivée
+                Arrivée
               </label>
-              <span class="text-[11px] font-semibold text-amber-700 bg-amber-50 border border-amber-200 px-2 py-0.5 rounded">OSRM réel</span>
+              <div id="recentDestinationsBar" class="flex items-center gap-1 overflow-x-auto max-w-[230px] scrollbar-thin"></div>
             </div>
             <div class="flex gap-1.5">
               <div class="relative flex-1">
@@ -413,72 +393,95 @@
                   autocomplete="off"
                   placeholder="Ville d'arrivée (ex : Brive, Limoges)..."
                   oninput="handleCityAutocomplete('dest', this.value); saveTempCache();"
-                  onfocus="handleCityAutocomplete('dest', this.value)"
-                  class="w-full pl-3 pr-8 py-2.5 text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-amber-500 outline-none font-medium"
+                  onfocus="handleCityAutocomplete('dest', this.value); renderRecentDestinations();"
+                  class="w-full pl-3 pr-10 py-2.5 text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-amber-500 outline-none font-medium"
                 />
-                <button onclick="clearInput('dest')" title="Vider l'arrivée" class="absolute right-2.5 top-1/2 -translate-y-1/2 text-red-500 hover:text-red-700 text-xs font-bold">✕</button>
+                <button type="button" onclick="clearInput('dest')" title="Vider l'arrivée" class="absolute right-1.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-md text-slate-400 hover:text-red-600 hover:bg-red-50 flex items-center justify-center text-sm font-bold transition">✕</button>
                 <div id="destDropdown" class="hidden absolute left-0 right-0 mt-1 bg-white border border-slate-200 rounded-lg shadow-xl z-40 max-h-56 overflow-y-auto scrollbar-thin"></div>
               </div>
-              <button onclick="launchCorridorSearch()" class="bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold px-4 py-2.5 rounded-lg text-sm whitespace-nowrap shadow-sm transition">
-                Rechercher
+              <button type="button" onclick="launchCorridorSearch()" class="bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold px-4 py-2.5 rounded-lg text-sm whitespace-nowrap shadow-sm transition">
+                Go
               </button>
             </div>
           </div>
         </div>
 
-        <!-- DETOUR RADIUS CONTROLS + AVOID HIGHWAYS -->
-        <div class="mt-4 pt-4 border-t border-slate-100 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
-          <div class="flex flex-wrap items-center gap-3 flex-1">
+        <!-- COLLAPSIBLE WAYPOINT ROW -->
+        <div id="waypointRow" class="hidden pt-2 border-t border-slate-100 relative">
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-bold text-indigo-700 whitespace-nowrap">📍 Étape intermédiaire :</span>
+            <div class="relative flex-1">
+              <input
+                id="waypointInput"
+                type="text"
+                value=""
+                autocomplete="off"
+                placeholder="Ville ou point de passage obligatoire..."
+                oninput="handleCityAutocomplete('waypoint', this.value); saveTempCache();"
+                onfocus="handleCityAutocomplete('waypoint', this.value)"
+                class="w-full pl-3 pr-10 py-2 text-sm border border-indigo-300 bg-indigo-50/40 rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none font-medium"
+              />
+              <button type="button" onclick="clearInput('waypoint'); toggleWaypointRow(false);" title="Supprimer l'étape" class="absolute right-1.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-md text-slate-500 hover:text-red-600 flex items-center justify-center text-sm font-bold">✕</button>
+              <div id="waypointDropdown" class="hidden absolute left-0 right-0 mt-1 bg-white border border-slate-200 rounded-lg shadow-xl z-40 max-h-56 overflow-y-auto scrollbar-thin"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- DETOUR SLIDER + AVOID HIGHWAYS + COLLAPSIBLE FILTERS TOGGLE -->
+        <div class="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2.5">
+          <div class="flex flex-wrap items-center gap-2.5 flex-1">
             <label for="detourSlider" class="text-xs font-bold text-slate-700 whitespace-nowrap">
-              Détour routier max : <span id="detourValueLabel" class="text-amber-600 text-sm font-extrabold">15 km</span>
+              Détour max : <span id="detourValueLabel" class="text-amber-600 text-sm font-extrabold">15 km</span>
             </label>
-            <input id="detourSlider" type="range" min="2" max="60" step="1" value="15" oninput="updateDetourRadius(this.value, false)" onchange="updateDetourRadius(this.value, true)" class="w-full max-w-xs accent-amber-500 cursor-pointer" />
-            <label class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-amber-50/80 border border-amber-200 text-xs font-bold text-slate-800 cursor-pointer select-none hover:bg-amber-100/70 transition">
+            <input id="detourSlider" type="range" min="2" max="60" step="1" value="15" oninput="updateDetourRadius(this.value, false)" onchange="updateDetourRadius(this.value, true)" class="w-28 sm:w-44 accent-amber-500 cursor-pointer" />
+            <div class="flex gap-1" id="detourQuickBtns">
+              <button type="button" onclick="updateDetourRadius(10, true)" data-r="10" class="detour-pill px-2.5 py-1.5 rounded-md text-xs font-semibold border border-slate-200 bg-slate-50 hover:bg-slate-100">10</button>
+              <button type="button" onclick="updateDetourRadius(15, true)" data-r="15" class="detour-pill px-2.5 py-1.5 rounded-md text-xs font-semibold border border-amber-500 bg-amber-50 text-amber-800">15</button>
+              <button type="button" onclick="updateDetourRadius(25, true)" data-r="25" class="detour-pill px-2.5 py-1.5 rounded-md text-xs font-semibold border border-slate-200 bg-slate-50 hover:bg-slate-100">25</button>
+              <button type="button" onclick="updateDetourRadius(40, true)" data-r="40" class="detour-pill px-2.5 py-1.5 rounded-md text-xs font-semibold border border-slate-200 bg-slate-50 hover:bg-slate-100">40 km</button>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <label class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-amber-50/80 border border-amber-200 text-xs font-bold text-slate-800 cursor-pointer select-none hover:bg-amber-100/70 transition">
               <input id="avoidHighwaysCheckbox" type="checkbox" checked onchange="toggleAvoidHighways(this.checked)" class="w-4 h-4 accent-amber-600 rounded cursor-pointer" />
-              <span>🛣️ Éviter les autoroutes</span>
+              <span>Sans autoroute</span>
             </label>
-          </div>
-          <div class="flex flex-wrap gap-1.5" id="detourQuickBtns">
-            <button onclick="updateDetourRadius(5, true)" data-r="5" class="detour-pill px-2.5 py-1 rounded-md text-xs font-semibold border border-slate-200 bg-slate-50 hover:bg-slate-100">5 km</button>
-            <button onclick="updateDetourRadius(10, true)" data-r="10" class="detour-pill px-2.5 py-1 rounded-md text-xs font-semibold border border-slate-200 bg-slate-50 hover:bg-slate-100">10 km</button>
-            <button onclick="updateDetourRadius(15, true)" data-r="15" class="detour-pill px-2.5 py-1 rounded-md text-xs font-semibold border border-amber-500 bg-amber-50 text-amber-800">15 km</button>
-            <button onclick="updateDetourRadius(20, true)" data-r="20" class="detour-pill px-2.5 py-1 rounded-md text-xs font-semibold border border-slate-200 bg-slate-50 hover:bg-slate-100">20 km</button>
-            <button onclick="updateDetourRadius(30, true)" data-r="30" class="detour-pill px-2.5 py-1 rounded-md text-xs font-semibold border border-slate-200 bg-slate-50 hover:bg-slate-100">30 km</button>
-            <button onclick="updateDetourRadius(40, true)" data-r="40" class="detour-pill px-2.5 py-1 rounded-md text-xs font-semibold border border-slate-200 bg-slate-50 hover:bg-slate-100">40 km</button>
-            <button onclick="updateDetourRadius(50, true)" data-r="50" class="detour-pill px-2.5 py-1 rounded-md text-xs font-semibold border border-slate-200 bg-slate-50 hover:bg-slate-100">50 km</button>
-            <button onclick="updateDetourRadius(60, true)" data-r="60" class="detour-pill px-2.5 py-1 rounded-md text-xs font-semibold border border-slate-200 bg-slate-50 hover:bg-slate-100">60 km</button>
+
+            <button type="button" id="toggleCorridorFiltersBtn" onclick="toggleCorridorFiltersPanel()" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-800 font-bold text-xs flex items-center gap-1.5 transition">
+              <span>⚙️ Filtres &amp; Métiers</span>
+              <span id="corridorActiveFiltersBadge" class="hidden bg-rose-600 text-white text-[10px] font-extrabold px-1.5 py-0.2 rounded-full">0</span>
+            </button>
           </div>
         </div>
-      </div>
 
-      <!-- EXTRA TRADES ENRICHMENT BAR (CORRIDOR) -->
-      <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-3.5 flex flex-wrap items-center justify-between gap-3">
-        <div class="flex flex-wrap items-center gap-2 flex-1">
-          <span class="text-xs font-bold text-slate-600">Métiers additionnels :</span>
-          <select id="corridorExtraTradeSelect" onchange="addExtraTradeFromSelect('corridorExtraTradeSelect')" class="text-xs font-semibold border border-rose-300 bg-rose-50/70 text-rose-950 rounded-lg px-2.5 py-1.5 outline-none focus:ring-2 focus:ring-rose-500 cursor-pointer">
-            <option value="">+ Ajouter un métier...</option>
-          </select>
-          <div id="corridorExtraTradesList" class="flex flex-wrap items-center gap-1.5"></div>
-        </div>
-        <span class="text-[11px] text-slate-400">Métiers principaux verrouillés • Ajouts modifiables / supprimables</span>
-      </div>
+        <!-- COLLAPSIBLE ADVANCED FILTERS & EXTRA TRADES PANEL -->
+        <div id="corridorFiltersPanel" class="hidden pt-3 border-t border-slate-200/80 space-y-3 bg-slate-50/70 -mx-3.5 -mb-3.5 sm:-mx-5 sm:-mb-5 p-3.5 sm:p-5 rounded-b-xl">
+          <div class="flex flex-wrap items-center justify-between gap-2.5">
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <span class="text-xs font-bold text-slate-500 mr-1">Sens :</span>
+              <button type="button" onclick="setLegFilter('all')" id="legBtn-all" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-blue-600 text-white">Aller &amp; Retour</button>
+              <button type="button" onclick="setLegFilter('aller')" id="legBtn-aller" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-100">↗ Aller</button>
+              <button type="button" onclick="setLegFilter('retour')" id="legBtn-retour" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-100">↙ Retour</button>
+            </div>
 
-      <!-- FILTERS & STATS BAR -->
-      <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-3.5 flex flex-wrap items-center justify-between gap-3">
-        <div class="flex items-center gap-1.5 flex-wrap">
-          <span class="text-xs font-bold text-slate-500 mr-1">Trajet :</span>
-          <button onclick="setLegFilter('all')" id="legBtn-all" class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-blue-600 text-white">Aller &amp; Retour</button>
-          <button onclick="setLegFilter('aller')" id="legBtn-aller" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">↗ Sur l'aller</button>
-          <button onclick="setLegFilter('retour')" id="legBtn-retour" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">↙ Sur le retour</button>
-        </div>
+            <div class="flex items-center gap-2">
+              <label for="sortCorridor" class="text-xs font-bold text-slate-500">Tri :</label>
+              <select id="sortCorridor" onchange="renderCorridorResults(); drawCorridorMap();" class="text-xs font-semibold border border-slate-300 rounded-lg px-2.5 py-1.5 bg-white outline-none">
+                <option value="originDist" selected>Distance depuis le départ</option>
+                <option value="detour">Détour le plus court</option>
+                <option value="progress">Progression sur l'itinéraire</option>
+              </select>
+            </div>
+          </div>
 
-        <div class="flex items-center gap-2">
-          <label for="sortCorridor" class="text-xs font-bold text-slate-500">Trier :</label>
-          <select id="sortCorridor" onchange="renderCorridorResults(); drawCorridorMap();" class="text-xs font-semibold border border-slate-300 rounded-lg px-2.5 py-1.5 bg-white outline-none">
-            <option value="originDist" selected>Distance routière depuis le départ</option>
-            <option value="detour">Détour routier le plus court</option>
-            <option value="progress">Progression sur l'itinéraire</option>
-          </select>
+          <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-slate-200/70">
+            <span class="text-xs font-bold text-slate-600">Métiers additionnels :</span>
+            <select id="corridorExtraTradeSelect" onchange="addExtraTradeFromSelect('corridorExtraTradeSelect')" class="text-xs font-semibold border border-rose-300 bg-white text-rose-950 rounded-lg px-2.5 py-1.5 outline-none focus:ring-2 focus:ring-rose-500 cursor-pointer">
+              <option value="">+ Ajouter un métier...</option>
+            </select>
+            <div id="corridorExtraTradesList" class="flex flex-wrap items-center gap-1.5"></div>
+          </div>
         </div>
       </div>
 
@@ -486,22 +489,22 @@
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
         <div class="lg:col-span-6 space-y-3">
           <div class="flex items-center justify-between px-1">
-            <h2 class="text-sm font-bold text-slate-800" id="corridorListTitle">Artisans sur l'itinéraire routier</h2>
+            <h2 class="text-sm font-bold text-slate-800" id="corridorListTitle">Professionnels sur l'itinéraire</h2>
             <span id="corridorCounter" class="text-xs font-semibold text-slate-500">En attente d'une destination</span>
           </div>
 
-          <div id="corridorEmptyPrompt" class="bg-white border-2 border-dashed border-slate-300 rounded-xl p-8 text-center space-y-2">
+          <div id="corridorEmptyPrompt" class="bg-white border-2 border-dashed border-slate-300 rounded-xl p-7 text-center space-y-2">
             <div class="text-3xl">🧭</div>
             <h3 class="font-bold text-slate-800 text-base">Indique ton point d'arrivée ci-dessus</h3>
             <p class="text-xs text-slate-500 max-w-md mx-auto">
-              Ton point de départ est calé sur ta position GPS (ou la ville choisie). Saisis une ville d'arrivée pour calculer le <strong>tracé routier réel</strong> et détecter les artisans ciblés avec le détour par la route le plus court.
+              Saisis une ville d'arrivée (ou choisis une destination récente) pour afficher le <strong>tracé routier</strong> et les contacts ciblés avec le détour le plus court.
             </p>
           </div>
 
           <div id="corridorLoading" class="hidden bg-white border border-slate-200 rounded-xl p-8 text-center space-y-2">
             <div class="inline-block w-7 h-7 border-4 border-amber-500 border-t-transparent rounded-full animate-spin"></div>
-            <p class="text-sm font-semibold text-slate-700">Calcul de l'itinéraire routier &amp; flux SIRENE...</p>
-            <p class="text-xs text-slate-500">Analyse des détours réels par la route (OSRM + Base SIRENE / INSEE)</p>
+            <p class="text-sm font-semibold text-slate-700">Calcul de l'itinéraire &amp; recherche SIRENE...</p>
+            <p class="text-xs text-slate-500">Analyse des détours réels par la route</p>
           </div>
 
           <div id="corridorCards" class="space-y-3"></div>
@@ -509,7 +512,7 @@
 
         <div class="lg:col-span-6">
           <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-2 sticky top-28">
-            <div id="corridorMap" class="w-full h-[460px] lg:h-[580px] rounded-lg"></div>
+            <div id="corridorMap" class="w-full h-[440px] lg:h-[580px] rounded-lg"></div>
             <div class="flex flex-wrap items-center justify-between gap-2 px-2 pt-2 text-[11px] text-slate-500">
               <div id="corridorMapLegend" class="flex items-center gap-3 flex-wrap"></div>
               <span id="routeSummaryText" class="font-semibold text-slate-700"></span>
@@ -520,62 +523,61 @@
     </section>
 
     <!-- ==================== TAB 2: AUTOUR DE MOI (RADAR LIVE) ==================== -->
-    <section id="viewRadar" class="hidden space-y-5">
-      <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-4 sm:p-5">
-        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+    <section id="viewRadar" class="hidden space-y-4">
+      <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-3.5 sm:p-5 space-y-3.5">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
           <div>
             <h2 class="text-base font-bold text-slate-900 flex items-center gap-2 flex-wrap">
-              <span>📡 Radar Artisans autour de ta position</span>
+              <span>📡 Radar autour de moi</span>
               <span id="radarCityBadge" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200">Position en cours...</span>
             </h2>
-            <p class="text-xs text-slate-500 mt-0.5">Toutes les entreprises détectées apparaissent sur la carte radar : clique sur une bulle pour voir ses infos et l'ajouter à ta tournée.</p>
+            <p class="text-xs text-slate-500 mt-0.5">Clique sur une bulle de la carte radar ou déplace le centre d'un tap sur la carte.</p>
           </div>
 
           <div class="flex flex-wrap items-center gap-2">
-            <button onclick="detectRadarGPS()" class="bg-blue-600 hover:bg-blue-700 text-white font-semibold px-3.5 py-2 rounded-lg text-xs flex items-center gap-1.5 shadow-sm transition">
-              <span>📍 Actualiser mon GPS</span>
+            <button type="button" onclick="detectRadarGPS()" class="bg-blue-600 hover:bg-blue-700 text-white font-bold px-3.5 py-2 rounded-lg text-xs flex items-center gap-1.5 shadow-sm transition">
+              <span>📍 Mon GPS</span>
             </button>
-            <div class="relative">
-              <input id="radarCityInput" type="text" placeholder="Ou chercher une commune..." oninput="handleCityAutocomplete('radar', this.value); saveTempCache();" class="text-xs border border-slate-300 rounded-lg px-3 py-2 w-52 focus:ring-2 focus:ring-blue-500 outline-none" />
+            <div class="relative flex-1 sm:flex-initial">
+              <input id="radarCityInput" type="text" placeholder="Ou chercher une commune..." oninput="handleCityAutocomplete('radar', this.value); saveTempCache();" class="text-xs border border-slate-300 rounded-lg px-3 py-2 w-full sm:w-52 focus:ring-2 focus:ring-blue-500 outline-none" />
               <div id="radarDropdown" class="hidden absolute right-0 left-0 mt-1 bg-white border border-slate-200 rounded-lg shadow-xl z-40 max-h-52 overflow-y-auto scrollbar-thin"></div>
             </div>
           </div>
         </div>
 
-        <div class="mt-4 pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
-          <div class="flex items-center gap-3 flex-1 min-w-[240px]">
+        <div class="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2.5">
+          <div class="flex items-center gap-2.5 flex-1 min-w-[230px]">
             <label for="radarSlider" class="text-xs font-bold text-slate-700 whitespace-nowrap">
-              Rayon radar : <span id="radarRadiusLabel" class="text-blue-600 text-sm font-extrabold">20 km</span>
+              Rayon : <span id="radarRadiusLabel" class="text-blue-600 text-sm font-extrabold">20 km</span>
             </label>
-            <input id="radarSlider" type="range" min="1" max="50" step="1" value="20" oninput="updateRadarRadius(this.value, false)" onchange="updateRadarRadius(this.value, true)" class="w-full max-w-xs accent-blue-600 cursor-pointer" />
+            <input id="radarSlider" type="range" min="1" max="50" step="1" value="20" oninput="updateRadarRadius(this.value, false)" onchange="updateRadarRadius(this.value, true)" class="w-28 sm:w-44 accent-blue-600 cursor-pointer" />
+            <div class="flex gap-1">
+              <button type="button" onclick="updateRadarRadius(10, true)" class="px-2.5 py-1.5 rounded text-xs font-semibold border border-slate-200 bg-slate-50 hover:bg-slate-100">10</button>
+              <button type="button" onclick="updateRadarRadius(20, true)" class="px-2.5 py-1.5 rounded text-xs font-semibold border border-slate-200 bg-slate-50 hover:bg-slate-100">20</button>
+              <button type="button" onclick="updateRadarRadius(35, true)" class="px-2.5 py-1.5 rounded text-xs font-semibold border border-slate-200 bg-slate-50 hover:bg-slate-100">35 km</button>
+            </div>
           </div>
 
-          <div class="flex flex-wrap gap-1.5">
-            <button onclick="updateRadarRadius(5, true)" class="px-2.5 py-1 rounded text-xs font-semibold border border-slate-200 bg-slate-50 hover:bg-slate-100">5 km</button>
-            <button onclick="updateRadarRadius(10, true)" class="px-2.5 py-1 rounded text-xs font-semibold border border-slate-200 bg-slate-50 hover:bg-slate-100">10 km</button>
-            <button onclick="updateRadarRadius(20, true)" class="px-2.5 py-1 rounded text-xs font-semibold border border-slate-200 bg-slate-50 hover:bg-slate-100">20 km</button>
-            <button onclick="updateRadarRadius(35, true)" class="px-2.5 py-1 rounded text-xs font-semibold border border-slate-200 bg-slate-50 hover:bg-slate-100">35 km</button>
-            <button onclick="updateRadarRadius(50, true)" class="px-2.5 py-1 rounded text-xs font-semibold border border-slate-200 bg-slate-50 hover:bg-slate-100">50 km</button>
-          </div>
+          <button type="button" onclick="toggleRadarTradesPanel()" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-800 font-bold text-xs flex items-center gap-1.5 transition">
+            <span>➕ Métiers additionnels</span>
+            <span id="radarActiveTradesBadge" class="hidden bg-rose-600 text-white text-[10px] font-extrabold px-1.5 py-0.2 rounded-full">0</span>
+          </button>
         </div>
 
-        <!-- Extra Trades Enrichment Bar (Radar) -->
-        <div class="mt-3 pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
-          <div class="flex flex-wrap items-center gap-2 flex-1">
-            <span class="text-xs font-bold text-slate-600">Métiers additionnels :</span>
-            <select id="radarExtraTradeSelect" onchange="addExtraTradeFromSelect('radarExtraTradeSelect')" class="text-xs font-semibold border border-rose-300 bg-rose-50/70 text-rose-950 rounded-lg px-2.5 py-1.5 outline-none focus:ring-2 focus:ring-rose-500 cursor-pointer">
-              <option value="">+ Ajouter un métier...</option>
-            </select>
-            <div id="radarExtraTradesList" class="flex flex-wrap items-center gap-1.5"></div>
-          </div>
-          <span class="text-[11px] text-slate-400">Métiers principaux verrouillés • Ajouts modifiables / supprimables</span>
+        <!-- Collapsible Extra Trades Panel (Radar) -->
+        <div id="radarTradesPanel" class="hidden pt-3 border-t border-slate-200/80 flex flex-wrap items-center gap-2 bg-slate-50/70 -mx-3.5 -mb-3.5 sm:-mx-5 sm:-mb-5 p-3.5 sm:p-5 rounded-b-xl">
+          <span class="text-xs font-bold text-slate-600">Métiers additionnels :</span>
+          <select id="radarExtraTradeSelect" onchange="addExtraTradeFromSelect('radarExtraTradeSelect')" class="text-xs font-semibold border border-rose-300 bg-white text-rose-950 rounded-lg px-2.5 py-1.5 outline-none focus:ring-2 focus:ring-rose-500 cursor-pointer">
+            <option value="">+ Ajouter un métier...</option>
+          </select>
+          <div id="radarExtraTradesList" class="flex flex-wrap items-center gap-1.5"></div>
         </div>
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
         <div class="lg:col-span-5 space-y-3">
           <div class="flex items-center justify-between px-1">
-            <h3 class="text-sm font-bold text-slate-800">Toutes les entreprises détectées</h3>
+            <h3 class="text-sm font-bold text-slate-800">Entreprises détectées</h3>
             <span id="radarCounter" class="text-xs font-semibold text-blue-700">0 résultat</span>
           </div>
           <div id="radarCards" class="space-y-3 max-h-[620px] overflow-y-auto pr-1 scrollbar-thin"></div>
@@ -583,10 +585,10 @@
 
         <div class="lg:col-span-7">
           <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-2 sticky top-28">
-            <div id="radarMap" class="w-full h-[520px] lg:h-[600px] rounded-lg"></div>
+            <div id="radarMap" class="w-full h-[480px] lg:h-[600px] rounded-lg"></div>
             <div class="flex flex-wrap items-center justify-between gap-2 px-2 pt-2 text-[11px] text-slate-500">
               <div id="radarMapLegend" class="flex items-center gap-3 flex-wrap"></div>
-              <span class="text-blue-700 font-semibold">Clique sur une bulle pour voir &amp; sélectionner</span>
+              <span class="text-blue-700 font-semibold">Tape sur une bulle pour sélectionner</span>
             </div>
           </div>
         </div>
@@ -594,41 +596,39 @@
     </section>
 
     <!-- ==================== TAB 3: HISTORIQUE (CACHE 24H) ==================== -->
-    <section id="viewHistory" class="hidden space-y-5">
+    <section id="viewHistory" class="hidden space-y-4">
       <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-4 sm:p-5">
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div>
             <h2 class="text-base font-bold text-slate-900 flex items-center gap-2 flex-wrap">
-              <span>🕒 Historique des entreprises ajoutées à la tournée</span>
-              <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200">Cache persistant 24h</span>
+              <span>🕒 Historique des entreprises sélectionnées</span>
+              <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200">24h glissantes</span>
             </h2>
             <p class="text-xs text-slate-500 mt-1">
-              Toutes les entreprises ajoutées à votre tournée sont conservées automatiquement pendant 24h pour les retrouver facilement, même après fermeture de la page ou retrait de la tournée en cours.
+              Chaque entreprise ajoutée à votre tournée reste mémorisée ici pendant 24h pour générer votre rapport ou la réintégrer en un clic.
             </p>
           </div>
 
           <div class="flex flex-wrap items-center gap-2">
-            <button onclick="openVisitReportModal('history')" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold px-3.5 py-2 rounded-lg text-xs flex items-center gap-1.5 shadow-sm transition">
-              <span>📋 Générer le rapport de visite</span>
+            <button type="button" onclick="openVisitReportModal('history')" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold px-3.5 py-2 rounded-lg text-xs flex items-center gap-1.5 shadow-sm transition">
+              <span>📋 Générer le rapport</span>
             </button>
-            <button onclick="addAllHistoryToTour()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-semibold px-3.5 py-2 rounded-lg text-xs flex items-center gap-1.5 shadow-sm transition">
-              <span>+ Tout remettre dans la tournée</span>
+            <button type="button" onclick="addAllHistoryToTour()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-semibold px-3.5 py-2 rounded-lg text-xs flex items-center gap-1.5 shadow-sm transition">
+              <span>+ Tout remettre</span>
             </button>
-            <button onclick="clearHistoryCache()" class="bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 font-semibold px-3.5 py-2 rounded-lg text-xs flex items-center gap-1.5 transition">
-              <span>🗑️ Vider l'historique</span>
+            <button type="button" onclick="clearHistoryCache()" class="bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 font-semibold px-3 py-2 rounded-lg text-xs flex items-center gap-1.5 transition">
+              <span>🗑️ Vider</span>
             </button>
           </div>
         </div>
 
-        <div class="mt-4 pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
-          <div class="flex items-center gap-2 flex-1 max-w-xs">
-            <input id="historySearchInput" type="text" placeholder="Filtrer par nom, ville, dirigeant..." oninput="renderHistoryResults()" class="w-full text-xs border border-slate-300 rounded-lg px-3 py-1.5 focus:ring-2 focus:ring-amber-500 outline-none" />
-          </div>
+        <div class="mt-4 pt-3 border-t border-slate-100 flex items-center gap-2 max-w-sm">
+          <input id="historySearchInput" type="text" placeholder="Filtrer par nom, ville, dirigeant..." oninput="renderHistoryResults()" class="w-full text-xs border border-slate-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-amber-500 outline-none" />
         </div>
       </div>
 
       <div class="flex items-center justify-between px-1">
-        <h3 class="text-sm font-bold text-slate-800">Entreprises mémorisées (24h glissantes)</h3>
+        <h3 class="text-sm font-bold text-slate-800">Entreprises mémorisées</h3>
         <span id="historyCounter" class="text-xs font-semibold text-slate-500">0 entreprise enregistrée</span>
       </div>
 
@@ -639,26 +639,26 @@
 
   <!-- FLOATING BOTTOM TOUR BAR -->
   <div id="floatingTourBar" class="hidden fixed bottom-0 inset-x-0 bg-slate-900 text-white border-t border-slate-700 shadow-2xl z-30">
-    <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
-      <div class="flex items-center gap-3">
+    <div class="max-w-7xl mx-auto px-3 sm:px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5">
         <span class="bg-emerald-500 text-slate-950 font-extrabold px-2.5 py-1 rounded-lg text-xs">
           <span id="barTourCount">0</span> étape(s)
         </span>
         <div class="text-xs sm:text-sm">
-          <span class="font-bold">Tournée optimisée :</span>
+          <span class="font-bold">Tournée :</span>
           <span id="barTourDistance" class="text-emerald-400 font-bold">0 km</span>
-          <span id="barSavedKm" class="hidden ml-2 text-[11px] bg-emerald-950 text-emerald-300 border border-emerald-700 px-2 py-0.5 rounded-full"></span>
+          <span id="barSavedKm" class="hidden ml-1.5 text-[11px] bg-emerald-950 text-emerald-300 border border-emerald-700 px-2 py-0.5 rounded-full"></span>
         </div>
       </div>
 
-      <div class="flex items-center gap-2">
-        <button onclick="optimizeCurrentTour(true)" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold px-3 py-1.5 rounded-lg text-xs flex items-center gap-1.5 transition">
-          <span>⚡ Optimiser la tournée</span>
+      <div class="flex items-center gap-1.5 sm:gap-2">
+        <button type="button" onclick="optimizeCurrentTour(true)" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold px-3 py-2 rounded-lg text-xs flex items-center gap-1 transition">
+          <span>⚡ Optimiser</span>
         </button>
-        <button onclick="openGoogleMapsRoute()" class="bg-blue-600 hover:bg-blue-500 text-white font-semibold px-3 py-1.5 rounded-lg text-xs flex items-center gap-1.5 transition">
-          <span>🧭 Lancer GPS</span>
+        <button type="button" onclick="openGoogleMapsRoute()" class="bg-blue-600 hover:bg-blue-500 text-white font-bold px-3 py-2 rounded-lg text-xs flex items-center gap-1 transition">
+          <span>🧭 GPS</span>
         </button>
-        <button onclick="toggleTourDrawer(true)" class="bg-slate-700 hover:bg-slate-600 text-white font-semibold px-3 py-1.5 rounded-lg text-xs transition">
+        <button type="button" onclick="toggleTourDrawer(true)" class="bg-slate-700 hover:bg-slate-600 text-white font-semibold px-3 py-2 rounded-lg text-xs transition">
           Détails
         </button>
       </div>
@@ -673,14 +673,14 @@
         <h2 class="font-bold text-base">🗺️ Ma Tournée Optimisée</h2>
         <p id="drawerSubtitle" class="text-xs text-slate-400">Ordre calculé automatiquement (Plus Proche Voisin + 2-opt)</p>
       </div>
-      <button onclick="toggleTourDrawer(false)" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold">✕</button>
+      <button type="button" onclick="toggleTourDrawer(false)" class="w-9 h-9 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold">✕</button>
     </div>
 
     <div class="p-3 bg-emerald-50 border-b border-emerald-200 flex items-center justify-between gap-2">
       <div class="text-xs text-emerald-900">
-        Distance totale estimée : <strong id="drawerTotalKm" class="text-sm">0 km</strong>
+        Distance totale : <strong id="drawerTotalKm" class="text-sm">0 km</strong>
       </div>
-      <button onclick="optimizeCurrentTour(true)" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-3 py-1.5 rounded-lg text-xs shadow-xs transition">
+      <button type="button" onclick="optimizeCurrentTour(true)" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-3 py-1.5 rounded-lg text-xs shadow-xs transition">
         ⚡ Optimiser l'ordre
       </button>
     </div>
@@ -690,21 +690,21 @@
     </div>
 
     <div class="p-4 border-t border-slate-200 bg-slate-50 space-y-2">
-      <button onclick="openGoogleMapsRoute()" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-2.5 rounded-lg text-sm shadow-sm transition">
+      <button type="button" onclick="openGoogleMapsRoute()" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-2.5 rounded-lg text-sm shadow-sm transition">
         🧭 Ouvrir l'itinéraire complet dans Google Maps
       </button>
-      <button onclick="toggleTourDrawer(false); openVisitReportModal('tour');" class="w-full bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold py-2 rounded-lg text-xs shadow-xs transition">
+      <button type="button" onclick="toggleTourDrawer(false); openVisitReportModal('tour');" class="w-full bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold py-2 rounded-lg text-xs shadow-xs transition">
         📋 Générer le rapport de visite complet
       </button>
       <div class="grid grid-cols-2 gap-2">
-        <button onclick="copyTourText()" class="bg-white hover:bg-slate-100 border border-slate-300 text-slate-800 font-semibold py-2 rounded-lg text-xs transition">
+        <button type="button" onclick="copyTourText()" class="bg-white hover:bg-slate-100 border border-slate-300 text-slate-800 font-semibold py-2 rounded-lg text-xs transition">
           📋 Copier la tournée
         </button>
-        <button onclick="exportTourCSV()" class="bg-white hover:bg-slate-100 border border-slate-300 text-slate-800 font-semibold py-2 rounded-lg text-xs transition">
+        <button type="button" onclick="exportTourCSV()" class="bg-white hover:bg-slate-100 border border-slate-300 text-slate-800 font-semibold py-2 rounded-lg text-xs transition">
           📥 Exporter CSV
         </button>
       </div>
-      <button onclick="clearTour()" class="w-full text-red-600 hover:text-red-700 text-xs font-semibold pt-1">
+      <button type="button" onclick="clearTour()" class="w-full text-red-600 hover:text-red-700 text-xs font-semibold pt-1">
         Vider la tournée
       </button>
     </div>
@@ -721,15 +721,15 @@
           </div>
           <p id="visitReportSubtitle" class="text-xs text-slate-300 mt-0.5">Synthèse automatique des entreprises visitées / sélectionnées</p>
         </div>
-        <button onclick="closeVisitReportModal()" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold">✕</button>
+        <button type="button" onclick="closeVisitReportModal()" class="w-9 h-9 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold">✕</button>
       </div>
 
       <div class="bg-slate-50 border-b border-slate-200 px-5 py-3 grid grid-cols-1 sm:grid-cols-2 gap-3 items-end">
         <div>
           <label class="block text-[11px] font-bold text-slate-600 uppercase mb-1">Périmètre du rapport</label>
           <select id="reportScopeSelect" onchange="renderVisitReportPreview()" class="w-full text-xs font-semibold border border-slate-300 rounded-lg px-2.5 py-2 bg-white outline-none">
-            <option value="all_saved">Tournée + Historique 24h (complet)</option>
             <option value="tour">Tournée en cours uniquement</option>
+            <option value="all_saved">Tournée + Historique 24h (complet)</option>
             <option value="history">Historique 24h uniquement</option>
             <option value="new_only">Uniquement créations &lt; 1 an</option>
           </select>
@@ -744,17 +744,17 @@
 
       <div class="bg-slate-100 border-t border-slate-200 px-5 py-3.5 flex flex-wrap items-center justify-between gap-2">
         <div class="flex flex-wrap items-center gap-2">
-          <button onclick="copyVisitReportText()" class="bg-slate-900 hover:bg-slate-800 text-white font-bold px-3.5 py-2 rounded-lg text-xs flex items-center gap-1.5 shadow-xs transition">
-            <span>📋 Copier le rapport (texte / mail)</span>
+          <button type="button" onclick="copyVisitReportText()" class="bg-slate-900 hover:bg-slate-800 text-white font-bold px-3.5 py-2 rounded-lg text-xs flex items-center gap-1.5 shadow-xs transition">
+            <span>📋 Copier (texte / mail)</span>
           </button>
-          <button onclick="downloadVisitReportHTML()" class="bg-blue-600 hover:bg-blue-700 text-white font-bold px-3.5 py-2 rounded-lg text-xs flex items-center gap-1.5 shadow-xs transition">
-            <span>📄 Télécharger Fiche / PDF (Imprimer)</span>
+          <button type="button" onclick="downloadVisitReportHTML()" class="bg-blue-600 hover:bg-blue-700 text-white font-bold px-3.5 py-2 rounded-lg text-xs flex items-center gap-1.5 shadow-xs transition">
+            <span>📄 Fiche PDF / Imprimer</span>
           </button>
-          <button onclick="exportVisitReportCSV()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-3.5 py-2 rounded-lg text-xs flex items-center gap-1.5 shadow-xs transition">
-            <span>📊 Exporter Excel / CSV</span>
+          <button type="button" onclick="exportVisitReportCSV()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-3.5 py-2 rounded-lg text-xs flex items-center gap-1.5 shadow-xs transition">
+            <span>📊 CSV</span>
           </button>
         </div>
-        <button onclick="closeVisitReportModal()" class="px-3 py-2 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-semibold text-xs">
+        <button type="button" onclick="closeVisitReportModal()" class="px-3.5 py-2 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-semibold text-xs">
           Fermer
         </button>
       </div>
@@ -764,7 +764,7 @@
   <!-- TOAST NOTIFICATION -->
   <div id="toastBox" class="hidden fixed top-20 right-4 bg-slate-900 text-white px-4 py-3 rounded-xl shadow-xl border border-slate-700 z-50 flex items-center gap-3 text-xs font-medium max-w-sm">
     <span id="toastMessage"></span>
-    <button id="toastUndoBtn" onclick="undoLastDismiss()" class="hidden bg-amber-500 text-slate-950 font-bold px-2.5 py-1 rounded">Annuler</button>
+    <button type="button" id="toastUndoBtn" onclick="undoLastDismiss()" class="hidden bg-amber-500 text-slate-950 font-bold px-2.5 py-1 rounded">Annuler</button>
   </div>
 
 <script>
@@ -772,9 +772,79 @@
 const CACHE_STORAGE_KEY = 'captoit_temp_cache_v1';
 const HISTORY_STORAGE_KEY = 'captoit_tour_history_24h_v1';
 const PERMANENT_MODE_KEY = 'captoit_prospecting_mode_permanent_v1';
+const RECENT_DEST_STORAGE_KEY = 'captoit_recent_destinations_v1';
 const CACHE_TTL_MS = 24 * 60 * 60 * 1000;
 const SIRENE_FALLBACK_POOL_KEY = 'captoit_sirene_fallback_pool_v1';
 const SIRENE_FALLBACK_POOL_MAX = 600;
+
+function loadRecentDestinations() {
+  try {
+    const raw = localStorage.getItem(RECENT_DEST_STORAGE_KEY);
+    const parsed = raw ? JSON.parse(raw) : [];
+    return Array.isArray(parsed) ? parsed : [];
+  } catch (e) {
+    return [];
+  }
+}
+
+function saveRecentDestination(place) {
+  if (!place || !place.label || !Number.isFinite(place.lat) || !Number.isFinite(place.lon)) return;
+  try {
+    const existing = loadRecentDestinations().filter(p => p.label !== place.label);
+    existing.unshift({ label: place.label, lat: place.lat, lon: place.lon });
+    localStorage.setItem(RECENT_DEST_STORAGE_KEY, JSON.stringify(existing.slice(0, 4)));
+    renderRecentDestinations();
+  } catch (e) {}
+}
+
+function renderRecentDestinations() {
+  const bar = document.getElementById('recentDestinationsBar');
+  if (!bar) return;
+  const recents = loadRecentDestinations();
+  if (recents.length === 0) {
+    bar.innerHTML = `<span class="text-[11px] font-semibold text-amber-700 bg-amber-50 border border-amber-200 px-2 py-0.5 rounded">OSRM réel</span>`;
+    return;
+  }
+  bar.innerHTML = recents.slice(0, 2).map((p, idx) => {
+    const shortName = p.label.split('(')[0].split(',')[0].trim();
+    return `<button type="button" onclick="selectRecentDestination(${idx})" title="${escapeHtml(p.label)}" class="px-2 py-0.5 rounded bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-[10px] font-bold truncate max-w-[105px] transition">
+      🕒 ${escapeHtml(shortName)}
+    </button>`;
+  }).join('');
+}
+
+function selectRecentDestination(idx) {
+  const recents = loadRecentDestinations();
+  const place = recents[idx];
+  if (place) selectPlace('dest', place);
+}
+
+function toggleWaypointRow(forceState = null) {
+  const row = document.getElementById('waypointRow');
+  const btn = document.getElementById('toggleWaypointBtn');
+  if (!row) return;
+  const shouldShow = forceState !== null ? Boolean(forceState) : row.classList.contains('hidden');
+  row.classList.toggle('hidden', !shouldShow);
+  if (btn) {
+    btn.className = shouldShow
+      ? 'h-10 px-3 rounded-lg bg-indigo-600 text-white border border-indigo-600 font-bold text-xs flex items-center gap-1 transition'
+      : 'h-10 px-3 rounded-lg bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-indigo-700 font-bold text-xs flex items-center gap-1 transition';
+    btn.innerHTML = shouldShow ? '<span>Étape ✓</span>' : '<span>+ Étape</span>';
+  }
+  if (shouldShow && forceState === null) {
+    document.getElementById('waypointInput')?.focus();
+  }
+}
+
+function toggleCorridorFiltersPanel() {
+  const panel = document.getElementById('corridorFiltersPanel');
+  if (panel) panel.classList.toggle('hidden');
+}
+
+function toggleRadarTradesPanel() {
+  const panel = document.getElementById('radarTradesPanel');
+  if (panel) panel.classList.toggle('hidden');
+}
 
 function loadSireneFallbackPool() {
   try {
@@ -811,25 +881,21 @@ function getPrioritizedFallbackArtisans(allowedNafs, centerLat = null, centerLon
   const allowedSet = new Set(allowedNafs || []);
   const combinedMap = new Map();
 
-  // 1. Entreprises de la tournée en cours
   for (const t of (state.tour || [])) {
     if (t && t.id && allowedSet.has(t.naf)) {
       combinedMap.set(t.id, { ...t, isNewCompany: Boolean(t.isNewCompany || isUnderOneYear(t.creationDate)) });
     }
   }
-  // 2. Entreprises de l'historique 24h
   for (const h of (state.tourHistory || [])) {
     if (h && h.id && allowedSet.has(h.naf) && !combinedMap.has(h.id)) {
       combinedMap.set(h.id, { ...h, isNewCompany: Boolean(h.isNewCompany || isUnderOneYear(h.creationDate)) });
     }
   }
-  // 3. Pool persistant des 600 dernières vraies fiches SIRENE explorées
   for (const p of loadSireneFallbackPool()) {
     if (p && p.id && allowedSet.has(p.naf) && !combinedMap.has(p.id)) {
       combinedMap.set(p.id, { ...p, isNewCompany: Boolean(p.isNewCompany || isUnderOneYear(p.creationDate)) });
     }
   }
-  // 4. Socle de secours minimal si aucune donnée locale n'existe encore
   if (combinedMap.size === 0) {
     for (const fb of FALLBACK_ARTISANS) {
       if (allowedSet.has(fb.naf)) {
@@ -981,7 +1047,10 @@ function loadTempCache() {
     const radarInput = document.getElementById('radarCityInput');
 
     if (originInput && (data.originDraft || state.origin?.label)) originInput.value = data.originDraft || state.origin.label;
-    if (waypointInput && (data.waypointDraft || state.waypoint?.label)) waypointInput.value = data.waypointDraft || state.waypoint.label;
+    if (waypointInput && (data.waypointDraft || state.waypoint?.label)) {
+      waypointInput.value = data.waypointDraft || state.waypoint.label;
+      toggleWaypointRow(true);
+    }
     if (destInput && (data.destDraft || state.dest?.label)) destInput.value = data.destDraft || state.dest.label;
     if (radarInput && data.radarDraft) radarInput.value = data.radarDraft;
     if (state.radarCenter) {
@@ -1259,7 +1328,7 @@ function loadReportMeta() {
   } catch (e) {}
 }
 
-function getReportCompanies(scope = 'all_saved') {
+function getReportCompanies(scope = 'tour') {
   const map = new Map();
   if (scope === 'tour') {
     state.tour.forEach((item, idx) => map.set(item.id, { ...item, tourOrder: idx + 1 }));
@@ -1282,7 +1351,7 @@ function openVisitReportModal(defaultScope = null) {
   if (defaultScope && scopeSel) {
     scopeSel.value = defaultScope;
   } else if (scopeSel) {
-    scopeSel.value = state.tour.length > 0 ? 'all_saved' : 'history';
+    scopeSel.value = state.tour.length > 0 ? 'tour' : 'history';
   }
 
   const sectorInput = document.getElementById('reportSectorInput');
@@ -1368,7 +1437,7 @@ function generateEnrichedVisitNarratives(c, index) {
 }
 
 function renderVisitReportPreview() {
-  const scope = document.getElementById('reportScopeSelect')?.value || 'all_saved';
+  const scope = document.getElementById('reportScopeSelect')?.value || 'tour';
   const sector = document.getElementById('reportSectorInput')?.value.trim() || 'Prospection terrain';
   let companies = getReportCompanies(scope);
   if (scope === 'new_only') {
@@ -1476,7 +1545,7 @@ function renderVisitReportPreview() {
 }
 
 function buildVisitReportPlainText() {
-  const scope = document.getElementById('reportScopeSelect')?.value || 'all_saved';
+  const scope = document.getElementById('reportScopeSelect')?.value || 'tour';
   const sector = document.getElementById('reportSectorInput')?.value.trim() || 'Prospection terrain';
   let companies = getReportCompanies(scope);
   if (scope === 'new_only') {
@@ -1511,7 +1580,7 @@ function copyVisitReportText() {
 }
 
 function exportVisitReportCSV() {
-  const scope = document.getElementById('reportScopeSelect')?.value || 'all_saved';
+  const scope = document.getElementById('reportScopeSelect')?.value || 'tour';
   let companies = getReportCompanies(scope);
   if (scope === 'new_only') {
     companies = getReportCompanies('all_saved').filter(c => c.isNewCompany || isUnderOneYear(c.creationDate));
@@ -1544,7 +1613,7 @@ function exportVisitReportCSV() {
 }
 
 function downloadVisitReportHTML() {
-  const scope = document.getElementById('reportScopeSelect')?.value || 'all_saved';
+  const scope = document.getElementById('reportScopeSelect')?.value || 'tour';
   const sector = document.getElementById('reportSectorInput')?.value.trim() || 'Prospection terrain';
   let companies = getReportCompanies(scope);
   if (scope === 'new_only') {
@@ -1667,19 +1736,19 @@ function buildContactBlockHTML(a) {
   const chatGptUrl = `https://chatgpt.com/?q=${aiPrompt}`;
 
   return `
-    <div class="mt-2.5 pt-2 border-t border-slate-100 flex flex-wrap items-center justify-between gap-1.5 text-[11px]">
-      <div class="flex flex-wrap items-center gap-1.5">
-        <button type="button" onclick="copyArtisanQuick('${a.id}', this)" class="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-slate-900 hover:bg-slate-800 text-white font-bold transition shadow-2xs cursor-pointer" title="Copier le rapport de visite de l'entreprise">
-          📋 Rapport de visite
+    <div class="mt-2.5 pt-2 border-t border-slate-100 flex items-center justify-between gap-1 text-[11px]">
+      <div class="flex items-center gap-1 flex-wrap">
+        <button type="button" onclick="copyArtisanQuick('${a.id}', this)" class="inline-flex items-center gap-1 px-2 py-1 rounded bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold transition cursor-pointer" title="Copier le résumé d'entretien">
+          📋 Résumé
         </button>
-        <a href="${searchUrl}" target="_blank" rel="noopener" class="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-blue-600 hover:bg-blue-700 text-white font-bold transition shadow-2xs" title="Rechercher le téléphone et l'email sur Google">
+        <a href="${searchUrl}" target="_blank" rel="noopener" class="inline-flex items-center gap-1 px-2 py-1 rounded bg-blue-50 hover:bg-blue-100 text-blue-700 font-bold transition" title="Rechercher téléphone & email sur Google">
           🔍 Google
         </a>
-        <a href="${chatGptUrl}" target="_blank" rel="noopener" onclick="copyContactValue(buildAiContactPrompt(findArtisanById('${a.id}')), 'Prompt IA')" class="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-emerald-600 hover:bg-emerald-700 text-white font-bold transition shadow-2xs" title="Ouvrir ChatGPT avec le nom et l'adresse pré-remplis">
-          🤖 ChatGPT
+        <a href="${chatGptUrl}" target="_blank" rel="noopener" onclick="copyContactValue(buildAiContactPrompt(findArtisanById('${a.id}')), 'Prompt IA')" class="inline-flex items-center gap-1 px-2 py-1 rounded bg-emerald-50 hover:bg-emerald-100 text-emerald-700 font-bold transition" title="Demander les coordonnées à ChatGPT">
+          🤖 IA
         </a>
       </div>
-      <a href="${annuaireUrl}" target="_blank" rel="noopener" class="text-[11px] font-semibold text-slate-500 hover:underline">Annuaire</a>
+      <a href="${annuaireUrl}" target="_blank" rel="noopener" class="text-[11px] font-semibold text-slate-400 hover:text-slate-700 underline">SIRENE</a>
     </div>
   `;
 }
@@ -1692,28 +1761,28 @@ const MODE_CONFIG = {
     code: 'ITE',
     label: 'ITE',
     badgeText: 'ITE • Couvreurs & Charpentiers',
-    subtitleHTML: 'Itinéraires Couvreurs &amp; Charpentiers • <span class="text-amber-400/90 font-medium">Flux SIRENE / INSEE (43.91A / 43.91B)</span>',
+    subtitleHTML: 'Itinéraires Couvreurs &amp; Charpentiers • <span class="text-amber-400/90 font-medium">SIRENE (43.91A / 43.91B)</span>',
     nafCodes: ['43.91A', '43.91B'],
     nafParam: '43.91A,43.91B',
-    badgeClass: 'text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/50 hover:bg-amber-500/30 transition cursor-pointer flex items-center gap-1'
+    badgeClass: 'text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/50 hover:bg-amber-500/30 transition cursor-pointer flex items-center gap-1'
   },
   ITI: {
     code: 'ITI',
     label: 'ITI',
     badgeText: 'ITI • Plaquistes',
-    subtitleHTML: 'Itinéraires Plaquistes • <span class="text-cyan-400/90 font-medium">Flux SIRENE / INSEE (43.31Z)</span>',
+    subtitleHTML: 'Itinéraires Plaquistes • <span class="text-cyan-400/90 font-medium">SIRENE (43.31Z)</span>',
     nafCodes: ['43.31Z'],
     nafParam: '43.31Z',
-    badgeClass: 'text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-cyan-500/20 text-cyan-300 border border-cyan-400/50 hover:bg-cyan-500/30 transition cursor-pointer flex items-center gap-1'
+    badgeClass: 'text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full bg-cyan-500/20 text-cyan-300 border border-cyan-400/50 hover:bg-cyan-500/30 transition cursor-pointer flex items-center gap-1'
   },
   PRESCRIPTEUR: {
     code: 'PRESCRIPTEUR',
     label: 'Préscripteur',
     badgeText: 'Préscripteur • Architectes, MOE & Constructeurs',
-    subtitleHTML: 'Itinéraires Architectes, Maîtres d’œuvre &amp; Constructeurs • <span class="text-violet-400/90 font-medium">Flux SIRENE / INSEE (71.11Z / 71.12B / 41.20A-B)</span>',
+    subtitleHTML: 'Architectes, Maîtres d’œuvre &amp; Constructeurs • <span class="text-violet-400/90 font-medium">SIRENE (71.11Z / 71.12B / 41.20A-B)</span>',
     nafCodes: ['71.11Z', '71.12B', '41.20A', '41.20B'],
     nafParam: '71.11Z,71.12B,41.20A,41.20B',
-    badgeClass: 'text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-violet-500/20 text-violet-300 border border-violet-400/50 hover:bg-violet-500/30 transition cursor-pointer flex items-center gap-1'
+    badgeClass: 'text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-full bg-violet-500/20 text-violet-300 border border-violet-400/50 hover:bg-violet-500/30 transition cursor-pointer flex items-center gap-1'
   }
 };
 
@@ -1774,7 +1843,7 @@ function addExtraTradeFromSelect(selectId) {
 
   const baseNafs = (MODE_CONFIG[state.prospectingMode] || MODE_CONFIG.ITE).nafCodes;
   if (baseNafs.includes(naf)) {
-    showToast(`Le métier ${catalogItem.label} (${naf}) fait partie du socle principal et ne peut pas être modifié.`);
+    showToast(`Le métier ${catalogItem.label} (${naf}) fait partie du socle principal.`);
     sel.value = '';
     return;
   }
@@ -1795,7 +1864,7 @@ function addExtraTradeFromSelect(selectId) {
   saveExtraTrades();
   state.apiCache.clear();
   renderExtraTradesUI();
-  showToast(`Métier additionnel ajouté : ${catalogItem.label} (${naf})`);
+  showToast(`Métier additionnel ajouté : ${catalogItem.label}`);
 
   if (state.activeTab === 'corridor' && state.origin && state.dest) {
     launchCorridorSearch();
@@ -1834,10 +1903,7 @@ function toggleExtraTradeEnabled(naf, checked) {
 
 function removeExtraTrade(naf) {
   const baseNafs = (MODE_CONFIG[state.prospectingMode] || MODE_CONFIG.ITE).nafCodes;
-  if (baseNafs.includes(naf)) {
-    showToast("Impossible de supprimer un corps de métier principal.");
-    return;
-  }
+  if (baseNafs.includes(naf)) return;
 
   const removed = state.extraTrades.find(t => t.naf === naf);
   state.extraTrades = state.extraTrades.filter(t => t.naf !== naf);
@@ -1850,12 +1916,29 @@ function removeExtraTrade(naf) {
   renderRadarResults();
   drawRadarMap();
 
-  if (removed) showToast(`Métier additionnel supprimé : ${removed.label}`);
+  if (removed) showToast(`Métier supprimé : ${removed.label}`);
 
   if (state.activeTab === 'corridor' && state.origin && state.dest) {
     launchCorridorSearch();
   } else if (state.activeTab === 'radar' && state.radarCenter) {
     loadRadarArtisans();
+  }
+}
+
+function updateFilterBadges() {
+  const baseNafs = (MODE_CONFIG[state.prospectingMode] || MODE_CONFIG.ITE).nafCodes;
+  const enabledExtrasCount = (state.extraTrades || []).filter(t => !baseNafs.includes(t.naf) && t.enabled).length;
+  const corridorCount = enabledExtrasCount + (state.legFilter !== 'all' ? 1 : 0);
+
+  const cBadge = document.getElementById('corridorActiveFiltersBadge');
+  if (cBadge) {
+    cBadge.textContent = corridorCount;
+    cBadge.classList.toggle('hidden', corridorCount === 0);
+  }
+  const rBadge = document.getElementById('radarActiveTradesBadge');
+  if (rBadge) {
+    rBadge.textContent = enabledExtrasCount;
+    rBadge.classList.toggle('hidden', enabledExtrasCount === 0);
   }
 }
 
@@ -1870,8 +1953,8 @@ function renderExtraTradesUI() {
       const alreadyInBase = baseNafs.includes(item.naf);
       const alreadyAdded = activeExtraNafs.has(item.naf);
       const disabledAttr = (alreadyInBase || alreadyAdded) ? 'disabled' : '';
-      const suffix = alreadyInBase ? ' (métier principal)' : alreadyAdded ? ' (déjà ajouté)' : '';
-      return `<option value="${item.naf}" ${disabledAttr}>${escapeHtml(item.label)} (${item.naf})${suffix}</option>`;
+      const suffix = alreadyInBase ? ' (principal)' : alreadyAdded ? ' (ajouté)' : '';
+      return `<option value="${item.naf}" ${disabledAttr}>${escapeHtml(item.label)}${suffix}</option>`;
     }).join('');
     sel.innerHTML = `<option value="">+ Ajouter un métier...</option>${optionsHtml}`;
   });
@@ -1879,10 +1962,10 @@ function renderExtraTradesUI() {
   const chipsHtml = (state.extraTrades || [])
     .filter(t => !baseNafs.includes(t.naf))
     .map(t => `
-      <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold border transition ${t.enabled ? 'bg-rose-100 text-rose-900 border-rose-300 shadow-2xs' : 'bg-slate-100 text-slate-500 border-slate-300 opacity-75'}">
-        <input type="checkbox" ${t.enabled ? 'checked' : ''} onchange="toggleExtraTradeEnabled('${t.naf}', this.checked)" class="w-3.5 h-3.5 accent-rose-600 rounded cursor-pointer" title="Activer / désactiver ce métier additionnel" />
-        <span>${escapeHtml(t.label)} <span class="font-mono text-[10px] opacity-80">(${escapeHtml(t.naf)})</span></span>
-        <button type="button" onclick="removeExtraTrade('${t.naf}')" title="Supprimer ce métier additionnel" class="ml-0.5 w-4 h-4 rounded-full bg-rose-200/80 hover:bg-rose-600 text-rose-900 hover:text-white font-black text-[10px] flex items-center justify-center transition cursor-pointer">×</button>
+      <span class="inline-flex items-center gap-1.5 pl-2.5 pr-1 py-1 rounded-full text-xs font-bold border transition ${t.enabled ? 'bg-rose-100 text-rose-900 border-rose-300 shadow-2xs' : 'bg-slate-100 text-slate-500 border-slate-300 opacity-75'}">
+        <input type="checkbox" ${t.enabled ? 'checked' : ''} onchange="toggleExtraTradeEnabled('${t.naf}', this.checked)" class="w-4 h-4 accent-rose-600 rounded cursor-pointer" title="Activer / désactiver ce métier" />
+        <span>${escapeHtml(t.label)}</span>
+        <button type="button" onclick="removeExtraTrade('${t.naf}')" title="Supprimer ce métier" class="w-6 h-6 rounded-full bg-rose-200/80 hover:bg-rose-600 text-rose-900 hover:text-white font-black text-xs flex items-center justify-center transition cursor-pointer">×</button>
       </span>
     `).join('');
 
@@ -1891,6 +1974,7 @@ function renderExtraTradesUI() {
     if (box) box.innerHTML = chipsHtml;
   });
 
+  updateFilterBadges();
   renderMapLegends();
 }
 
@@ -1899,7 +1983,6 @@ function renderMapLegends() {
   const baseNafs = (MODE_CONFIG[mode] || MODE_CONFIG.ITE).nafCodes;
   const hasEnabledExtras = (state.extraTrades || []).some(t => !baseNafs.includes(t.naf) && t.enabled);
 
-  // Construire uniquement les pastilles métiers actives pour le mode en cours
   const tradeItems = [];
   if (mode === 'ITE') {
     tradeItems.push(`<span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-amber-500 inline-block"></span> Couvreur</span>`);
@@ -1913,47 +1996,31 @@ function renderMapLegends() {
   }
 
   if (hasEnabledExtras) {
-    tradeItems.push(`<span class="flex items-center gap-1 font-semibold text-rose-700"><span class="w-2.5 h-2.5 rounded-full bg-rose-600 inline-block"></span> Métier ajouté</span>`);
+    tradeItems.push(`<span class="flex items-center gap-1 font-semibold text-rose-700"><span class="w-2.5 h-2.5 rounded-full bg-rose-600 inline-block"></span> Ajouté</span>`);
   }
 
-  // Légende carte "Sur mon trajet" : uniquement les marqueurs réellement présents/actifs
   const corridorEl = document.getElementById('corridorMapLegend');
   if (corridorEl) {
     const items = [];
-    if (state.origin) {
-      items.push(`<span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-blue-600 inline-block"></span> Départ</span>`);
-    }
-    if (state.waypoint) {
-      items.push(`<span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-indigo-600 inline-block"></span> Passage</span>`);
-    }
-    if (state.dest) {
-      items.push(`<span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-red-600 inline-block"></span> Arrivée</span>`);
-    }
+    if (state.origin) items.push(`<span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-blue-600 inline-block"></span> Départ</span>`);
+    if (state.waypoint) items.push(`<span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-indigo-600 inline-block"></span> Étape</span>`);
+    if (state.dest) items.push(`<span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-red-600 inline-block"></span> Arrivée</span>`);
     items.push(...tradeItems);
     const hasNewCorridor = (state.corridorPool || []).some(a => a.isNewCompany || isUnderOneYear(a.creationDate));
-    if (hasNewCorridor) {
-      items.push(`<span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-slate-500 ring-2 ring-cyan-300 inline-block"></span> &lt; 1 an</span>`);
-    }
-    if ((state.tour || []).length > 0) {
-      items.push(`<span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-emerald-600 inline-block"></span> Tournée</span>`);
-    }
+    if (hasNewCorridor) items.push(`<span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-slate-500 ring-2 ring-cyan-300 inline-block"></span> &lt; 1 an</span>`);
+    if ((state.tour || []).length > 0) items.push(`<span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-emerald-600 inline-block"></span> Tournée</span>`);
     corridorEl.innerHTML = items.join('');
   }
 
-  // Légende carte "Autour de moi" (Radar) : uniquement les marqueurs réellement présents/actifs
   const radarEl = document.getElementById('radarMapLegend');
   if (radarEl) {
     const items = [
-      `<span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-blue-600 inline-block"></span> Centre Radar</span>`,
+      `<span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-blue-600 inline-block"></span> Centre</span>`,
       ...tradeItems
     ];
     const hasNewRadar = (state.radarPool || []).some(a => a.isNewCompany || isUnderOneYear(a.creationDate));
-    if (hasNewRadar) {
-      items.push(`<span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-slate-500 ring-2 ring-cyan-300 inline-block"></span> &lt; 1 an</span>`);
-    }
-    if ((state.tour || []).length > 0) {
-      items.push(`<span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-emerald-600 inline-block"></span> Sélectionné (#)</span>`);
-    }
+    if (hasNewRadar) items.push(`<span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-slate-500 ring-2 ring-cyan-300 inline-block"></span> &lt; 1 an</span>`);
+    if ((state.tour || []).length > 0) items.push(`<span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-emerald-600 inline-block"></span> Tournée (#)</span>`);
     radarEl.innerHTML = items.join('');
   }
 }
@@ -2132,6 +2199,7 @@ const state = {
   dismissedIds: new Set(),
   lastDismissedId: null,
   tour: [],
+  realTourDistanceKm: null,
   radarCenter: null,
   radarKm: 20,
   radarTradeFilter: 'all',
@@ -2323,7 +2391,7 @@ function handleCityAutocomplete(target, query) {
 
       dropdown.innerHTML = features.map((f, idx) => {
         const p = f.properties;
-        return `<button type="button" onclick="selectPlaceByIndex('${target}', ${idx})" class="w-full text-left px-3 py-2 text-xs hover:bg-blue-50 border-b border-slate-100 last:border-none flex items-center justify-between">
+        return `<button type="button" onclick="selectPlaceByIndex('${target}', ${idx})" class="w-full text-left px-3 py-2.5 text-xs hover:bg-blue-50 border-b border-slate-100 last:border-none flex items-center justify-between">
           <span class="font-semibold text-slate-800">${escapeHtml(p.name)}</span>
           <span class="text-slate-400">${escapeHtml(p.postcode || '')}</span>
         </button>`;
@@ -2356,12 +2424,14 @@ function selectPlace(target, place) {
   } else if (target === 'waypoint') {
     state.waypoint = place;
     document.getElementById('waypointInput').value = place.label;
+    toggleWaypointRow(true);
     if (state.tour.length > 0) optimizeCurrentTour(false);
     if (state.origin && state.dest) launchCorridorSearch();
     else drawCorridorMap();
   } else if (target === 'dest') {
     state.dest = place;
     document.getElementById('destInput').value = place.label;
+    saveRecentDestination(place);
     launchCorridorSearch();
   } else if (target === 'radar') {
     state.radarCenter = place;
@@ -2570,9 +2640,10 @@ function startSireneAutoReconnect() {
   state.isOfflineFallback = true;
   state.reconnectCountdown = 10;
   const label = document.getElementById('apiStatusText');
-  if (label) {
-    label.textContent = `Mode secours (cache local) • Reconnexion dans ${state.reconnectCountdown}s`;
-  }
+  const badge = document.getElementById('apiStatusBadge');
+  const txt = `Mode secours (cache) • Reconnexion ${state.reconnectCountdown}s`;
+  if (label) label.textContent = txt;
+  if (badge) badge.title = txt;
   if (sireneReconnectInterval) return;
 
   sireneReconnectInterval = setInterval(() => {
@@ -2583,11 +2654,14 @@ function startSireneAutoReconnect() {
     if (isReconnectingNow) return;
     state.reconnectCountdown -= 1;
     const lbl = document.getElementById('apiStatusText');
+    const bdg = document.getElementById('apiStatusBadge');
     if (state.reconnectCountdown <= 0) {
       state.reconnectCountdown = 10;
       attemptSireneAutoReconnect('timer');
-    } else if (lbl) {
-      lbl.textContent = `Mode secours (cache local) • Reconnexion dans ${state.reconnectCountdown}s`;
+    } else {
+      const t = `Mode secours • Reconnexion ${state.reconnectCountdown}s`;
+      if (lbl) lbl.textContent = t;
+      if (bdg) bdg.title = t;
     }
   }, 1000);
 }
@@ -2599,7 +2673,7 @@ async function attemptSireneAutoReconnect(trigger = 'timer') {
   isReconnectingNow = true;
   const lbl = document.getElementById('apiStatusText');
   if (lbl && state.isOfflineFallback) {
-    lbl.textContent = 'Tentative de reconnexion SIRENE...';
+    lbl.textContent = 'Reconnexion SIRENE...';
   }
 
   try {
@@ -2620,7 +2694,7 @@ async function attemptSireneAutoReconnect(trigger = 'timer') {
 
     if (wasFallback) {
       const reasonText = trigger === 'online'
-        ? 'Connexion mobile rétablie — Flux SIRENE en direct !'
+        ? 'Connexion rétablie — Flux SIRENE en direct !'
         : trigger === 'foreground'
           ? 'Retour au premier plan — Flux SIRENE rétabli !'
           : 'Flux SIRENE en direct rétabli !';
@@ -2638,7 +2712,7 @@ async function attemptSireneAutoReconnect(trigger = 'timer') {
     state.reconnectCountdown = 10;
     const lblAfter = document.getElementById('apiStatusText');
     if (lblAfter && state.isOfflineFallback) {
-      lblAfter.textContent = `Mode secours (cache local) • Reconnexion dans ${state.reconnectCountdown}s`;
+      lblAfter.textContent = `Mode secours • Reconnexion ${state.reconnectCountdown}s`;
     }
   } finally {
     isReconnectingNow = false;
@@ -2648,18 +2722,20 @@ async function attemptSireneAutoReconnect(trigger = 'timer') {
 function setApiStatus(mode, text) {
   const dot = document.getElementById('apiStatusDot');
   const label = document.getElementById('apiStatusText');
+  const badge = document.getElementById('apiStatusBadge');
   const retryBtn = document.getElementById('retryApiBtn');
-  label.textContent = text;
-  retryBtn.classList.add('hidden');
+  if (label) label.textContent = text;
+  if (badge) badge.title = text;
+  if (retryBtn) retryBtn.classList.add('hidden');
 
   if (mode === 'live') {
     stopSireneAutoReconnect();
-    dot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-400';
+    if (dot) dot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-400 shrink-0';
   } else if (mode === 'loading') {
-    dot.className = 'w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse';
+    if (dot) dot.className = 'w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse shrink-0';
   } else {
-    dot.className = 'w-2.5 h-2.5 rounded-full bg-red-500';
-    retryBtn.classList.remove('hidden');
+    if (dot) dot.className = 'w-2.5 h-2.5 rounded-full bg-red-500 shrink-0';
+    if (retryBtn) retryBtn.classList.remove('hidden');
     startSireneAutoReconnect();
   }
 }
@@ -2829,7 +2905,10 @@ async function launchCorridorSearch(silentBackground = false) {
   }
   if ((!state.dest || state.dest.label !== destInputVal) && destInputVal) {
     const g = await geocodeFirst(destInputVal);
-    if (g) state.dest = g;
+    if (g) {
+      state.dest = g;
+      saveRecentDestination(g);
+    }
   }
 
   if (!state.origin) {
@@ -2931,8 +3010,8 @@ function updateDetourRadius(val, triggerFetch) {
   document.querySelectorAll('.detour-pill').forEach(btn => {
     const r = parseInt(btn.dataset.r, 10);
     btn.className = (r === state.detourKm)
-      ? 'detour-pill px-2.5 py-1 rounded-md text-xs font-semibold border border-amber-500 bg-amber-50 text-amber-800'
-      : 'detour-pill px-2.5 py-1 rounded-md text-xs font-semibold border border-slate-200 bg-slate-50 hover:bg-slate-100';
+      ? 'detour-pill px-2.5 py-1.5 rounded-md text-xs font-semibold border border-amber-500 bg-amber-50 text-amber-800'
+      : 'detour-pill px-2.5 py-1.5 rounded-md text-xs font-semibold border border-slate-200 bg-slate-50 hover:bg-slate-100';
   });
 
   if (triggerFetch && state.origin && state.dest) launchCorridorSearch();
@@ -2944,9 +3023,10 @@ function setLegFilter(leg) {
   ['all', 'aller', 'retour'].forEach(k => {
     const btn = document.getElementById(`legBtn-${k}`);
     btn.className = (k === leg)
-      ? 'px-2.5 py-1.5 rounded-lg text-xs font-bold bg-blue-600 text-white'
-      : 'px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200';
+      ? 'px-3 py-1.5 rounded-lg text-xs font-bold bg-blue-600 text-white'
+      : 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-100';
   });
+  updateFilterBadges();
   renderCorridorResults();
   drawCorridorMap();
 }
@@ -2972,11 +3052,11 @@ function renderCorridorResults() {
   const container = document.getElementById('corridorCards');
   const visible = list.slice(0, CORRIDOR_MAX_VISIBLE_CARDS);
 
-  document.getElementById('corridorCounter').textContent = `Affichage de ${visible.length} sur ${list.length} artisan(s)`;
+  document.getElementById('corridorCounter').textContent = `${visible.length} sur ${list.length} résultat(s)`;
 
   if (visible.length === 0) {
     container.innerHTML = `<div class="bg-white border border-slate-200 rounded-xl p-6 text-center text-xs text-slate-500">
-      Aucun artisan trouvé avec un détour routier ≤ ${state.detourKm} km. Augmente le curseur de détour routier ci-dessus.
+      Aucun professionnel trouvé avec un détour routier ≤ ${state.detourKm} km. Augmente le curseur de détour ci-dessus.
     </div>`;
     return;
   }
@@ -2996,18 +3076,15 @@ function buildArtisanCardHTML(a, context, rank = null) {
   const rankBadge = rank !== null ? `<span class="px-2 py-0.5 rounded text-[11px] font-extrabold bg-slate-900 text-white">#${rank}</span>` : '';
 
   const metricBadge = context === 'corridor'
-    ? `<span class="px-2 py-0.5 rounded text-[11px] font-bold bg-blue-50 text-blue-800 border border-blue-200">🚗 À ${a.originDistKm} km par la route</span>
-       <span class="px-2 py-0.5 rounded text-[11px] font-semibold ${a.leg === 'aller' ? 'bg-indigo-50 text-indigo-700 border border-indigo-200' : 'bg-purple-50 text-purple-700 border border-purple-200'}">
-         ${a.leg === 'aller' ? '↗ Aller' : '↙ Retour'} • Détour : +${a.detourKm} km
-       </span>`
-    : `<span class="px-2 py-0.5 rounded text-[11px] font-bold bg-blue-50 text-blue-800 border border-blue-200">📍 À ${a.distKm} km • ${a.cardinal}</span>`;
+    ? `<span class="px-2 py-0.5 rounded text-[11px] font-bold bg-blue-50 text-blue-800 border border-blue-200">🚗 ${a.originDistKm} km • Détour +${a.detourKm} km</span>`
+    : `<span class="px-2 py-0.5 rounded text-[11px] font-bold bg-blue-50 text-blue-800 border border-blue-200">📍 ${a.distKm} km • ${a.cardinal}</span>`;
 
   const actionBtn = inTour
-    ? `<button onclick="toggleTourItem('${a.id}')" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2 px-3 rounded-lg text-xs flex items-center justify-center gap-1.5 transition">✓ Dans la tournée (Étape #${tourIdx + 1})</button>`
-    : `<button onclick="toggleTourItem('${a.id}')" class="flex-1 bg-slate-900 hover:bg-slate-800 text-white font-bold py-2 px-3 rounded-lg text-xs flex items-center justify-center gap-1.5 shadow-xs transition">+ Ajouter à la tournée</button>`;
+    ? `<button type="button" onclick="toggleTourItem('${a.id}')" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2.5 px-3 rounded-lg text-xs flex items-center justify-center gap-1.5 transition">✓ Étape #${tourIdx + 1} (Retirer)</button>`
+    : `<button type="button" onclick="toggleTourItem('${a.id}')" class="flex-1 bg-slate-900 hover:bg-slate-800 text-white font-bold py-2.5 px-3 rounded-lg text-xs flex items-center justify-center gap-1.5 shadow-xs transition">+ Ajouter à la tournée</button>`;
 
   const focusMapBtn = context === 'radar'
-    ? `<button onclick="focusRadarBubble('${a.id}')" class="px-2.5 py-2 rounded-lg bg-amber-50 hover:bg-amber-100 border border-amber-300 text-amber-900 font-semibold text-xs transition" title="Centrer la bulle sur la carte">🎯 Bulle</button>`
+    ? `<button type="button" onclick="focusRadarBubble('${a.id}')" class="px-3 py-2.5 rounded-lg bg-amber-50 hover:bg-amber-100 border border-amber-300 text-amber-900 font-bold text-xs transition" title="Centrer la bulle sur la carte">🎯</button>`
     : '';
 
   const gmapsQuery = encodeURIComponent(`${a.name} ${a.address} ${a.cp} ${a.city}`);
@@ -3018,17 +3095,17 @@ function buildArtisanCardHTML(a, context, rank = null) {
   else if (isSelectedRadar) cardStyleClass = tradeStyle.isExtra ? 'bg-rose-50/60 border-rose-500 ring-2 ring-rose-500/25' : 'bg-white border-blue-500 ring-2 ring-blue-500/25';
 
   return `
-    <article id="card-${a.id}" class="card-enter rounded-xl border ${cardStyleClass} ${tradeStyle.borderAccent} p-4 shadow-xs hover:shadow-md transition relative">
-      <button onclick="dismissArtisan('${a.id}')" title="Masquer cet artisan" class="absolute top-3 right-3 w-7 h-7 rounded-full bg-red-50 hover:bg-red-600 text-red-600 hover:text-white border border-red-200 font-extrabold text-xs flex items-center justify-center transition">✕</button>
-      <div class="pr-9 flex flex-wrap items-center gap-1.5 mb-2">${rankBadge}${tradeBadge}${newBadge}${metricBadge}</div>
-      <h3 class="font-bold text-slate-900 text-sm leading-snug pr-7">${escapeHtml(a.name)}</h3>
-      <p class="text-xs text-slate-700 font-semibold mt-1">📍 ${escapeHtml(a.cp)} ${escapeHtml(a.city)}</p>
-      ${buildContactBlockHTML(a)}
-      <div class="mt-3 pt-3 border-t border-slate-100 flex flex-wrap items-center gap-2">
+    <article id="card-${a.id}" class="card-enter rounded-xl border ${cardStyleClass} ${tradeStyle.borderAccent} p-3.5 sm:p-4 shadow-xs hover:shadow-md transition relative">
+      <button type="button" onclick="dismissArtisan('${a.id}')" title="Masquer cette fiche" class="absolute top-2.5 right-2.5 w-8 h-8 rounded-lg bg-slate-100 hover:bg-red-600 text-slate-500 hover:text-white font-extrabold text-xs flex items-center justify-center transition">✕</button>
+      <div class="pr-10 flex flex-wrap items-center gap-1.5 mb-1.5">${rankBadge}${tradeBadge}${newBadge}${metricBadge}</div>
+      <h3 class="font-bold text-slate-900 text-sm leading-snug pr-8">${escapeHtml(a.name)}</h3>
+      <p class="text-xs text-slate-600 font-medium mt-0.5">📍 ${escapeHtml(a.cp)} ${escapeHtml(a.city)}</p>
+      <div class="mt-2.5 flex items-center gap-2">
         ${actionBtn}
         ${focusMapBtn}
-        <a href="https://www.google.com/maps/search/?api=1&query=${gmapsQuery}" target="_blank" rel="noopener" class="px-2.5 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs transition" title="Voir sur Google Maps">🗺️ Maps</a>
+        <a href="https://www.google.com/maps/search/?api=1&query=${gmapsQuery}" target="_blank" rel="noopener" class="px-3 py-2.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs transition" title="Voir sur Google Maps">🗺️ Maps</a>
       </div>
+      ${buildContactBlockHTML(a)}
     </article>
   `;
 }
@@ -3045,7 +3122,7 @@ function dismissArtisan(id) {
   } else if (state.activeTab === 'history') {
     renderHistoryResults();
   }
-  showToast("Artisan masqué.", true);
+  showToast("Fiche masquée.", true);
 }
 
 function undoLastDismiss() {
@@ -3156,7 +3233,7 @@ function renderHistoryResults() {
       <div class="text-3xl">🕒</div>
       <h3 class="font-bold text-slate-800 text-sm">Aucune entreprise dans l'historique</h3>
       <p class="text-xs text-slate-500 max-w-md mx-auto">
-        Dès que vous cliquez sur <strong>« + Ajouter à la tournée »</strong> depuis <em>Sur mon trajet</em> ou <em>Autour de moi</em>, l'entreprise est automatiquement mémorisée ici pendant 24h.
+        Dès que vous ajoutez une entreprise à votre tournée, elle est mémorisée ici pendant 24h.
       </p>
     </div>`;
     return;
@@ -3172,28 +3249,27 @@ function renderHistoryResults() {
 
     const tradeBadge = `<span class="px-2 py-0.5 rounded text-[11px] font-extrabold border ${tradeStyle.badgeClass}">${escapeHtml(a.trade || tradeStyle.label)}</span>`;
     const newBadge = isNew ? `<span class="px-2 py-0.5 rounded text-[11px] font-extrabold bg-cyan-400 text-cyan-950 border border-cyan-500 shadow-2xs">✨ &lt; 1 an</span>` : '';
-    const timeBadge = `<span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-slate-100 text-slate-700 border border-slate-200">🕒 Ajoutée à ${timeStr} • Cache : ${remainingLabel}</span>`;
+    const timeBadge = `<span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-slate-100 text-slate-700 border border-slate-200">🕒 ${timeStr} • ${remainingLabel}</span>`;
     const actionBtn = inTour
-      ? `<button onclick="toggleTourItem('${a.id}')" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2 px-3 rounded-lg text-xs flex items-center justify-center gap-1.5 transition">✓ Dans la tournée (Étape #${tourIdx + 1})</button>`
-      : `<button onclick="toggleTourItem('${a.id}')" class="flex-1 bg-slate-900 hover:bg-slate-800 text-white font-bold py-2 px-3 rounded-lg text-xs flex items-center justify-center gap-1.5 shadow-xs transition">+ Remettre dans la tournée</button>`;
+      ? `<button type="button" onclick="toggleTourItem('${a.id}')" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2.5 px-3 rounded-lg text-xs flex items-center justify-center gap-1.5 transition">✓ Étape #${tourIdx + 1}</button>`
+      : `<button type="button" onclick="toggleTourItem('${a.id}')" class="flex-1 bg-slate-900 hover:bg-slate-800 text-white font-bold py-2.5 px-3 rounded-lg text-xs flex items-center justify-center gap-1.5 shadow-xs transition">+ Remettre dans la tournée</button>`;
 
     return `
       <article class="card-enter rounded-xl border ${inTour ? 'bg-emerald-50/20 border-emerald-500 ring-1 ring-emerald-500/30' : 'bg-white border-slate-200'} ${tradeStyle.borderAccent} p-4 shadow-xs hover:shadow-md transition relative">
-        <button onclick="removeFromHistory('${a.id}')" title="Supprimer de l'historique" class="absolute top-3 right-3 w-7 h-7 rounded-full bg-red-50 hover:bg-red-600 text-red-600 hover:text-white border border-red-200 font-extrabold text-xs flex items-center justify-center transition">✕</button>
-        <div class="pr-9 flex flex-wrap items-center gap-1.5 mb-2">${tradeBadge}${newBadge}${timeBadge}</div>
-        <h3 class="font-bold text-slate-900 text-sm leading-snug pr-7">${escapeHtml(a.name)}</h3>
+        <button type="button" onclick="removeFromHistory('${a.id}')" title="Supprimer de l'historique" class="absolute top-2.5 right-2.5 w-8 h-8 rounded-lg bg-red-50 hover:bg-red-600 text-red-600 hover:text-white border border-red-200 font-extrabold text-xs flex items-center justify-center transition">✕</button>
+        <div class="pr-10 flex flex-wrap items-center gap-1.5 mb-2">${tradeBadge}${newBadge}${timeBadge}</div>
+        <h3 class="font-bold text-slate-900 text-sm leading-snug pr-8">${escapeHtml(a.name)}</h3>
         <p class="text-xs text-slate-600 mt-1">📍 ${escapeHtml(a.address)} — <strong class="text-slate-800">${escapeHtml(a.cp)} ${escapeHtml(a.city)}</strong></p>
         <div class="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-[11px] text-slate-500">
-          <span>👤 Dirigeant : <strong class="text-slate-700">${escapeHtml(a.director)}</strong></span>
+          <span>👤 <strong class="text-slate-700">${escapeHtml(a.director)}</strong></span>
           <span>👥 ${escapeHtml(a.staff)}</span>
-          <span class="${isNew ? 'text-cyan-800 font-bold' : ''}">📅 Création : ${formatCreationDate(a.creationDate)}</span>
-          <span>🏢 SIRET : ${escapeHtml(a.siret)}</span>
+          <span class="${isNew ? 'text-cyan-800 font-bold' : ''}">📅 ${formatCreationDate(a.creationDate)}</span>
+        </div>
+        <div class="mt-3 flex items-center gap-2">
+          ${actionBtn}
+          <a href="https://www.google.com/maps/search/?api=1&query=${gmapsQuery}" target="_blank" rel="noopener" class="px-3 py-2.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs transition" title="Voir sur Google Maps">🗺️ Maps</a>
         </div>
         ${buildContactBlockHTML(a)}
-        <div class="mt-3 pt-3 border-t border-slate-100 flex flex-wrap items-center gap-2">
-          ${actionBtn}
-          <a href="https://www.google.com/maps/search/?api=1&query=${gmapsQuery}" target="_blank" rel="noopener" class="px-2.5 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs transition" title="Voir sur Google Maps">🗺️ Maps</a>
-        </div>
       </article>
     `;
   }).join('');
@@ -3253,11 +3329,11 @@ function getFilteredRadarList() {
 
 function renderRadarResults() {
   const allVisible = getFilteredRadarList();
-  document.getElementById('radarCounter').textContent = `${allVisible.length} entreprise(s) sur le radar`;
+  document.getElementById('radarCounter').textContent = `${allVisible.length} résultat(s)`;
   const container = document.getElementById('radarCards');
   if (allVisible.length === 0) {
     container.innerHTML = `<div class="bg-white border border-slate-200 rounded-xl p-6 text-center text-xs text-slate-500">
-      Aucun artisan trouvé dans ce rayon. Agrandis le rayon radar.
+      Aucun professionnel trouvé dans ce rayon. Agrandis le rayon radar.
     </div>`;
     return;
   }
@@ -3279,11 +3355,11 @@ function buildArtisanPopupHTML(a, mode = 'radar') {
   const isNew = Boolean(a.isNewCompany || isUnderOneYear(a.creationDate));
   const gmapsQuery = encodeURIComponent(`${a.name} ${a.address} ${a.cp} ${a.city}`);
   const btnHtml = inTour
-    ? `<button onclick="toggleTourItem('${a.id}')" style="width:100%;background:#059669;color:#ffffff;font-weight:700;padding:7px 10px;border-radius:8px;font-size:12px;cursor:pointer;border:none;">✓ Dans la tournée (Étape #${tourIdx + 1}) — Retirer</button>`
-    : `<button onclick="toggleTourItem('${a.id}')" style="width:100%;background:#0f172a;color:#ffffff;font-weight:700;padding:7px 10px;border-radius:8px;font-size:12px;cursor:pointer;border:none;">+ Sélectionner pour ma tournée</button>`;
+    ? `<button type="button" onclick="toggleTourItem('${a.id}')" style="width:100%;background:#059669;color:#ffffff;font-weight:700;padding:8px 10px;border-radius:8px;font-size:12px;cursor:pointer;border:none;">✓ Étape #${tourIdx + 1} — Retirer</button>`
+    : `<button type="button" onclick="toggleTourItem('${a.id}')" style="width:100%;background:#0f172a;color:#ffffff;font-weight:700;padding:8px 10px;border-radius:8px;font-size:12px;cursor:pointer;border:none;">+ Ajouter à ma tournée</button>`;
 
   const metricLine = mode === 'corridor'
-    ? `🚗 Route départ : ${a.originDistKm} km • Détour : +${a.detourKm} km`
+    ? `🚗 ${a.originDistKm} km • Détour +${a.detourKm} km`
     : `📍 À ${a.distKm} km • ${a.cardinal}`;
 
   const tradeStyle = getTradeStyle(a.naf);
@@ -3301,7 +3377,7 @@ function buildArtisanPopupHTML(a, mode = 'radar') {
       <div style="font-size:11px;color:#0f172a;font-weight:600;margin-top:4px;">📍 ${escapeHtml(a.cp)} ${escapeHtml(a.city)}</div>
       <div style="margin-top:8px;display:flex;flex-direction:column;gap:5px;">
         ${btnHtml}
-        <a href="https://www.google.com/maps/search/?api=1&query=${gmapsQuery}" target="_blank" rel="noopener" style="text-align:center;background:#f1f5f9;color:#334155;padding:5px 8px;border-radius:6px;font-size:11px;font-weight:600;text-decoration:none;border:1px solid #cbd5e1;">🗺️ Ouvrir dans Google Maps</a>
+        <a href="https://www.google.com/maps/search/?api=1&query=${gmapsQuery}" target="_blank" rel="noopener" style="text-align:center;background:#f1f5f9;color:#334155;padding:6px 8px;border-radius:6px;font-size:11px;font-weight:600;text-decoration:none;border:1px solid #cbd5e1;">🗺️ Google Maps</a>
       </div>
     </div>
   `;
@@ -3318,7 +3394,7 @@ function toggleTourItem(id) {
   const idx = state.tour.findIndex(t => t.id === id);
   if (idx !== -1) {
     state.tour.splice(idx, 1);
-    showToast("Étape retirée de la tournée (conservée dans l'historique 24h).");
+    showToast("Étape retirée (conservée dans l'historique 24h).");
   } else {
     const item = findArtisanById(id);
     if (!item) return;
@@ -3326,6 +3402,7 @@ function toggleTourItem(id) {
     recordCompanyInHistory(item);
     showToast(`Ajouté : ${item.name}`);
   }
+  state.realTourDistanceKm = null;
   optimizeCurrentTour(false);
 }
 
@@ -3351,6 +3428,7 @@ function calcTourDistance(orderedStops) {
 
 function optimizeCurrentTour(showFeedback = false) {
   if (state.tour.length <= 1) {
+    state.realTourDistanceKm = null;
     updateTourUI(0);
     if (showFeedback && state.tour.length === 1) showToast("1 seule étape : itinéraire déjà optimal.");
     return;
@@ -3391,23 +3469,35 @@ function optimizeCurrentTour(showFeedback = false) {
   }
 
   state.tour = ordered;
+  state.realTourDistanceKm = null;
   const afterKm = calcTourDistance(state.tour);
   const saved = Math.max(0, Math.round((beforeKm - afterKm) * 10) / 10);
 
   updateTourUI(saved);
   if (showFeedback) {
-    showToast(saved > 0 ? `Tournée optimisée ! ${saved} km économisés.` : "Tournée déjà dans l'ordre optimal.");
+    showToast(saved > 0 ? `Tournée optimisée ! ~${saved} km économisés.` : "Tournée déjà dans l'ordre optimal.");
   }
+}
+
+function updateTourDistanceDisplay(km, isReal = false) {
+  const label = isReal ? `${km} km (route)` : `~${km} km`;
+  const barDist = document.getElementById('barTourDistance');
+  const drawerDist = document.getElementById('drawerTotalKm');
+  if (barDist) barDist.textContent = label;
+  if (drawerDist) drawerDist.textContent = label;
 }
 
 function updateTourUI(savedKm = 0) {
   const count = state.tour.length;
-  const totalKm = calcTourDistance(state.tour);
+  const estKm = calcTourDistance(state.tour);
 
   document.getElementById('headerTourCount').textContent = count;
   document.getElementById('barTourCount').textContent = count;
-  document.getElementById('barTourDistance').textContent = `${totalKm} km`;
-  document.getElementById('drawerTotalKm').textContent = `${totalKm} km`;
+  if (state.realTourDistanceKm !== null) {
+    updateTourDistanceDisplay(state.realTourDistanceKm, true);
+  } else {
+    updateTourDistanceDisplay(estKm, false);
+  }
 
   const bar = document.getElementById('floatingTourBar');
   if (count > 0) bar.classList.remove('hidden');
@@ -3416,7 +3506,7 @@ function updateTourUI(savedKm = 0) {
 
   const savedBadge = document.getElementById('barSavedKm');
   if (savedKm > 0) {
-    savedBadge.textContent = `-${savedKm} km optimisés`;
+    savedBadge.textContent = `-${savedKm} km`;
     savedBadge.classList.remove('hidden');
   } else {
     savedBadge.classList.add('hidden');
@@ -3440,7 +3530,7 @@ function updateTourUI(savedKm = 0) {
       const wpLegKm = prev ? Math.round(haversineKm(prev.lat, prev.lon, state.waypoint.lat, state.waypoint.lon) * 1.28 * 10) / 10 : null;
       prev = state.waypoint;
       html += `<div class="p-2.5 rounded-lg bg-indigo-50 border border-indigo-200 text-xs flex items-center justify-between gap-2">
-        <div class="truncate"><span class="font-bold text-indigo-700">📍 Point de passage :</span> <span class="text-slate-800">${escapeHtml(state.waypoint.label)}</span></div>
+        <div class="truncate"><span class="font-bold text-indigo-700">📍 Étape :</span> <span class="text-slate-800">${escapeHtml(state.waypoint.label)}</span></div>
         ${wpLegKm !== null ? `<span class="font-semibold text-indigo-700 shrink-0">+${wpLegKm} km</span>` : ''}
       </div>`;
     }
@@ -3460,13 +3550,13 @@ function updateTourUI(savedKm = 0) {
                 ${isNew ? '<span class="px-1.5 py-0.2 rounded bg-cyan-400 text-cyan-950 font-extrabold text-[10px]">✨ &lt; 1 an</span>' : ''}
               </div>
               <div class="font-bold text-slate-900 text-xs">${escapeHtml(step.name)}</div>
-              <div class="text-[11px] text-slate-500">${escapeHtml(step.address)} — ${escapeHtml(step.cp)} ${escapeHtml(step.city)}</div>
+              <div class="text-[11px] text-slate-500">${escapeHtml(step.cp)} ${escapeHtml(step.city)}</div>
             </div>
           </div>
           <div class="flex items-center gap-1 shrink-0">
-            <button onclick="moveTourItem(${idx}, -1)" ${idx === 0 ? 'disabled' : ''} title="Monter l'étape" class="w-6 h-6 rounded bg-slate-100 hover:bg-slate-200 disabled:opacity-30 disabled:pointer-events-none text-slate-700 font-bold text-xs flex items-center justify-center transition">↑</button>
-            <button onclick="moveTourItem(${idx}, 1)" ${idx === state.tour.length - 1 ? 'disabled' : ''} title="Descendre l'étape" class="w-6 h-6 rounded bg-slate-100 hover:bg-slate-200 disabled:opacity-30 disabled:pointer-events-none text-slate-700 font-bold text-xs flex items-center justify-center transition">↓</button>
-            <button onclick="toggleTourItem('${step.id}')" title="Retirer de la tournée" class="w-6 h-6 rounded-full bg-red-50 hover:bg-red-600 text-red-600 hover:text-white font-extrabold text-xs flex items-center justify-center transition">✕</button>
+            <button type="button" onclick="moveTourItem(${idx}, -1)" ${idx === 0 ? 'disabled' : ''} title="Monter l'étape" class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 disabled:opacity-30 disabled:pointer-events-none text-slate-700 font-bold text-xs flex items-center justify-center transition">↑</button>
+            <button type="button" onclick="moveTourItem(${idx}, 1)" ${idx === state.tour.length - 1 ? 'disabled' : ''} title="Descendre l'étape" class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 disabled:opacity-30 disabled:pointer-events-none text-slate-700 font-bold text-xs flex items-center justify-center transition">↓</button>
+            <button type="button" onclick="toggleTourItem('${step.id}')" title="Retirer de la tournée" class="w-8 h-8 rounded-lg bg-red-50 hover:bg-red-600 text-red-600 hover:text-white font-extrabold text-xs flex items-center justify-center transition">✕</button>
           </div>
         </div>
       `;
@@ -3506,6 +3596,7 @@ function toggleTourDrawer(open) {
 
 function clearTour() {
   state.tour = [];
+  state.realTourDistanceKm = null;
   updateTourUI(0);
   toggleTourDrawer(false);
 }
@@ -3526,7 +3617,7 @@ function drawCorridorMap() {
   if (state.waypoint) {
     L.marker([state.waypoint.lat, state.waypoint.lon], {
       icon: L.divIcon({ className: '', html: `<div class="custom-marker bg-indigo-600 w-7 h-7 text-xs">P</div>`, iconSize: [28, 28] })
-    }).bindPopup(`<strong>Point de passage :</strong> ${escapeHtml(state.waypoint.label)}`).addTo(corridorLayerGroup);
+    }).bindPopup(`<strong>Étape :</strong> ${escapeHtml(state.waypoint.label)}`).addTo(corridorLayerGroup);
     bounds.push([state.waypoint.lat, state.waypoint.lon]);
   }
 
@@ -3544,7 +3635,7 @@ function drawCorridorMap() {
     const roadCoords = (state.routeGeometry && state.routeGeometry.length >= 2) ? state.routeGeometry : fallbackCoords;
 
     L.polyline(roadCoords, { color: '#2563eb', weight: 4, opacity: 0.7 }).addTo(corridorLayerGroup);
-    document.getElementById('routeSummaryText').textContent = `Distance directe : ${state.routeBaseKm} km ${state.avoidHighways ? '(hors autoroutes)' : ''} • Détour max : ${state.detourKm} km`;
+    document.getElementById('routeSummaryText').textContent = `Direct : ${state.routeBaseKm} km ${state.avoidHighways ? '(sans autoroute)' : ''} • Détour max : ${state.detourKm} km`;
   }
 
   const visible = getFilteredCorridorList();
@@ -3655,6 +3746,7 @@ function moveTourItem(index, delta) {
   const [moved] = updated.splice(index, 1);
   updated.splice(targetIdx, 0, moved);
   state.tour = updated;
+  state.realTourDistanceKm = null;
   updateTourUI(0);
   showToast(`Étape #${targetIdx + 1} : ${moved.name}`);
 }
@@ -3680,6 +3772,9 @@ async function drawOptimizedTourPolyline(layerGroup, fallbackCoords) {
     if (route && Array.isArray(route.geometry) && route.geometry.length >= 2) {
       immediateLine.setLatLngs(route.geometry);
       immediateLine.setStyle({ dashArray: null, weight: 4.5, opacity: 0.92 });
+      const realKm = Math.round(route.distanceKm * 10) / 10;
+      state.realTourDistanceKm = realKm;
+      updateTourDistanceDisplay(realKm, true);
     }
   } catch (e) {}
 }
@@ -3752,6 +3847,7 @@ window.addEventListener('DOMContentLoaded', () => {
     if (gate) gate.classList.add('hidden');
   }
 
+  renderRecentDestinations();
   renderExtraTradesUI();
   updateHistoryBadge();
   if (state.tour.length > 0) updateTourUI(0);
