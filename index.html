@@ -576,7 +576,7 @@
   }
     @media (max-width: 767.98px) {
       main, section, .grid, article, aside, header, footer { max-width: 100%; }
-      #corridorMap, #radarMap { height: 55dvh !important; min-height: 260px !important; width: 100% !important; }
+      #corridorMap, #radarMap, #importMap { height: 55dvh !important; min-height: 260px !important; width: 100% !important; }
       #tourDrawer { width: 100vw !important; max-width: 100vw !important; }
       button, a[role="button"], input[type="submit"] { min-height: 44px; }
     }
@@ -1062,18 +1062,23 @@
 
     <!-- MAIN TABS -->
     <div class="bg-slate-950/55 border-t border-white/10 backdrop-blur-xs">
-      <div class="max-w-7xl mx-auto px-2 sm:px-4 grid grid-cols-3 gap-1 sm:flex sm:gap-2">
-        <button id="tabBtnCorridor" onclick="switchTab('corridor')" class="px-2 sm:px-4 py-2.5 text-xs sm:text-sm font-bold border-b-2 border-orange-500 text-orange-400 flex items-center justify-center gap-1.5 transition">
+      <div class="max-w-7xl mx-auto px-2 sm:px-4 grid grid-cols-4 gap-1 sm:flex sm:gap-2">
+        <button id="tabBtnCorridor" onclick="switchTab('corridor')" class="px-1.5 sm:px-4 py-2.5 text-xs sm:text-sm font-bold border-b-2 border-orange-500 text-orange-400 flex items-center justify-center gap-1 sm:gap-1.5 transition">
           <span>🛣️</span>
-          <span>Sur mon trajet</span>
+          <span class="truncate">Sur mon trajet</span>
         </button>
-        <button id="tabBtnRadar" onclick="switchTab('radar')" class="px-2 sm:px-4 py-2.5 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-300 hover:text-white flex items-center justify-center gap-1.5 transition">
+        <button id="tabBtnRadar" onclick="switchTab('radar')" class="px-1.5 sm:px-4 py-2.5 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-300 hover:text-white flex items-center justify-center gap-1 sm:gap-1.5 transition">
           <span>📡</span>
-          <span>Autour de moi</span>
+          <span class="truncate">Autour de moi</span>
         </button>
-        <button id="tabBtnHistory" onclick="switchTab('history')" class="px-2 sm:px-4 py-2.5 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-300 hover:text-white flex items-center justify-center gap-1.5 transition">
+        <button id="tabBtnImport" onclick="switchTab('import')" class="px-1.5 sm:px-4 py-2.5 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-300 hover:text-white flex items-center justify-center gap-1 sm:gap-1.5 transition">
+          <span>📥</span>
+          <span class="truncate">Import</span>
+          <span id="tabImportCount" class="bg-white/10 text-slate-200 font-extrabold px-1.5 py-0.5 rounded-full text-[10px] sm:text-[11px]">0</span>
+        </button>
+        <button id="tabBtnHistory" onclick="switchTab('history')" class="px-1.5 sm:px-4 py-2.5 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-300 hover:text-white flex items-center justify-center gap-1 sm:gap-1.5 transition">
           <span>🕒</span>
-          <span>Historique</span>
+          <span class="truncate">Historique</span>
           <span id="tabHistoryCount" class="bg-white/10 text-slate-200 font-extrabold px-1.5 sm:px-2 py-0.5 rounded-full text-[10px] sm:text-[11px]">0</span>
         </button>
       </div>
@@ -1418,6 +1423,130 @@
       </div>
 
       <div id="historyCards" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </section>
+
+
+    <!-- ==================== TAB 4: IMPORT & GOOGLE MY MAPS ==================== -->
+    <section id="viewImport" class="hidden space-y-4">
+      <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-4 sm:p-5 space-y-4">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div>
+            <h2 class="text-base font-bold text-slate-900 flex items-center gap-2 flex-wrap">
+              <span>📥 Importer une liste d'entreprises &amp; Carte Google Maps</span>
+              <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-orange-50 text-orange-800 border border-orange-200">CSV / Excel / Texte</span>
+            </h2>
+            <p class="text-xs text-slate-500 mt-1">
+              Importe un fichier CSV ou colle ta liste d'entreprises : CAPTOIT les géocode automatiquement sur la carte et génère un fichier prêt pour <strong>Google My Maps</strong>.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" onclick="downloadImportTemplateCSV()" class="bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 font-semibold px-3 py-2 rounded-lg text-xs flex items-center gap-1.5 transition">
+              <span>📄 Modèle CSV</span>
+            </button>
+            <button type="button" onclick="exportImportedToGoogleMyMapsCSV()" class="bg-blue-600 hover:bg-blue-700 text-white font-bold px-3.5 py-2 rounded-lg text-xs flex items-center gap-1.5 shadow-sm transition">
+              <span>🗺️ Export CSV Google My Maps</span>
+            </button>
+            <a href="https://mymaps.google.com" target="_blank" rel="noopener" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-3.5 py-2 rounded-lg text-xs flex items-center gap-1.5 shadow-sm transition">
+              <span>↗ Ouvrir My Maps</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 pt-2 border-t border-slate-100">
+          <!-- File Drop / Upload -->
+          <div class="lg:col-span-5 flex flex-col justify-between bg-slate-50 border-2 border-dashed border-slate-300 hover:border-orange-400 rounded-xl p-4 transition">
+            <div class="space-y-2">
+              <div class="text-xs font-bold text-slate-800 flex items-center gap-1.5">
+                <span>📁 Option 1 : Importer un fichier CSV / TXT</span>
+              </div>
+              <p class="text-[11px] text-slate-500 leading-relaxed">
+                Colonnes reconnues automatiquement : <code>Nom</code>, <code>Adresse</code>, <code>Code postal</code>, <code>Ville</code>, <code>Métier</code>, <code>Téléphone</code>, <code>Email</code>, <code>Note</code> (et <code>Latitude</code>/<code>Longitude</code> si déjà présentes).
+              </p>
+            </div>
+            <div class="mt-3 flex flex-wrap items-center gap-2">
+              <label class="cursor-pointer bg-slate-900 hover:bg-slate-800 text-white font-bold px-3.5 py-2 rounded-lg text-xs inline-flex items-center gap-1.5 shadow-xs transition">
+                <span>📂 Choisir un fichier (.csv, .txt)</span>
+                <input id="importCsvFileInput" type="file" accept=".csv,.txt,text/csv,text/plain" onchange="handleImportFileUpload(event)" class="hidden" />
+              </label>
+              <span id="importFileNameLabel" class="text-[11px] text-slate-500 truncate max-w-[180px]">Aucun fichier sélectionné</span>
+            </div>
+          </div>
+
+          <!-- Paste Text Area -->
+          <div class="lg:col-span-7 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <label for="importRawTextarea" class="text-xs font-bold text-slate-800">
+                ✍️ Option 2 : Coller une liste (1 entreprise par ligne)
+              </label>
+              <button type="button" onclick="fillImportSampleData()" class="text-[11px] font-semibold text-orange-600 hover:text-orange-700 underline">
+                Tester avec un exemple
+              </button>
+            </div>
+            <textarea
+              id="importRawTextarea"
+              rows="4"
+              placeholder="Exemples acceptés (un par ligne) :&#10;SARL Dupont Couverture ; 12 Rue des Artisans ; 87000 ; Limoges ; Couvreur ; Note chantier&#10;Charpente Corrèze, Avenue Ribot, 19100 Brive-la-Gaillarde&#10;BigMat Saint-Junien"
+              class="w-full text-xs border border-slate-300 rounded-lg p-2.5 bg-slate-50/70 focus:bg-white focus:ring-2 focus:ring-orange-500 focus:border-orange-500 outline-none font-mono leading-relaxed"
+            ></textarea>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <button type="button" id="runImportBtn" onclick="processTextImport()" class="captoit-orange-btn font-extrabold px-4 py-2 rounded-xl text-xs flex items-center gap-1.5 transition cursor-pointer">
+                  <span>📍 Géocoder &amp; afficher sur la carte</span>
+                </button>
+                <button type="button" onclick="addAllImportedToTour()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-3 py-2 rounded-lg text-xs transition">
+                  + Tout mettre en tournée
+                </button>
+              </div>
+              <button type="button" onclick="clearImportedCompanies()" class="text-xs font-semibold text-red-600 hover:text-red-700 px-2 py-1">
+                🗑️ Vider la liste
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Progress bar during geocoding -->
+        <div id="importProgressWrap" class="hidden pt-2 border-t border-slate-100 space-y-1.5">
+          <div class="flex items-center justify-between text-xs font-semibold text-slate-700">
+            <span id="importProgressText">Géocodage des adresses en cours...</span>
+            <span id="importProgressPct">0%</span>
+          </div>
+          <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
+            <div id="importProgressBar" class="h-full bg-orange-500 transition-all duration-200" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <!-- How-to banner for Google Maps -->
+        <div class="bg-blue-50/80 border border-blue-200 rounded-xl p-3 text-xs text-blue-950 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <strong>💡 Astuce Google Maps mobile :</strong> Cliquez sur <em>Export CSV Google My Maps</em>, importez le fichier sur <a href="https://mymaps.google.com" target="_blank" rel="noopener" class="underline font-bold">mymaps.google.com</a> (<em>Créer une carte &gt; Importer</em>), puis retrouvez tous vos points directement dans l'appli Google Maps (onglet <strong>Vous &gt; Cartes</strong>).
+          </div>
+        </div>
+      </div>
+
+      <!-- SPLIT VIEW: IMPORTED LIST + MAP -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-5 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2 px-1">
+            <h3 class="text-sm font-bold text-slate-800">Entreprises importées</h3>
+            <span id="importCounter" class="text-xs font-semibold text-orange-700">0 entreprise importée</span>
+          </div>
+          <div id="importCards" class="space-y-3 max-h-[620px] overflow-y-auto pr-1 scrollbar-thin"></div>
+        </div>
+
+        <div class="lg:col-span-7">
+          <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-2 sticky top-28">
+            <div id="importMap" class="w-full h-[480px] lg:h-[600px] rounded-lg"></div>
+            <div class="flex flex-wrap items-center justify-between gap-2 px-2 pt-2 text-[11px] text-slate-500">
+              <div class="flex items-center gap-3 flex-wrap">
+                <span class="flex items-center gap-1 font-semibold text-slate-700"><span class="w-2.5 h-2.5 rounded-full bg-orange-500 inline-block"></span> Entreprise importée</span>
+                <span class="flex items-center gap-1 font-semibold text-emerald-800"><span class="w-2.5 h-2.5 rounded-full bg-emerald-600 inline-block"></span> Dans la tournée</span>
+              </div>
+              <span class="text-orange-700 font-semibold">Clique sur une pastille pour voir la fiche</span>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
 
   </main>
@@ -3737,6 +3866,8 @@ const state = {
   selectedRadarId: null,
   tourHistory: [],
   historyTradeFilter: 'all',
+  importedPool: [],
+  selectedImportId: null,
   apiCache: new Map(),
   roadCache: new Map(),
   lastApiRequestTime: 0,
@@ -3772,6 +3903,8 @@ function formatCreationDate(dateStr) {
 let corridorMap, corridorLayerGroup;
 let radarMap, radarLayerGroup;
 let radarMarkersById = new Map();
+let importMap, importLayerGroup;
+let importMarkersById = new Map();
 
 function initMaps() {
   corridorMap = L.map('corridorMap').setView([45.65, 1.35], 8);
@@ -3795,6 +3928,15 @@ function initMaps() {
     document.getElementById('radarCityBadge').textContent = state.radarCenter.label;
     await loadRadarArtisans();
   });
+
+  if (document.getElementById('importMap')) {
+    importMap = L.map('importMap').setView([45.65, 1.35], 8);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '&copy; OpenStreetMap contributors',
+      maxZoom: 19
+    }).addTo(importMap);
+    importLayerGroup = L.layerGroup().addTo(importMap);
+  }
 }
 
 async function reverseGeocode(lat, lon) {
@@ -5134,6 +5276,9 @@ function undoLastDismiss() {
   if (state.activeTab === 'corridor') {
     renderCorridorResults();
     drawCorridorMap();
+  } else if (state.activeTab === 'import') {
+    renderImportResults();
+    drawImportMap();
   } else {
     renderRadarResults();
     drawRadarMap();
@@ -5147,20 +5292,24 @@ function switchTab(tab) {
   }
   const cBtn = document.getElementById('tabBtnCorridor');
   const rBtn = document.getElementById('tabBtnRadar');
+  const iBtn = document.getElementById('tabBtnImport');
   const hBtn = document.getElementById('tabBtnHistory');
   const cView = document.getElementById('viewCorridor');
   const rView = document.getElementById('viewRadar');
+  const iView = document.getElementById('viewImport');
   const hView = document.getElementById('viewHistory');
 
-  const activeCls = 'px-2 sm:px-4 py-2.5 text-xs sm:text-sm font-bold border-b-2 border-orange-500 text-orange-400 flex items-center justify-center gap-1.5 transition';
-  const inactiveCls = 'px-2 sm:px-4 py-2.5 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-300 hover:text-white flex items-center justify-center gap-1.5 transition';
+  const activeCls = 'px-1.5 sm:px-4 py-2.5 text-xs sm:text-sm font-bold border-b-2 border-orange-500 text-orange-400 flex items-center justify-center gap-1 sm:gap-1.5 transition';
+  const inactiveCls = 'px-1.5 sm:px-4 py-2.5 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-300 hover:text-white flex items-center justify-center gap-1 sm:gap-1.5 transition';
 
   cBtn.className = tab === 'corridor' ? activeCls : inactiveCls;
   rBtn.className = tab === 'radar' ? activeCls : inactiveCls;
+  if (iBtn) iBtn.className = tab === 'import' ? activeCls : inactiveCls;
   hBtn.className = tab === 'history' ? activeCls : inactiveCls;
 
   cView.classList.toggle('hidden', tab !== 'corridor');
   rView.classList.toggle('hidden', tab !== 'radar');
+  if (iView) iView.classList.toggle('hidden', tab !== 'import');
   hView.classList.toggle('hidden', tab !== 'history');
 
   if (tab === 'corridor') {
@@ -5171,6 +5320,12 @@ function switchTab(tab) {
     if (state.tour.length > 0) optimizeCurrentTour(false);
     if (!state.radarCenter) detectRadarGPS();
     else if (state.radarPool.length === 0) loadRadarArtisans();
+  } else if (tab === 'import') {
+    setTimeout(() => {
+      if (importMap) importMap.invalidateSize();
+      drawImportMap();
+    }, 100);
+    renderImportResults();
   } else if (tab === 'history') renderHistoryResults();
 }
 
@@ -5477,6 +5632,7 @@ function buildArtisanPopupHTML(a, mode = 'radar') {
 function findArtisanById(id) {
   return state.corridorPool.find(a => a.id === id)
       || state.radarPool.find(a => a.id === id)
+      || state.importedPool.find(a => a.id === id)
       || state.tour.find(a => a.id === id)
       || state.tourHistory.find(a => a.id === id);
 }
@@ -6040,6 +6196,9 @@ function refreshLeafletMapsOnResize() {
     if (radarMap && typeof radarMap.invalidateSize === 'function') {
       radarMap.invalidateSize({ pan: false });
     }
+    if (importMap && typeof importMap.invalidateSize === 'function') {
+      importMap.invalidateSize({ pan: false });
+    }
   } catch (e) {}
 }
 
@@ -6103,6 +6262,502 @@ window.addEventListener('DOMContentLoaded', () => {
     detectOriginGPS(false);
   }
 });
+</script>
+
+// ==================== ONGLET IMPORT & EXPORT GOOGLE MY MAPS ====================
+const IMPORT_STORAGE_KEY = 'captoit_imported_companies_v1';
+
+function saveImportedPool() {
+  try {
+    localStorage.setItem(IMPORT_STORAGE_KEY, JSON.stringify(state.importedPool || []));
+  } catch (e) {}
+  updateImportBadge();
+}
+
+function loadImportedPool() {
+  try {
+    const raw = localStorage.getItem(IMPORT_STORAGE_KEY);
+    if (!raw) return;
+    const parsed = JSON.parse(raw);
+    if (Array.isArray(parsed)) {
+      state.importedPool = parsed;
+    }
+  } catch (e) {
+    state.importedPool = [];
+  }
+  updateImportBadge();
+}
+
+function updateImportBadge() {
+  const count = (state.importedPool || []).length;
+  const tabBadge = document.getElementById('tabImportCount');
+  const counter = document.getElementById('importCounter');
+  if (tabBadge) tabBadge.textContent = count;
+  if (counter) counter.textContent = `${count} entreprise(s) importée(s)`;
+}
+
+function parseCsvLineSmart(line, delimiter) {
+  const out = [];
+  let cur = '';
+  let inQuotes = false;
+  for (let i = 0; i < line.length; i++) {
+    const ch = line[i];
+    if (ch === '"') {
+      if (inQuotes && line[i + 1] === '"') {
+        cur += '"';
+        i++;
+      } else {
+        inQuotes = !inQuotes;
+      }
+    } else if (ch === delimiter && !inQuotes) {
+      out.push(cur.trim());
+      cur = '';
+    } else {
+      cur += ch;
+    }
+  }
+  out.push(cur.trim());
+  return out;
+}
+
+function parseImportLines(rawText) {
+  const lines = String(rawText || '')
+    .split(/\r?\n/)
+    .map(l => l.trim())
+    .filter(Boolean);
+  if (lines.length === 0) return [];
+
+  const firstLine = lines[0];
+  const semiCount = (firstLine.match(/;/g) || []).length;
+  const commaCount = (firstLine.match(/,/g) || []).length;
+  const tabCount = (firstLine.match(/\t/g) || []).length;
+  const delimiter = tabCount > 0 ? '\t' : (semiCount >= commaCount && semiCount > 0 ? ';' : (commaCount > 0 ? ',' : null));
+
+  const normHeader = (h) => String(h || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]/g, '');
+
+  let colMap = null;
+  let startIndex = 0;
+
+  if (delimiter) {
+    const headers = parseCsvLineSmart(firstLine, delimiter).map(normHeader);
+    const hasHeaderKeywords = headers.some(h => ['nom', 'entreprise', 'societe', 'raison', 'adresse', 'ville', 'commune', 'cp', 'codepostal', 'latitude', 'lat'].includes(h));
+    if (hasHeaderKeywords) {
+      colMap = {
+        name: headers.findIndex(h => ['nom', 'entreprise', 'societe', 'raisonsociale', 'client', 'name'].includes(h)),
+        address: headers.findIndex(h => ['adresse', 'rue', 'voie', 'address'].includes(h)),
+        cp: headers.findIndex(h => ['cp', 'codepostal', 'postal', 'zip'].includes(h)),
+        city: headers.findIndex(h => ['ville', 'commune', 'localite', 'city'].includes(h)),
+        trade: headers.findIndex(h => ['metier', 'activite', 'naf', 'trade', 'categorie'].includes(h)),
+        phone: headers.findIndex(h => ['tel', 'telephone', 'mobile', 'phone'].includes(h)),
+        email: headers.findIndex(h => ['email', 'mail', 'courriel'].includes(h)),
+        note: headers.findIndex(h => ['note', 'notes', 'commentaire', 'observation'].includes(h)),
+        lat: headers.findIndex(h => ['lat', 'latitude'].includes(h)),
+        lon: headers.findIndex(h => ['lon', 'lng', 'longitude'].includes(h)),
+        siret: headers.findIndex(h => ['siret', 'siren'].includes(h))
+      };
+      startIndex = 1;
+    }
+  }
+
+  const parsedRows = [];
+  for (let i = startIndex; i < lines.length; i++) {
+    const line = lines[i];
+    if (!delimiter) {
+      parsedRows.push({ name: line, address: '', cp: '', city: '', trade: 'Import', phone: null, email: null, note: '', lat: null, lon: null, siret: '' });
+      continue;
+    }
+    const cols = parseCsvLineSmart(line, delimiter);
+    if (cols.every(c => !c)) continue;
+
+    if (colMap) {
+      const getVal = (idx) => (idx >= 0 && idx < cols.length ? cols[idx] : '');
+      const name = getVal(colMap.name) || cols[0] || `Entreprise #${i + 1}`;
+      const latVal = parseFloat(String(getVal(colMap.lat)).replace(',', '.'));
+      const lonVal = parseFloat(String(getVal(colMap.lon)).replace(',', '.'));
+      parsedRows.push({
+        name,
+        address: getVal(colMap.address),
+        cp: getVal(colMap.cp),
+        city: getVal(colMap.city),
+        trade: getVal(colMap.trade) || 'Entreprise importée',
+        phone: normalizePhone(getVal(colMap.phone)),
+        email: normalizeEmail(getVal(colMap.email)),
+        note: getVal(colMap.note),
+        lat: Number.isFinite(latVal) ? latVal : null,
+        lon: Number.isFinite(lonVal) ? lonVal : null,
+        siret: getVal(colMap.siret)
+      });
+    } else {
+      // Positional fallback: Nom ; Adresse ; CP ; Ville ; Métier ; Note
+      const name = cols[0] || `Entreprise #${i + 1}`;
+      const address = cols[1] || '';
+      let cp = cols[2] || '';
+      let city = cols[3] || '';
+      if (!city && /^\d{5}\s+/.test(cp)) {
+        const m = cp.match(/^(\d{5})\s+(.+)$/);
+        if (m) { cp = m[1]; city = m[2]; }
+      }
+      const trade = cols[4] || 'Entreprise importée';
+      const note = cols[5] || '';
+      parsedRows.push({ name, address, cp, city, trade, phone: null, email: null, note, lat: null, lon: null, siret: '' });
+    }
+  }
+  return parsedRows;
+}
+
+async function geocodeImportedRow(row) {
+  if (Number.isFinite(row.lat) && Number.isFinite(row.lon)) {
+    return { lat: row.lat, lon: row.lon, address: row.address, cp: row.cp, city: row.city };
+  }
+
+  const addrQuery = [row.address, row.cp, row.city].filter(Boolean).join(' ').trim();
+  const fullQuery = [row.name, row.address, row.cp, row.city].filter(Boolean).join(' ').trim();
+
+  // 1. Try API Adresse BAN if address/city provided
+  if (addrQuery.length >= 4) {
+    try {
+      const res = await fetch(`https://api-adresse.data.gouv.fr/search/?q=${encodeURIComponent(addrQuery)}&limit=1`);
+      if (res.ok) {
+        const data = await res.json();
+        const feat = data.features?.[0];
+        if (feat && feat.geometry?.coordinates?.length >= 2) {
+          const [lon, lat] = feat.geometry.coordinates;
+          const props = feat.properties || {};
+          return {
+            lat: parseFloat(lat),
+            lon: parseFloat(lon),
+            address: row.address || props.name || '',
+            cp: row.cp || props.postcode || '',
+            city: row.city || props.city || ''
+          };
+        }
+      }
+    } catch (e) {}
+  }
+
+  // 2. Fallback to unified SIRENE + OSM + BAN search (great when only company name + city is typed)
+  if (fullQuery.length >= 3) {
+    try {
+      const results = await rechercherLieuOuEntreprise(fullQuery);
+      if (results && results.length > 0) {
+        const best = results[0];
+        const cpMatch = String(best.adresse || '').match(/\b(\d{5})\b/);
+        return {
+          lat: best.lat,
+          lon: best.lon,
+          address: row.address || best.adresse || '',
+          cp: row.cp || (cpMatch ? cpMatch[1] : ''),
+          city: row.city || ''
+        };
+      }
+    } catch (e) {}
+  }
+
+  return null;
+}
+
+async function processTextImport() {
+  const textarea = document.getElementById('importRawTextarea');
+  const raw = textarea?.value || '';
+  const rows = parseImportLines(raw);
+  if (rows.length === 0) {
+    showToast("Colle une liste ou charge un fichier CSV avant de lancer l'import.");
+    return;
+  }
+
+  const progressWrap = document.getElementById('importProgressWrap');
+  const progressText = document.getElementById('importProgressText');
+  const progressPct = document.getElementById('importProgressPct');
+  const progressBar = document.getElementById('importProgressBar');
+  const runBtn = document.getElementById('runImportBtn');
+
+  if (progressWrap) progressWrap.classList.remove('hidden');
+  if (runBtn) runBtn.disabled = true;
+
+  let importedCount = 0;
+  let failedCount = 0;
+  const newItems = [];
+
+  for (let i = 0; i < rows.length; i++) {
+    const row = rows[i];
+    const pct = Math.round(((i + 1) / rows.length) * 100);
+    if (progressText) progressText.textContent = `Géocodage (${i + 1}/${rows.length}) : ${row.name}`;
+    if (progressPct) progressPct.textContent = `${pct}%`;
+    if (progressBar) progressBar.style.width = `${pct}%`;
+
+    const geo = await geocodeImportedRow(row);
+    if (geo && Number.isFinite(geo.lat) && Number.isFinite(geo.lon)) {
+      const id = `imp-${Date.now()}-${i}-${Math.random().toString(36).slice(2, 6)}`;
+      const item = {
+        id,
+        siret: row.siret || '',
+        siren: row.siret ? String(row.siret).slice(0, 9) : '',
+        isSiege: true,
+        name: row.name,
+        naf: 'IMPORT',
+        trade: row.trade || 'Entreprise importée',
+        address: geo.address || row.address || 'Adresse non précisée',
+        cp: geo.cp || row.cp || '',
+        city: geo.city || row.city || '',
+        lat: geo.lat,
+        lon: geo.lon,
+        director: 'Non publié',
+        staff: 'Effectif NC',
+        creationDate: null,
+        isNewCompany: false,
+        phone: row.phone || null,
+        email: row.email || null,
+        website: null,
+        contactSource: 'Import'
+      };
+      newItems.push(item);
+      if (row.note && row.note.trim()) {
+        setProspectNote(id, row.note.trim(), false);
+      }
+      importedCount++;
+    } else {
+      failedCount++;
+    }
+  }
+
+  state.importedPool = [...newItems, ...(state.importedPool || [])];
+  saveImportedPool();
+
+  if (runBtn) runBtn.disabled = false;
+  setTimeout(() => {
+    if (progressWrap) progressWrap.classList.add('hidden');
+  }, 1200);
+
+  renderImportResults();
+  drawImportMap();
+
+  if (importedCount > 0) {
+    showToast(`✅ ${importedCount} entreprise(s) placée(s) sur la carte${failedCount > 0 ? ` (${failedCount} non localisée(s))` : ''}.`);
+  } else {
+    showToast("⚠️ Aucune adresse n'a pu être localisée. Vérifie le format (Nom ; Adresse ; CP ; Ville).");
+  }
+}
+
+function handleImportFileUpload(event) {
+  const file = event.target?.files?.[0];
+  if (!file) return;
+  const label = document.getElementById('importFileNameLabel');
+  if (label) label.textContent = file.name;
+
+  const reader = new FileReader();
+  reader.onload = async (e) => {
+    const content = e.target?.result || '';
+    const textarea = document.getElementById('importRawTextarea');
+    if (textarea) textarea.value = String(content);
+    await processTextImport();
+  };
+  reader.readAsText(file, 'UTF-8');
+}
+
+function fillImportSampleData() {
+  const textarea = document.getElementById('importRawTextarea');
+  if (!textarea) return;
+  textarea.value = [
+    'Nom;Adresse;Code postal;Ville;Métier;Note',
+    'SARL Limousin Toiture;14 Rue de Toulouse;87000;Limoges;Couvreur;À présenter gamme Triso Toiture',
+    'Charpentes Corréziennes;115 Avenue Ribot;19100;Brive-la-Gaillarde;Charpentier;Chantier sarking prévu T2',
+    'Placo & Isolation 23;Zone Industrielle Cher du Prat;23000;Guéret;Plaquiste;Demande tarif Boost R Hybrid'
+  ].join('\n');
+  showToast("Exemple chargé — clique sur « Géocoder & afficher sur la carte ».");
+}
+
+function downloadImportTemplateCSV() {
+  const sample = [
+    'Nom;Adresse;Code postal;Ville;Métier;Téléphone;Email;Note',
+    'Entreprise Exemple SARL;10 Avenue de la Gare;87000;Limoges;Couvreur;0555000000;contact@exemple.fr;Client à visiter'
+  ].join('\n');
+  const blob = new Blob(["\uFEFF" + sample], { type: 'text/csv;charset=utf-8;' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'modele_import_captoit.csv';
+  a.click();
+  showToast("Modèle CSV téléchargé !");
+}
+
+function exportImportedToGoogleMyMapsCSV() {
+  const list = state.importedPool || [];
+  if (list.length === 0) {
+    showToast("Importe d'abord au moins une entreprise pour générer le fichier Google My Maps.");
+    return;
+  }
+  const header = 'Nom,Adresse,Code postal,Ville,Latitude,Longitude,Metier,Telephone,Email,Note\n';
+  const rows = list.map(a => {
+    const esc = (v) => `"${String(v || '').replace(/"/g, '""')}"`;
+    const note = getProspectNote(a.id).trim();
+    return [
+      esc(a.name),
+      esc(a.address),
+      esc(a.cp),
+      esc(a.city),
+      a.lat,
+      a.lon,
+      esc(a.trade),
+      esc(a.phone),
+      esc(a.email),
+      esc(note)
+    ].join(',');
+  }).join('\n');
+
+  const blob = new Blob(["\uFEFF" + header + rows], { type: 'text/csv;charset=utf-8;' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `points_google_mymaps_${new Date().toISOString().slice(0, 10)}.csv`;
+  a.click();
+  showToast("✅ CSV Google My Maps téléchargé ! Importe-le sur mymaps.google.com.");
+}
+
+function addAllImportedToTour() {
+  const list = state.importedPool || [];
+  if (list.length === 0) {
+    showToast("Aucune entreprise importée à ajouter.");
+    return;
+  }
+  let added = 0;
+  list.forEach(item => {
+    if (!state.tour.some(t => t.id === item.id)) {
+      state.tour.push(item);
+      recordCompanyInHistory(item, false);
+      added++;
+    }
+  });
+  if (added > 0) {
+    optimizeCurrentTour(false);
+    showToast(`${added} entreprise(s) ajoutée(s) à votre tournée !`);
+  } else {
+    showToast("Toutes les entreprises importées sont déjà dans votre tournée.");
+  }
+}
+
+function removeImportedItem(id) {
+  state.importedPool = (state.importedPool || []).filter(item => item.id !== id);
+  saveImportedPool();
+  renderImportResults();
+  drawImportMap();
+}
+
+function clearImportedCompanies() {
+  state.importedPool = [];
+  state.selectedImportId = null;
+  saveImportedPool();
+  const textarea = document.getElementById('importRawTextarea');
+  if (textarea) textarea.value = '';
+  const fileLabel = document.getElementById('importFileNameLabel');
+  if (fileLabel) fileLabel.textContent = 'Aucun fichier sélectionné';
+  renderImportResults();
+  drawImportMap();
+  showToast("Liste d'importation vidée.");
+}
+
+function focusImportBubble(id) {
+  state.selectedImportId = id;
+  const item = (state.importedPool || []).find(a => a.id === id);
+  const marker = importMarkersById.get(id);
+  if (item && importMap) importMap.setView([item.lat, item.lon], Math.max(importMap.getZoom(), 13));
+  if (marker) marker.openPopup();
+  renderImportResults();
+}
+
+function renderImportResults() {
+  updateImportBadge();
+  const container = document.getElementById('importCards');
+  if (!container) return;
+  const list = state.importedPool || [];
+
+  if (list.length === 0) {
+    container.innerHTML = `<div class="bg-white border-2 border-dashed border-slate-300 rounded-xl p-8 text-center space-y-2">
+      <div class="text-3xl">📥</div>
+      <h3 class="font-bold text-slate-800 text-sm">Aucune entreprise importée</h3>
+      <p class="text-xs text-slate-500 max-w-md mx-auto">
+        Charge un fichier CSV ou colle ta liste d'adresses ci-dessus pour afficher tous tes points sur la carte et les exporter vers Google My Maps.
+      </p>
+    </div>`;
+    return;
+  }
+
+  container.innerHTML = list.map((a, idx) => {
+    const tourIdx = state.tour.findIndex(t => t.id === a.id);
+    const inTour = tourIdx !== -1;
+    const isSelected = state.selectedImportId === a.id;
+    const gmapsQuery = encodeURIComponent(`${a.name} ${a.address} ${a.cp} ${a.city}`);
+
+    const actionBtn = inTour
+      ? `<button type="button" onclick="toggleTourItem('${a.id}')" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2.5 px-3 rounded-lg text-xs flex items-center justify-center gap-1.5 transition">✓ Étape #${tourIdx + 1}</button>`
+      : `<button type="button" onclick="toggleTourItem('${a.id}')" class="flex-1 bg-[#0b1622] hover:bg-[#182b3e] text-white font-bold py-2.5 px-3 rounded-xl text-xs flex items-center justify-center gap-1.5 shadow-xs transition cursor-pointer">+ Ajouter à la tournée</button>`;
+
+    const cardClass = inTour
+      ? 'bg-emerald-50/20 border-emerald-500 ring-2 ring-emerald-500/20'
+      : (isSelected ? 'bg-orange-50/40 border-orange-500 ring-2 ring-orange-500/25' : 'bg-white border-slate-200');
+
+    return `
+      <article id="import-card-${a.id}" class="card-enter rounded-xl border ${cardClass} border-l-4 border-l-orange-500 p-3.5 sm:p-4 shadow-xs hover:shadow-md transition relative">
+        <button type="button" onclick="removeImportedItem('${a.id}')" title="Supprimer de l'import" class="absolute top-2.5 right-2.5 w-8 h-8 rounded-lg bg-slate-100 hover:bg-red-600 text-slate-500 hover:text-white font-extrabold text-xs flex items-center justify-center transition">✕</button>
+        <div class="pr-10 flex flex-wrap items-center gap-1.5 mb-1.5">
+          <span class="px-2 py-0.5 rounded text-[11px] font-extrabold bg-slate-900 text-white">#${idx + 1}</span>
+          <span class="px-2 py-0.5 rounded text-[11px] font-extrabold bg-orange-100 text-orange-900 border border-orange-300">📥 ${escapeHtml(a.trade || 'Import')}</span>
+        </div>
+        <h3 class="font-bold text-slate-900 text-sm leading-snug pr-8">${escapeHtml(a.name)}</h3>
+        <p class="text-xs text-slate-600 font-medium mt-0.5">📍 ${escapeHtml(formatCleanAddress(a) || 'Adresse non précisée')}</p>
+        <div class="mt-2.5 flex items-center gap-2">
+          ${actionBtn}
+          <button type="button" onclick="focusImportBubble('${a.id}')" class="px-3 py-2.5 rounded-lg bg-amber-50 hover:bg-amber-100 border border-amber-300 text-amber-900 font-bold text-xs transition" title="Centrer sur la carte">🎯</button>
+          <a href="https://www.google.com/maps/search/?api=1&query=${gmapsQuery}" target="_blank" rel="noopener" class="px-3 py-2.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs transition" title="Ouvrir dans Google Maps">🗺️ Maps</a>
+        </div>
+        ${buildContactBlockHTML(a, true)}
+      </article>
+    `;
+  }).join('');
+}
+
+function drawImportMap() {
+  if (!importLayerGroup || !importMap) return;
+  importLayerGroup.clearLayers();
+  importMarkersById.clear();
+
+  const list = state.importedPool || [];
+  if (list.length === 0) return;
+
+  const bounds = [];
+  list.forEach((a, idx) => {
+    const tourIdx = state.tour.findIndex(t => t.id === a.id);
+    const inTour = tourIdx !== -1;
+    const isSelected = state.selectedImportId === a.id;
+    const bg = inTour ? 'bg-emerald-600' : 'bg-orange-500';
+    const sizeClass = isSelected ? 'w-8 h-8 text-xs ring-4 ring-orange-300' : 'w-7 h-7 text-[11px]';
+    const px = isSelected ? 32 : 28;
+    const labelTxt = inTour ? `#${tourIdx + 1}` : `${idx + 1}`;
+
+    const marker = L.marker([a.lat, a.lon], {
+      icon: L.divIcon({ className: '', html: `<div class="custom-marker ${bg} ${sizeClass}">${labelTxt}</div>`, iconSize: [px, px] })
+    });
+    marker.bindPopup(() => buildArtisanPopupHTML(a, 'radar'), { maxWidth: 290 });
+    marker.on('click', () => {
+      state.selectedImportId = a.id;
+      renderImportResults();
+      const el = document.getElementById(`import-card-${a.id}`);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    });
+    marker.addTo(importLayerGroup);
+    importMarkersById.set(a.id, marker);
+    bounds.push([a.lat, a.lon]);
+  });
+
+  if (bounds.length >= 2) {
+    importMap.fitBounds(bounds, { padding: [35, 35] });
+  } else if (bounds.length === 1) {
+    importMap.setView(bounds[0], 13);
+  }
+}
+
+window.addEventListener('DOMContentLoaded', () => {
+  loadImportedPool();
+  renderImportResults();
+});
+
 </script>
   <script>
     window.si = window.si || function () { (window.siq = window.siq || []).push(arguments); };
