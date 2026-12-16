@@ -1617,7 +1617,38 @@
           </div>
           <p id="visitReportSubtitle" class="text-xs text-slate-300 mt-0.5">Synthèse automatique des entreprises visitées / sélectionnées</p>
         </div>
-        <button type="button" onclick="closeVisitReportModal()" class="w-9 h-9 rounded-lg bg-slate-800 ho// ==================== AUTHENTIFICATION CAPTOIT BY ACTIS (SUPABASE) ====================
+        <button type="button" onclick="closeVisitReportModal()" class="w-9 h-9 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold">✕</button>
+      </div>
+
+      <div class="p-4 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2 flex-wrap">
+          <select id="reportScopeSelect" onchange="renderVisitReportPreview()" class="text-xs font-bold border border-slate-300 rounded-lg px-2.5 py-2 bg-white">
+            <option value="tour">Tournée en cours</option>
+            <option value="history">Historique 24h</option>
+            <option value="all_saved">Toutes les fiches enregistrées</option>
+            <option value="new_only">Créations &lt; 1 an uniquement</option>
+          </select>
+          <input id="reportSectorInput" type="text" oninput="saveReportMeta(); renderVisitReportPreview();" placeholder="Titre / Secteur du rapport..." class="text-xs border border-slate-300 rounded-lg px-3 py-2 bg-white w-56 sm:w-72" />
+        </div>
+        <div class="flex items-center gap-1.5 flex-wrap">
+          <button type="button" onclick="copyVisitReportText()" class="px-3 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs">📋 Copier</button>
+          <button type="button" onclick="exportVisitReportCSV()" class="px-3 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs">📥 CSV</button>
+          <button type="button" onclick="downloadVisitReportHTML()" class="captoit-orange-btn px-3 py-2 rounded-lg font-bold text-xs">🖨️ Fiche PDF</button>
+        </div>
+      </div>
+
+      <div id="visitReportPreviewBody" class="p-4 sm:p-5 overflow-y-auto space-y-3 scrollbar-thin"></div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toastBox" class="hidden fixed bottom-20 left-1/2 -translate-x-1/2 z-50 bg-slate-900 text-white text-xs font-bold px-4 py-2.5 rounded-xl shadow-2xl border border-white/15 flex items-center gap-2.5">
+    <span id="toastText"></span>
+    <button id="toastUndoBtn" type="button" onclick="undoLastDismiss()" class="hidden text-orange-400 underline font-extrabold">Annuler</button>
+  </div>
+
+  <script>
+// ==================== AUTHENTIFICATION CAPTOIT BY ACTIS (SUPABASE) ====================
 const SUPABASE_URL = 'https://fhcefxrdgrzbszsdraqn.supabase.co';
 const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_nzo2IgpxiJyah6ZDZRScUg_6MeJHbDy';
 
@@ -2028,106 +2059,6 @@ async function logoutCaptoit() {
   showToast('Vous êtes déconnecté.');
 }
 
-st idInput = document.getElementById('loginIdentifierInput');
-  const pwdInput = document.getElementById('loginPasswordInput');
-  const rememberCb = document.getElementById('loginRememberCheckbox');
-  const errBox = document.getElementById('loginErrorBox');
-
-  const identifier = (idInput?.value || '').trim();
-  const password = (pwdInput?.value || '');
-
-  if (!identifier || !password) {
-    if (errBox) {
-      errBox.textContent = 'Veuillez renseigner votre identifiant et votre mot de passe.';
-      errBox.classList.remove('hidden');
-    }
-    return;
-  }
-
-  const isAuthorized = await verifyCaptoitCredentials(identifier, password);
-  if (!isAuthorized) {
-    if (errBox) {
-      errBox.textContent = 'Identifiant ou mot de passe incorrect.';
-      errBox.classList.remove('hidden');
-      errBox.classList.remove('login-card-shake');
-      void errBox.offsetWidth;
-      errBox.classList.add('login-card-shake');
-    }
-    if (pwdInput) {
-      pwdInput.classList.remove('input-error');
-      void pwdInput.offsetWidth;
-      pwdInput.classList.add('input-error');
-    }
-    return;
-  }
-
-  if (errBox) errBox.classList.add('hidden');
-
-  const sessionPayload = JSON.stringify({
-    identifier,
-    loggedInAt: Date.now()
-  });
-
-  try {
-    if (rememberCb && rememberCb.checked) {
-      localStorage.setItem(AUTH_LOCAL_KEY, sessionPayload);
-      sessionStorage.removeItem(AUTH_SESSION_KEY);
-    } else {
-      sessionStorage.setItem(AUTH_SESSION_KEY, sessionPayload);
-      localStorage.removeItem(AUTH_LOCAL_KEY);
-    }
-  } catch (e) {}
-
-  updateConnectedUserLabel(identifier);
-
-  document.body.classList.remove('is-logged-out');
-  const loginGate = document.getElementById('loginGate');
-  if (loginGate) {
-    loginGate.classList.add('gate-zoom-dive');
-    setTimeout(() => {
-      loginGate.classList.add('hidden');
-      loginGate.classList.remove('gate-zoom-dive');
-    }, 520);
-  }
-
-  const permanentMode = loadPermanentProspectingMode();
-  const modeGate = document.getElementById('modeSelectionGate');
-  if (permanentMode) {
-    state.prospectingMode = permanentMode;
-    applyProspectingModeUI(permanentMode);
-    if (modeGate) modeGate.classList.add('hidden');
-    document.querySelector('main')?.classList.add('app-zoom-enter');
-    triggerHeaderCompassSpin();
-  } else if (modeGate) {
-    modeGate.classList.remove('hidden', 'gate-zoom-dive');
-  }
-
-  showToast(`Bienvenue ${identifier} !`);
-}
-
-function logoutCaptoit() {
-  try {
-    localStorage.removeItem(AUTH_LOCAL_KEY);
-    sessionStorage.removeItem(AUTH_SESSION_KEY);
-  } catch (e) {}
-
-  toggleTourDrawer(false);
-  closeVisitReportModal();
-
-  const pwdInput = document.getElementById('loginPasswordInput');
-  if (pwdInput) pwdInput.value = '';
-
-  const modeGate = document.getElementById('modeSelectionGate');
-  if (modeGate) modeGate.classList.add('hidden');
-
-  document.body.classList.add('is-logged-out');
-  const loginGate = document.getElementById('loginGate');
-  if (loginGate) {
-    loginGate.classList.remove('hidden', 'gate-zoom-dive');
-  }
-
-  showToast('Vous êtes déconnecté.');
-}
 
 // ==================== PERSISTENT & TEMPORARY CACHE (24H APP SWITCH SAFE) ====================
 const CACHE_STORAGE_KEY = 'captoit_temp_cache_v1';
@@ -6313,7 +6244,34 @@ function openGoogleMapsRoute() {
   const ctx = getActiveTourContext();
   // Onglet "Autour de moi" : tournée locale pure (aucun point d'arrivée de "Sur mon trajet")
   // Onglet "Sur mon trajet" : intègre le point d'arrivée (state.dest) comme destination finale
-  const urls = buildGoogleMapsRouteUrls(nulwindow.addEventListener('DOMContentLoaded', async () => {
+  const urls = buildGoogleMapsRouteUrls(null, ctx.isRadar);
+  launchUrlsWithToast(urls, 'Ouverture dans Google Maps... ');
+}
+
+function copyTourText() {
+  if (state.tour.length === 0) return;
+  const lines = state.tour.map((s, i) => `${i + 1}. ${s.name} — ${formatCleanAddress(s)}`);
+  copyContactValue(lines.join('\n'), 'Tournée');
+}
+
+function exportTourCSV() {
+  exportVisitReportCSV();
+}
+
+let toastTimer = null;
+function showToast(msg, withUndo = false) {
+  const box = document.getElementById('toastBox');
+  const txt = document.getElementById('toastText');
+  const undoBtn = document.getElementById('toastUndoBtn');
+  if (!box || !txt) return;
+  txt.textContent = msg;
+  if (undoBtn) undoBtn.classList.toggle('hidden', !withUndo);
+  box.classList.remove('hidden');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => box.classList.add('hidden'), 3500);
+}
+
+window.addEventListener('DOMContentLoaded', async () => {
   initMaps();
   state.extraTrades = loadExtraTrades();
   renderExtraTradesUI();
