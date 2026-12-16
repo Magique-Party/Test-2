@@ -1655,6 +1655,19 @@ const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_nzo2IgpxiJyah6ZDZRScUg_6MeJHbDy
 const AUTH_LOCAL_KEY = 'captoit_auth_session_v1';
 const AUTH_SESSION_KEY = 'captoit_auth_temp_session_v1';
 
+const ALLOWED_DOMAINS = [
+  'actis-isolation.com',
+  'actis-isolation.fr',
+  'itr-iso2000.com',
+  'itr-iso2000.fr'
+];
+
+function isAllowedEmail(email) {
+  const cleanEmail = (email || '').trim().toLowerCase();
+  const domain = cleanEmail.split('@')[1];
+  return ALLOWED_DOMAINS.includes(domain);
+}
+
 let captoitAuthMode = 'login'; // 'login' | 'signup' | 'reset' | 'update_password'
 let captoitSupabaseClient = null;
 
@@ -1715,6 +1728,9 @@ function translateSupabaseAuthError(err) {
   if (msg.includes('rate limit') || msg.includes('too many requests')) return 'Trop de tentatives. Réessayez dans quelques minutes.';
   if (msg.includes('invalid email') || msg.includes('unable to validate email')) return 'Adresse e-mail invalide.';
   if (msg.includes('signup is disabled')) return 'La création de compte est désactivée sur ce projet.';
+  if (msg.includes('actis-isolation') || msg.includes('itr-iso2000') || msg.includes('réservée aux adresses')) {
+    return 'Accès réservé aux adresses @actis-isolation.com/.fr et @itr-iso2000.com/.fr.';
+  }
   return err?.message || 'Erreur d’authentification. Vérifiez votre connexion.';
 }
 
@@ -1896,6 +1912,12 @@ async function sendCaptoitMagicLink() {
     return;
   }
 
+  if (!isAllowedEmail(email)) {
+    showLoginError('Accès réservé aux adresses @actis-isolation.com/.fr et @itr-iso2000.com/.fr.');
+    idInput?.focus();
+    return;
+  }
+
   const magicBtn = document.getElementById('magicLinkBtn');
   if (magicBtn) magicBtn.disabled = true;
 
@@ -1985,6 +2007,11 @@ async function handleCaptoitLogin(event) {
     }
 
     if (captoitAuthMode === 'signup') {
+      if (!isAllowedEmail(email)) {
+        showLoginError('Accès réservé aux adresses @actis-isolation.com/.fr et @itr-iso2000.com/.fr.');
+        idInput?.focus();
+        return;
+      }
       if (password.length < 6) {
         showLoginError('Le mot de passe doit contenir au moins 6 caractères.');
         return;
